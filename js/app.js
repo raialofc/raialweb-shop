@@ -179,7 +179,7 @@ function vInicio() {
     "<li>" + ic("cal") + "<b>Combine a data</b><span>Pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>" +
     "<section><h2>Os produtos</h2><p class=\"muted\">Cada plano acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
     PRODUCTS.map(function (p) {
-      return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>' + p.nome + "</b><strong>" + money(p.preco) + "</strong></span>" + layersRow(p) + "</a></li>";
+      return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>Criação de ' + p.nome + "</b><strong>" + money(p.preco) + "</strong></span>" + layersRow(p) + "</a></li>";
     }).join("") + "</ul></section>" + rodape();
 }
 function rodape() {
