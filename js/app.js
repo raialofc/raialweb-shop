@@ -16,19 +16,19 @@ var LAYERS = { site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Aut
 var PRODUCTS = [
   { id: "p1", nome: "Sites", preco: 200, layers: ["site"],
     frase: "Sua vitrine na internet, aberta o dia todo.",
-    obs: ["Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
+    obs: ["Criação e desenvolvimento do zero", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
   { id: "p2", nome: "Sites & App", preco: 450, layers: ["site", "app"],
     frase: "O site mais um app que instala no celular.",
-    obs: ["Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
+    obs: ["Criação e desenvolvimento do zero", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
   { id: "p3", nome: "Sites & App com IA", preco: 800, layers: ["site", "app", "ia"],
     frase: "A inteligência artificial ajuda a vender e a planejar.",
-    obs: ["Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
+    obs: ["Criação e desenvolvimento do zero", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
   { id: "p4", nome: "Site & App com IA e Gestão", preco: 1200, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
-    obs: ["Tudo do plano com IA", "Painel de vendas, despesas e saldo", "Controle de estoque ou agenda"] },
+    obs: ["Criação e desenvolvimento do zero", "Tudo do plano com IA", "Painel de vendas, despesas e saldo", "Controle de estoque ou agenda"] },
   { id: "p5", nome: "Site & App com IA + Automação", preco: 2000, layers: ["site", "app", "ia", "auto"],
     frase: "Tarefas repetidas passam a rodar sozinhas.",
-    obs: ["Site, app e IA", "Avisos, lembretes e relatórios automáticos", "Serviços de terceiros, se houver, à parte"] }
+    obs: ["Criação e desenvolvimento do zero", "Site, app e IA", "Avisos, lembretes e relatórios automáticos", "Serviços de terceiros, se houver, à parte"] }
 ];
 
 var TRABALHOS = [
@@ -169,7 +169,7 @@ function vInicio() {
   return '<section class="cover">' +
     '<div class="cover-text"><p class="mark" aria-hidden="true"><i>R</i><b>W</b></p>' +
     "<h1>Raial Shop</h1>" +
-    '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início.</p>' +
+    '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início. Tudo é criado e desenvolvido do zero para você.</p>' +
     '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
     '<figure class="dev-photo"><img src="img/kelvin.jpg" alt="Kelvin Raial, desenvolvedor da Raial Web" width="1000" height="1250"><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP</figcaption></figure>' +
     "</section>" +
@@ -188,7 +188,7 @@ function rodape() {
 
 /* ===== Catálogo ===== */
 function vCatalogo() {
-  return '<div class="store"><img src="img/icon-192.png" alt="" width="72" height="72"><div><h1>Catálogo</h1><p>Raial Web, Guarulhos/SP</p></div>' +
+  return '<div class="store"><img src="img/icon-192.png" alt="" width="72" height="72"><div><h1>Catálogo</h1><p>Criação e desenvolvimento do zero</p></div>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Shop.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + money(p.preco).replace(",00", "") + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + PRODUCTS.map(function (p) {
