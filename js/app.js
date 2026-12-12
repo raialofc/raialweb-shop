@@ -1,0 +1,406 @@
+/* Raial Shop: loja + área do desenvolvedor. Os dados ficam no navegador (localStorage). */
+(function () {
+"use strict";
+
+/* ===== Configuração: edite aqui ===== */
+var CFG = {
+  whats: "5511954829424",
+  whatsTxt: "(11) 95482-9424",
+  insta: "raial.web",
+  slots: [10, 12, 14, 16, 18],   // inícios possíveis; cada um reserva um bloco de 2h (10h às 20h)
+  blocoHoras: 2
+};
+
+var LAYERS = { site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
+
+var PRODUCTS = [
+  { id: "p1", nome: "Sites", preco: 200, layers: ["site"],
+    frase: "Sua vitrine na internet, aberta o dia todo.",
+    obs: ["Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
+  { id: "p2", nome: "Sites & App", preco: 450, layers: ["site", "app"],
+    frase: "O site mais um app que instala no celular.",
+    obs: ["Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
+  { id: "p3", nome: "Sites & App com IA", preco: 800, layers: ["site", "app", "ia"],
+    frase: "A inteligência artificial ajuda a vender e a planejar.",
+    obs: ["Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
+  { id: "p4", nome: "Site & App com IA e Gestão", preco: 1200, layers: ["site", "app", "ia", "gestao"],
+    frase: "Para enxergar quanto entra, sai e sobra.",
+    obs: ["Tudo do plano com IA", "Painel de vendas, despesas e saldo", "Controle de estoque ou agenda"] },
+  { id: "p5", nome: "Site & App com IA + Automação", preco: 2000, layers: ["site", "app", "ia", "auto"],
+    frase: "Tarefas repetidas passam a rodar sozinhas.",
+    obs: ["Site, app e IA", "Avisos, lembretes e relatórios automáticos", "Serviços de terceiros, se houver, à parte"] }
+];
+
+var TRABALHOS = [
+  "Músico(a) / Artista", "Confeiteiro(a) / Padeiro(a)", "Designer de sobrancelhas", "Manicure / Nail designer",
+  "Barbeiro(a) / Cabeleireiro(a)", "Mecânico(a)", "Clínica (saúde ou estética)", "Lojista / Comércio",
+  "Restaurante / Lanchonete", "Personal trainer", "Outro"
+];
+
+var UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+
+var STATUS = {
+  novo: { t: "Novo", c: "o" }, aceito: { t: "Falta agendar", c: "w" }, agendado: { t: "Agendado", c: "p" },
+  concluido: { t: "Concluído", c: "g" }, recusado: { t: "Recusado", c: "r" }
+};
+var VENDIDOS = ["aceito", "agendado", "concluido"];
+
+/* ===== Ícones ===== */
+var I = {
+  home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+  grid: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  inbox: '<path d="M4 13l3-9h10l3 9v7H4zM4 13h5l1 3h4l1-3h5"/>',
+  work: '<path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/>',
+  chart: '<path d="M4 20V4M4 20h16M8 17v-5M13 17V8M18 17v-7"/>',
+  cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+  site: '<path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/>',
+  app: '<path d="M7 3h10v18H7zM11 18h2"/>',
+  ia: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/>',
+  gestao: '<path d="M4 20h16M6 20v-7M12 20V6M18 20v-10"/>',
+  auto: '<path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/>',
+  check: '<path d="M4 12.500l5 5L20 6.500"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  pin: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>',
+  chat: '<path d="M4 20l1.500-4.500A8 8 0 1 1 9 18.500z"/>',
+  insta: '<path d="M4 4h16v16H4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 7h.01"/>',
+  lock: '<path d="M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[n] + "</svg>"; }
+
+/* Ilustração do produto: cada camada contratada acrescenta um elemento. */
+function art(p) {
+  var has = function (k) { return p.layers.indexOf(k) > -1; };
+  var s = '<svg class="art" viewBox="0 0 320 170" role="img" aria-label="Ilustração: ' + p.layers.map(function (k) { return LAYERS[k]; }).join(", ") + '">';
+  s += '<circle cx="262" cy="30" r="86" fill="#7c3aed" opacity=".28"/><circle cx="30" cy="166" r="64" fill="#fb923c" opacity=".14"/>';
+  s += '<rect x="34" y="24" width="190" height="124" rx="12" fill="#f3efff"/><rect x="34" y="24" width="190" height="24" rx="12" fill="#a78bfa"/><rect x="34" y="38" width="190" height="10" fill="#a78bfa"/><circle cx="48" cy="36" r="3.500" fill="#12081f"/><circle cx="60" cy="36" r="3.500" fill="#12081f"/>';
+  s += '<rect x="46" y="58" width="166" height="34" rx="7" fill="#7c3aed"/><rect x="56" y="68" width="80" height="6" rx="3" fill="#fff"/><rect x="56" y="79" width="48" height="5" rx="2.500" fill="#fb923c"/>';
+  if (has("gestao")) s += '<g fill="#12081f"><rect x="50" y="122" width="12" height="16" rx="3"/><rect x="68" y="112" width="12" height="26" rx="3"/><rect x="86" y="101" width="12" height="37" rx="3" fill="#fb923c"/><rect x="104" y="108" width="12" height="30" rx="3"/></g>';
+  else s += '<g fill="#d8ccfb"><rect x="46" y="100" width="50" height="38" rx="6"/><rect x="104" y="100" width="50" height="38" rx="6"/><rect x="162" y="100" width="50" height="38" rx="6"/></g>';
+  if (has("app")) s += '<g><rect x="214" y="46" width="66" height="116" rx="12" fill="#1a0d2e" stroke="#f3efff" stroke-width="4"/><rect x="224" y="62" width="46" height="30" rx="6" fill="#fb923c"/><rect x="224" y="99" width="46" height="9" rx="4.500" fill="#a78bfa"/><rect x="224" y="113" width="46" height="9" rx="4.500" fill="#a78bfa" opacity=".6"/><rect x="224" y="136" width="46" height="14" rx="7" fill="#7c3aed"/></g>';
+  if (has("ia")) s += '<g transform="translate(236 6)"><circle cx="24" cy="24" r="22" fill="#fb923c"/><path d="M24 11l3.500 9.500L37 24l-9.500 3.500L24 37l-3.500-9.500L11 24l9.500-3.500z" fill="#2a1305"/></g>';
+  if (has("auto")) s += '<g transform="translate(8 62)"><circle cx="24" cy="24" r="22" fill="#4ade80"/><path d="M34 21a11 11 0 0 0-19-5l-3 3M12 13v7h7M14 27a11 11 0 0 0 19 5l3-3M36 35v-7h-7" fill="none" stroke="#06240f" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  return s + "</svg>";
+}
+function layersRow(p) {
+  return '<ul class="layers">' + Object.keys(LAYERS).map(function (k) {
+    var on = p.layers.indexOf(k) > -1;
+    return '<li class="' + (on ? "on" : "off") + '">' + ic(k) + "<span>" + LAYERS[k] + "</span><span class=\"sr\">" + (on ? " incluído" : " não incluído") + "</span></li>";
+  }).join("") + "</ul>";
+}
+
+/* ===== Utilidades ===== */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function money(n) { return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+function prod(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function fromIso(s) { var a = s.split("-"); return new Date(+a[0], a[1] - 1, +a[2]); }
+function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function br(s) { return fromIso(s).toLocaleDateString("pt-BR"); }
+function weekday(s) { return fromIso(s).toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", ""); }
+function isWeekend(d) { return d.getDay() === 0 || d.getDay() === 6; }
+function hora(h) { return h + "h às " + (h + CFG.blocoHoras) + "h"; }
+function monday(d) { var x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove("on"); }, 2600); }
+function trabalho(o) { return o.trabalho === "Outro" ? "Outro: " + o.outro : o.trabalho; }
+function waLink(num, msg) { return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg); }
+
+/* ===== Dados ===== */
+var KEY = "raialshop-v1", memory = null;
+
+function nthWorkday(n) { // n>0 futuro, n<0 passado
+  var d = today(), step = n > 0 ? 1 : -1, left = Math.abs(n);
+  while (left) { d = addDays(d, step); if (!isWeekend(d)) left--; }
+  return iso(d);
+}
+function seed() {
+  var t = today();
+  function o(num, nome, uf, cidade, p, trab, ago, status, extra) {
+    var x = { id: num, nome: nome, wpp: "(11) 90000-00" + pad(num - 1000), uf: uf, cidade: cidade, produto: p, preco: prod(p).preco,
+      trabalho: trab, outro: "", criado: iso(addDays(t, -ago)), status: status, pago: false, inicio: "", slot: null, exemplo: true };
+    for (var k in extra) x[k] = extra[k];
+    return x;
+  }
+  return { seq: 1010, orders: [
+    o(1001, "Djavan", "AL", "Maceió", "p4", "Clínica (saúde ou estética)", 68, "concluido", { pago: true, inicio: nthWorkday(-38), slot: 10 }),
+    o(1002, "Alicia Keys", "RJ", "Rio de Janeiro", "p3", "Manicure / Nail designer", 41, "concluido", { pago: true, inicio: nthWorkday(-22), slot: 14 }),
+    o(1003, "Liniker", "SP", "Araraquara", "p2", "Confeiteiro(a) / Padeiro(a)", 19, "agendado", { pago: true, inicio: nthWorkday(2), slot: 10 }),
+    o(1004, "Knust", "RJ", "Niterói", "p1", "Mecânico(a)", 12, "agendado", { inicio: nthWorkday(3), slot: 14 }),
+    o(1005, "Cjota", "MG", "Belo Horizonte", "p2", "Barbeiro(a) / Cabeleireiro(a)", 8, "agendado", { inicio: nthWorkday(5), slot: 16 }),
+    o(1006, "Luccas Carlos", "SP", "Guarulhos", "p3", "Designer de sobrancelhas", 5, "aceito", {}),
+    o(1007, "Joao Gomes", "PE", "Serrita", "p5", "Músico(a) / Artista", 2, "novo", {}),
+    o(1008, "Xamã", "RJ", "Rio de Janeiro", "p1", "Outro", 1, "novo", { outro: "Loja de roupas e bonés autorais" }),
+    o(1009, "Kawe", "SP", "São Paulo", "p2", "Personal trainer", 0, "novo", {})
+  ] };
+}
+function load() {
+  if (memory) return memory;
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.orders) return (memory = s); } catch (e) {}
+  memory = seed(); save(); return memory;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) {} }
+function order(id) { return load().orders.filter(function (o) { return o.id === id; })[0]; }
+function ocupado(date, slot, ignore) {
+  return load().orders.filter(function (o) { return o.id !== ignore && o.inicio === date && o.slot === slot && (o.status === "agendado" || o.status === "concluido"); })[0];
+}
+
+/* ===== Navegação ===== */
+var LOJA = [["inicio", "Início", "home"], ["catalogo", "Catálogo", "grid"]];
+var DEV = [["dev/pedidos", "Pedidos", "inbox"], ["dev/valores", "Valores", "chart"], ["dev/agenda", "Agenda", "cal"]];
+var ui = { filtro: "todos", periodo: "30", de: "", ate: "", semana: 0 };
+
+function route() { var r = location.hash.slice(1); return LOJA.concat(DEV).some(function (x) { return x[0] === r; }) ? r : "inicio"; }
+
+function renderNav(r) {
+  var dev = r.indexOf("dev/") === 0;
+  var novos = load().orders.filter(function (o) { return o.status === "novo"; }).length;
+  var items = dev ? DEV.concat([["inicio", "Ver loja", "home"]]) : LOJA.concat([["dev/pedidos", "Desenvolvedor", "lock"]]);
+  $("#nav").innerHTML = items.map(function (x) {
+    var badge = x[0] === "dev/pedidos" && dev && novos ? '<em class="badge">' + novos + "</em>" : "";
+    return '<a href="#' + x[0] + '"' + (x[0] === r ? ' aria-current="page"' : "") + ">" + ic(x[2]) + "<span>" + x[1] + "</span>" + badge + "</a>";
+  }).join("");
+  document.body.classList.toggle("dev", dev);
+}
+
+/* ===== Início ===== */
+function vInicio() {
+  return '<section class="cover">' +
+    '<div class="cover-text"><p class="mark" aria-hidden="true"><i>R</i><b>W</b></p>' +
+    "<h1>Raial Shop</h1>" +
+    '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início.</p>' +
+    '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
+    '<figure class="dev-photo"><img src="img/kelvin.jpg" alt="Kelvin Raial, desenvolvedor da Raial Web" width="1000" height="1250"><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP</figcaption></figure>' +
+    "</section>" +
+    '<section class="how"><h2>Como pedir</h2><ol>' +
+    "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os cinco produtos no catálogo.</span></li>" +
+    "<li>" + ic("chat") + "<b>Envie o pedido</b><span>Informe seus dados e o seu tipo de trabalho.</span></li>" +
+    "<li>" + ic("cal") + "<b>Combine a data</b><span>Pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>" +
+    "<section><h2>Os produtos</h2><p class=\"muted\">Cada plano acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
+    PRODUCTS.map(function (p) {
+      return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>' + p.nome + "</b><strong>" + money(p.preco) + "</strong></span>" + layersRow(p) + "</a></li>";
+    }).join("") + "</ul></section>" + rodape();
+}
+function rodape() {
+  return '<footer><p class="logo">Raial <b>Shop</b></p><p>Desenvolvido por Kelvin Raial.</p><p><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">' + ic("insta") + "@" + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop.") + '" target="_blank" rel="noopener">' + ic("chat") + CFG.whatsTxt + "</a></p></footer>";
+}
+
+/* ===== Catálogo ===== */
+function vCatalogo() {
+  return '<div class="store"><img src="img/icon-192.png" alt="" width="72" height="72"><div><h1>Catálogo</h1><p>Raial Web, Guarulhos/SP</p></div>' +
+    '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Shop.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
+    '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + money(p.preco).replace(",00", "") + "</button>"; }).join("") + "</nav>" +
+    '<div class="products">' + PRODUCTS.map(function (p) {
+      return '<article class="product" id="' + p.id + '">' + art(p) + '<div class="body"><h2>' + p.nome + '</h2><p class="price">' + money(p.preco) + "</p><p>" + p.frase + "</p>" + layersRow(p) +
+        "<ul class=\"obs\">" + p.obs.map(function (o) { return "<li>" + ic("check") + o + "</li>"; }).join("") + "</ul>" +
+        '<button class="btn org full" data-pedir="' + p.id + '">Pedir este plano</button></div></article>';
+    }).join("") + "</div>" +
+    '<p class="note">Domínio e serviços de terceiros não estão incluídos no valor. Prazo e detalhes são combinados antes do início.</p>' + rodape();
+}
+
+/* ===== Folha de pedido ===== */
+function abrirPedido(id) {
+  var p = prod(id), d = $("#sheet");
+  d.innerHTML = '<form id="pedido" novalidate><header><div><h2 id="sheetTitle">' + p.nome + '</h2><p class="price">' + money(p.preco) + '</p></div><button type="button" class="close" data-close aria-label="Fechar">' + ic("x") + "</button></header>" +
+    '<label>Seu nome<input name="nome" autocomplete="name" maxlength="60" required></label>' +
+    '<label>Contato de WhatsApp<input name="wpp" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="15" required></label>' +
+    '<div class="two"><label>Estado<select name="uf" required><option value="">UF</option>' + UFS.map(function (u) { return "<option>" + u + "</option>"; }).join("") + '</select></label><label>Cidade<input name="cidade" maxlength="60" required></label></div>' +
+    '<label>Produto escolhido<select name="produto">' + PRODUCTS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === id ? " selected" : "") + ">" + x.nome + " (" + money(x.preco) + ")</option>"; }).join("") + "</select></label>" +
+    '<fieldset><legend>Para que tipo de trabalho?</legend><div class="chips">' + TRABALHOS.map(function (t) { return '<label class="chip"><input type="radio" name="trabalho" value="' + esc(t) + '" required><span>' + t + "</span></label>"; }).join("") + "</div></fieldset>" +
+    '<label id="outroBox" hidden>Descreva o seu trabalho<textarea name="outro" rows="3" maxlength="200"></textarea></label>' +
+    '<label class="consent"><input type="checkbox" name="ok" required><span>Autorizo o contato pelo WhatsApp sobre este pedido.</span></label>' +
+    '<p class="err" role="alert"></p><button class="btn org full">Enviar pedido</button></form>';
+  d.showModal(); d.scrollTop = 0;
+}
+function enviarPedido(f) {
+  var v = {}; new FormData(f).forEach(function (x, k) { v[k] = String(x).trim(); });
+  var falta = !v.nome ? ["nome", "Informe o seu nome."] :
+    (v.wpp || "").replace(/\D/g, "").length < 10 ? ["wpp", "Informe o WhatsApp com DDD."] :
+    !v.uf ? ["uf", "Escolha o estado."] : !v.cidade ? ["cidade", "Informe a cidade."] :
+    !v.trabalho ? ["trabalho", "Escolha o tipo de trabalho."] :
+    v.trabalho === "Outro" && !v.outro ? ["outro", "Descreva o seu trabalho."] :
+    !v.ok ? ["ok", "Marque a autorização de contato."] : null;
+  if (falta) { $(".err", f).textContent = falta[1]; var campo = $('[name="' + falta[0] + '"]', f); campo.focus(); return; }
+  var s = load(), p = prod(v.produto);
+  var o = { id: ++s.seq, nome: v.nome, wpp: v.wpp, uf: v.uf, cidade: v.cidade, produto: p.id, preco: p.preco, trabalho: v.trabalho,
+    outro: v.trabalho === "Outro" ? v.outro : "", criado: iso(today()), status: "novo", pago: false, inicio: "", slot: null, exemplo: false };
+  s.orders.push(o); save();
+  var msg = "Olá, Kelvin! Fiz o pedido nº " + o.id + " na Raial Shop.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + money(p.preco) + ")\nTrabalho: " + trabalho(o);
+  $("#sheet").innerHTML = '<div class="done"><span class="ok">' + ic("check") + '</span><h2 id="sheetTitle">Pedido nº ' + o.id + " registrado</h2><p>" + esc(o.nome) + ", envie o resumo pelo WhatsApp para o pedido chegar ao Kelvin.</p>" +
+    '<div class="summary">' + esc(msg) + "</div>" +
+    '<a class="btn org full" target="_blank" rel="noopener" href="' + waLink(CFG.whats, msg) + '">' + ic("chat") + "Enviar pelo WhatsApp</a>" +
+    '<button class="btn ghost full" data-ver>' + ic("lock") + "Ver na área do desenvolvedor</button>" +
+    '<button class="link" data-close>Voltar ao catálogo</button></div>';
+  renderNav(route());
+}
+
+/* ===== Área do desenvolvedor ===== */
+function devHead(titulo, sub) {
+  return '<div class="devhead"><div><h1>' + titulo + "</h1><p class=\"muted\">" + sub + '</p></div><button class="btn sm ghost" data-reset>Reiniciar demonstração</button></div>' +
+    '<p class="demo-flag">Demonstração com pedidos fictícios. Os nomes são exemplos e não representam clientes reais.</p>';
+}
+function tag(o) { return '<span class="tag ' + STATUS[o.status].c + '">' + STATUS[o.status].t + "</span>"; }
+
+function vPedidos() {
+  var all = load().orders.slice().sort(function (a, b) { return b.id - a.id; });
+  var filtros = [["todos", "Todos"], ["novo", "Novos"], ["aceito", "Falta agendar"], ["agendado", "Agendados"], ["concluido", "Concluídos"], ["recusado", "Recusados"]];
+  var list = all.filter(function (o) { return ui.filtro === "todos" || o.status === ui.filtro; });
+  return devHead("Pedidos solicitados", "Aceite um pedido para escolher a data de início.") +
+    '<div class="filters">' + filtros.map(function (f) {
+      var n = f[0] === "todos" ? all.length : all.filter(function (o) { return o.status === f[0]; }).length;
+      return '<button data-filtro="' + f[0] + '" aria-pressed="' + (ui.filtro === f[0]) + '">' + f[1] + " <em>" + n + "</em></button>";
+    }).join("") + "</div>" +
+    (list.length ? '<div class="orders">' + list.map(function (o) {
+      var p = prod(o.produto), acts = "";
+      if (o.status === "novo") acts = '<button class="btn sm org" data-aceitar="' + o.id + '">' + ic("check") + 'Aceitar</button><button class="btn sm ghost" data-recusar="' + o.id + '">Recusar</button>';
+      else if (o.status === "aceito") acts = '<button class="btn sm org" data-agendar="' + o.id + '">' + ic("cal") + "Escolher data</button>";
+      else if (o.status === "recusado") acts = '<button class="btn sm ghost" data-reabrir="' + o.id + '">Reabrir pedido</button>';
+      else acts = '<a class="btn sm ghost" href="#dev/agenda">' + ic("cal") + br(o.inicio) + ", " + o.slot + "h</a>";
+      if (VENDIDOS.indexOf(o.status) > -1) acts += '<button class="btn sm ' + (o.pago ? "paid" : "ghost") + '" data-pago="' + o.id + '" aria-pressed="' + o.pago + '">' + (o.pago ? ic("check") + "Pago" : "Marcar como pago") + "</button>";
+      return '<article class="order ' + o.status + '"><header><div><h2>' + esc(o.nome) + '</h2><p class="muted">Pedido nº ' + o.id + ", " + br(o.criado) + "</p></div>" + tag(o) + "</header><dl>" +
+        "<div><dt>" + ic("chat") + "WhatsApp</dt><dd>" + esc(o.wpp) + "</dd></div>" +
+        "<div><dt>" + ic("pin") + "Local</dt><dd>" + esc(o.cidade) + "/" + esc(o.uf) + "</dd></div>" +
+        "<div><dt>" + ic(p.layers[p.layers.length - 1]) + "Produto</dt><dd>" + p.nome + " <b>" + money(o.preco) + "</b></dd></div>" +
+        "<div><dt>" + ic("work") + "Trabalho</dt><dd>" + esc(trabalho(o)) + "</dd></div></dl><footer>" + acts + "</footer></article>";
+    }).join("") + "</div>" : '<p class="empty">Nenhum pedido neste filtro.</p>');
+}
+
+function periodoRange() {
+  var t = today();
+  if (ui.periodo === "7") return [iso(addDays(t, -6)), iso(t)];
+  if (ui.periodo === "30") return [iso(addDays(t, -29)), iso(t)];
+  if (ui.periodo === "mes") return [iso(new Date(t.getFullYear(), t.getMonth(), 1)), iso(t)];
+  if (ui.periodo === "livre") return [ui.de || "0000-01-01", ui.ate || "9999-12-31"];
+  return ["0000-01-01", "9999-12-31"];
+}
+function soma(list) { return list.reduce(function (s, o) { return s + o.preco; }, 0); }
+
+function vValores() {
+  var r = periodoRange();
+  var no = load().orders.filter(function (o) { return o.criado >= r[0] && o.criado <= r[1]; });
+  var vend = no.filter(function (o) { return VENDIDOS.indexOf(o.status) > -1; });
+  var pagos = vend.filter(function (o) { return o.pago; });
+  var novos = no.filter(function (o) { return o.status === "novo"; });
+  var porProd = PRODUCTS.map(function (p) { var l = vend.filter(function (o) { return o.produto === p.id; }); return { p: p, q: l.length, v: soma(l) }; });
+  var max = Math.max.apply(null, porProd.map(function (x) { return x.q; }));
+  var min = Math.min.apply(null, porProd.map(function (x) { return x.q; }));
+  var nomes = function (q) { return porProd.filter(function (x) { return x.q === q; }).map(function (x) { return x.p.nome; }).join(", "); };
+  var un = function (q) { return q + (q === 1 ? " venda" : " vendas"); };
+  var destaque = !vend.length ? '<p class="empty">Nenhuma venda neste período. Escolha um período maior.</p>' :
+    '<div class="rank"><div class="best"><span>Mais vendido</span><b>' + nomes(max) + "</b><small>" + un(max) + (porProd.filter(function (x) { return x.q === max; }).length > 1 ? " cada (empate)" : "") + "</small></div>" +
+    '<div class="worst"><span>Menos vendido</span><b>' + (max === min ? "Todos empatados" : nomes(min)) + "</b><small>" + un(min) + (porProd.filter(function (x) { return x.q === min; }).length > 1 ? " cada (empate)" : "") + "</small></div></div>";
+  var periodos = [["7", "7 dias"], ["30", "30 dias"], ["mes", "Este mês"], ["tudo", "Tudo"], ["livre", "Escolher datas"]];
+  return devHead("Painel de valores", "Considera a data em que o pedido foi feito.") +
+    '<div class="filters">' + periodos.map(function (p) { return '<button data-periodo="' + p[0] + '" aria-pressed="' + (ui.periodo === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</div>" +
+    (ui.periodo === "livre" ? '<div class="range"><label>De<input type="date" id="de" value="' + ui.de + '"></label><label>Até<input type="date" id="ate" value="' + ui.ate + '"></label></div>' : "") +
+    '<div class="kpis"><div class="kpi main"><span>Caixa (já recebido)</span><b>' + money(soma(pagos)) + "</b><small>" + pagos.length + (pagos.length === 1 ? " pedido pago" : " pedidos pagos") + "</small></div>" +
+    '<div class="kpi"><span>A receber</span><b>' + money(soma(vend) - soma(pagos)) + "</b><small>aceitos e ainda não pagos</small></div>" +
+    '<div class="kpi"><span>Total vendido</span><b>' + money(soma(vend)) + "</b><small>" + un(vend.length) + (vend.length ? ", média de " + money(soma(vend) / vend.length) : "") + "</small></div>" +
+    '<div class="kpi"><span>Aguardando aceite</span><b>' + money(soma(novos)) + "</b><small>" + novos.length + (novos.length === 1 ? " pedido novo" : " pedidos novos") + "</small></div></div>" +
+    destaque +
+    '<section class="bars"><h2>Vendas por produto</h2>' + porProd.slice().sort(function (a, b) { return b.q - a.q || b.v - a.v; }).map(function (x) {
+      return '<div class="bar"><p><span>' + x.p.nome + "</span><span><b>" + x.q + "</b> " + (x.q === 1 ? "venda" : "vendas") + ", " + money(x.v) + '</span></p><div><i style="width:' + (max ? (x.q / max) * 100 : 0) + '%"></i></div></div>';
+    }).join("") + "</section>";
+}
+
+function vAgenda() {
+  var orders = load().orders;
+  var ini = addDays(monday(today()), ui.semana * 7);
+  if (isWeekend(today())) ini = addDays(ini, 7);
+  var dias = [0, 1, 2, 3, 4].map(function (i) { return iso(addDays(ini, i)); });
+  var fila = orders.filter(function (o) { return o.status === "aceito"; });
+  var marcados = orders.filter(function (o) { return o.status === "agendado" || o.status === "concluido"; })
+    .sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR") || a.inicio.localeCompare(b.inicio); });
+  return devHead("Gestão de tempo", "Segunda a sexta, das 10h às 20h. Cada início reserva " + CFG.blocoHoras + " horas.") +
+    (fila.length ? '<section class="queue"><h2>Falta escolher a data</h2>' + fila.map(function (o) {
+      return '<div><p><b>' + esc(o.nome) + "</b><span>" + prod(o.produto).nome + '</span></p><button class="btn sm org" data-agendar="' + o.id + '">' + ic("cal") + "Escolher data</button></div>";
+    }).join("") + "</section>" : "") +
+    '<div class="weeknav"><button class="btn sm ghost" data-semana="-1">Semana anterior</button><b>' + br(dias[0]).slice(0, 5) + " a " + br(dias[4]).slice(0, 5) + '</b><button class="btn sm ghost" data-semana="1">Próxima semana</button></div>' +
+    '<div class="week">' + dias.map(function (d) {
+      return '<section class="' + (d === iso(today()) ? "hoje" : "") + '"><h3>' + weekday(d) + " <span>" + br(d).slice(0, 5) + "</span></h3>" + CFG.slots.map(function (h) {
+        var o = ocupado(d, h);
+        return o ? '<button class="slot busy ' + o.status + '" data-agendar="' + o.id + '"><small>' + h + "h</small><b>" + esc(o.nome) + "</b><span>" + prod(o.produto).nome + "</span></button>"
+          : '<p class="slot"><small>' + h + "h</small><span>Livre</span></p>";
+      }).join("") + "</section>";
+    }).join("") + "</div>" +
+    '<section class="bynome"><h2>Por solicitante</h2>' + (marcados.length ? "<ul>" + marcados.map(function (o) {
+      return '<li><div><b>' + esc(o.nome) + "</b><span>" + prod(o.produto).nome + "</span></div><p>Início " + weekday(o.inicio) + ", " + br(o.inicio) + "<br>" + hora(o.slot) + "</p>" + tag(o) +
+        '<div class="acts"><button class="btn sm ghost" data-agendar="' + o.id + '">Mudar data</button>' + (o.status === "agendado" ? '<button class="btn sm ghost" data-concluir="' + o.id + '">Concluir</button>' : "") + "</div></li>";
+    }).join("") + "</ul>" : '<p class="empty">Nada agendado ainda. Aceite um pedido para começar.</p>') + "</section>";
+}
+
+/* Folha de agendamento */
+function abrirAgenda(id, date) {
+  var o = order(id), d = $("#sheet");
+  var dia = date || o.inicio || nthWorkday(1);
+  var dt = fromIso(dia), passado = dia < iso(today());
+  var aviso = isWeekend(dt) ? "Sábado e domingo não têm expediente. Escolha um dia de segunda a sexta." : passado ? "Essa data já passou." : "";
+  var agora = new Date();
+  d.innerHTML = '<form id="agendar"><header><div><h2 id="sheetTitle">Data de início</h2><p>' + esc(o.nome) + ", " + prod(o.produto).nome + '</p></div><button type="button" class="close" data-close aria-label="Fechar">' + ic("x") + "</button></header>" +
+    '<label>Dia<input type="date" id="dia" data-id="' + o.id + '" min="' + iso(today()) + '" value="' + dia + '"></label>' +
+    (aviso ? '<p class="err" role="alert">' + aviso + "</p>" : "<fieldset><legend>Horários de " + weekday(dia) + ", " + br(dia) + '</legend><div class="times">' + CFG.slots.map(function (h) {
+      var x = ocupado(dia, h, o.id), ja = dia === iso(today()) && h <= agora.getHours();
+      return '<button type="button" data-slot="' + h + '" ' + (x || ja ? "disabled" : "") + "><b>" + hora(h) + "</b><span>" + (x ? "Ocupado: " + esc(x.nome) : ja ? "Horário encerrado" : o.inicio === dia && o.slot === h ? "Data atual" : "Livre") + "</span></button>";
+    }).join("") + "</div></fieldset>") + "</form>";
+  if (!d.open) d.showModal();
+}
+
+/* ===== Render e eventos ===== */
+var VIEWS = { inicio: vInicio, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda };
+function render() { var r = route(); renderNav(r); $("#app").innerHTML = VIEWS[r](); $("#app").className = r.replace("/", "-"); }
+function irPara(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+var alvo = null, agendarDepois = null;
+window.addEventListener("hashchange", function () {
+  if ($("#sheet").open) $("#sheet").close();
+  render(); window.scrollTo(0, 0);
+  if (alvo) { irPara(alvo); alvo = null; }
+  if (agendarDepois) { abrirAgenda(agendarDepois); agendarDepois = null; }
+});
+
+document.addEventListener("click", function (e) {
+  if (e.target === $("#sheet")) { $("#sheet").close(); return; }
+  var el = e.target.closest("button,a"); if (!el) return;
+  var a = el.dataset;
+  if (a.goto) { if (route() === "catalogo") irPara(a.goto); else alvo = a.goto; return; }
+  if (a.pedir) return abrirPedido(a.pedir);
+  if ("close" in a) return $("#sheet").close();
+  if ("ver" in a) { ui.filtro = "todos"; location.hash = "dev/pedidos"; return; }
+  if (a.filtro) { ui.filtro = a.filtro; return render(); }
+  if (a.periodo) { ui.periodo = a.periodo; return render(); }
+  if (a.semana) { ui.semana += +a.semana; return render(); }
+  if (a.aceitar) { order(+a.aceitar).status = "aceito"; save(); ui.semana = 0; agendarDepois = +a.aceitar; location.hash = "dev/agenda"; return; }
+  if (a.recusar) { order(+a.recusar).status = "recusado"; save(); toast("Pedido recusado."); return render(); }
+  if (a.reabrir) { order(+a.reabrir).status = "novo"; save(); return render(); }
+  if (a.agendar) return abrirAgenda(+a.agendar);
+  if (a.pago) { var o = order(+a.pago); o.pago = !o.pago; save(); return render(); }
+  if (a.concluir) { order(+a.concluir).status = "concluido"; save(); toast("Trabalho concluído."); return render(); }
+  if (a.slot) {
+    var id = +$("#dia").dataset.id, dia = $("#dia").value, x = order(id);
+    x.inicio = dia; x.slot = +a.slot; if (x.status !== "concluido") x.status = "agendado"; save();
+    var base = monday(today()); if (isWeekend(today())) base = addDays(base, 7);
+    ui.semana = Math.round((monday(fromIso(dia)) - base) / 604800000);
+    $("#sheet").close(); render(); return toast(x.nome + " agendado para " + br(dia) + ", " + x.slot + "h.");
+  }
+  if ("reset" in a) {
+    if (!window.confirm("Apagar os pedidos deste aparelho e voltar aos exemplos?")) return;
+    memory = seed(); save(); ui.filtro = "todos"; ui.periodo = "30"; ui.semana = 0; render(); toast("Demonstração reiniciada.");
+  }
+});
+document.addEventListener("change", function (e) {
+  var t = e.target;
+  if (t.id === "dia" && t.value) abrirAgenda(+t.dataset.id, t.value);
+  if (t.id === "de") { ui.de = t.value; render(); }
+  if (t.id === "ate") { ui.ate = t.value; render(); }
+  if (t.name === "trabalho") $("#outroBox").hidden = t.value !== "Outro";
+});
+document.addEventListener("input", function (e) {
+  if (e.target.name !== "wpp") return;
+  var n = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = n.length > 6 ? "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(-4) : n.length > 2 ? "(" + n.slice(0, 2) + ") " + n.slice(2) : n;
+});
+document.addEventListener("submit", function (e) { e.preventDefault(); if (e.target.id === "pedido") enviarPedido(e.target); });
+
+render();
+})();
