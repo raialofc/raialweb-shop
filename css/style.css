@@ -227,3 +227,7 @@ dd b{color:var(--org);white-space:nowrap}
 @media(min-width:780px){.ln strong{font-size:17px}}
 .play img{width:100%!important;max-width:none;aspect-ratio:16/9;object-fit:cover}
 @media(min-width:780px){.play{grid-template-columns:1fr;justify-items:start}.play img{max-width:1080px}}
+.brand-over{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;opacity:.8;pointer-events:none;transform:translateY(6%)}
+.dev-photo figcaption{z-index:2}
+.dev-photo>img:first-child{filter:brightness(.6) contrast(1.08)}
+.brand-over{left:8%;right:auto;width:84%;opacity:.9;transform:translateY(10%)}
