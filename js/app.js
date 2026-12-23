@@ -4,6 +4,7 @@
 
 /* ===== Configuração: edite aqui ===== */
 var CFG = {
+  senhaHash: "f377cbe5d5e2bb5e66b9b9d3dd394fdc9b7103905989b62ce2db5ca74ba11ada",   // SHA-256 de "raialshop:" + senha (veja o README para trocar)
   whats: "5511954829424",
   whatsTxt: "(11) 95482-9424",
   insta: "raial.web",
@@ -151,10 +152,24 @@ var LOJA = [["inicio", "Início", "home"], ["catalogo", "Catálogo", "grid"]];
 var DEV = [["dev/pedidos", "Pedidos", "inbox"], ["dev/valores", "Valores", "chart"], ["dev/agenda", "Agenda", "cal"]];
 var ui = { filtro: "todos", periodo: "30", de: "", ate: "", semana: 0 };
 
+var AUTH = "raialshop-auth";
+function liberado() { try { return sessionStorage.getItem(AUTH) === "1"; } catch (e) { return false; } }
+function travado(r) { return r.indexOf("dev/") === 0 && !liberado(); }
+function sha256(t) {
+  if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("sem crypto"));
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  });
+}
+function vLogin() {
+  return '<div class="login"><span class="ok lock">' + ic("lock") + '</span><h1>Área do desenvolvedor</h1><p class="muted">Digite a senha para ver pedidos, valores e agenda.</p>' +
+    '<form id="login" novalidate><label>Senha<input type="password" name="senha" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="btn org full">Entrar</button></form>' +
+    '<a class="link" href="#inicio">Voltar à loja</a></div>';
+}
 function route() { var r = location.hash.slice(1); return LOJA.concat(DEV).some(function (x) { return x[0] === r; }) ? r : "inicio"; }
 
 function renderNav(r) {
-  var dev = r.indexOf("dev/") === 0;
+  var dev = r.indexOf("dev/") === 0 && !travado(r);
   var novos = load().orders.filter(function (o) { return o.status === "novo"; }).length;
   var items = dev ? DEV.concat([["inicio", "Ver loja", "home"]]) : LOJA.concat([["dev/pedidos", "Desenvolvedor", "lock"]]);
   $("#nav").innerHTML = items.map(function (x) {
@@ -167,7 +182,7 @@ function renderNav(r) {
 /* ===== Início ===== */
 function vInicio() {
   return '<section class="cover">' +
-    '<div class="cover-text"><p class="mark" aria-hidden="true"><i>R</i><b>W</b></p>' +
+    '<div class="cover-text"><img class="brand" src="img/raialweb.jpg" alt="Raial Web" width="720" height="720">' +
     "<h1>Raial Shop</h1>" +
     '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início. Tudo é criado e desenvolvido do zero para você.</p>' +
     '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
@@ -177,6 +192,7 @@ function vInicio() {
     "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os cinco produtos no catálogo.</span></li>" +
     "<li>" + ic("chat") + "<b>Envie o pedido</b><span>Informe seus dados e o seu tipo de trabalho.</span></li>" +
     "<li>" + ic("cal") + "<b>Combine a data</b><span>Pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>" +
+    '<section class="play"><img src="img/play.jpg" alt="Imagem ilustrativa gerada por IA: pessoas mostrando seus negócios no celular, com o texto Raial Web, dá o play" width="720" height="1280" loading="lazy"><p class="small">Imagem ilustrativa gerada por IA.</p></section>' +
     "<section><h2>Os produtos</h2><p class=\"muted\">Cada plano acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
     PRODUCTS.map(function (p) {
       return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>Criação de ' + p.nome + "</b><strong>" + money(p.preco) + "</strong></span>" + layersRow(p) + "</a></li>";
@@ -188,8 +204,9 @@ function rodape() {
 
 /* ===== Catálogo ===== */
 function vCatalogo() {
-  return '<div class="store"><img src="img/icon-192.png" alt="" width="72" height="72"><div><h1>Catálogo</h1><p>Criação e desenvolvimento do zero</p></div>' +
+  return '<div class="store"><img src="img/logo-rw.jpg" alt="" width="72" height="72"><div><h1>Catálogo</h1><p>Criação e desenvolvimento do zero</p></div>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Shop.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
+    '<img class="promo" src="img/card.jpg" alt="Raial Web: seu negócio online. Sites, catálogos, convites virtuais e apps PWA" width="900" height="1125">' +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + money(p.preco).replace(",00", "") + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + PRODUCTS.map(function (p) {
       return '<article class="product" id="' + p.id + '">' + art(p) + '<div class="body"><h2>' + p.nome + '</h2><p class="price">' + money(p.preco) + "</p><p>" + p.frase + "</p>" + layersRow(p) +
@@ -237,7 +254,7 @@ function enviarPedido(f) {
 
 /* ===== Área do desenvolvedor ===== */
 function devHead(titulo, sub) {
-  return '<div class="devhead"><div><h1>' + titulo + "</h1><p class=\"muted\">" + sub + '</p></div><button class="btn sm ghost" data-reset>Reiniciar demonstração</button></div>' +
+  return '<div class="devhead"><div><h1>' + titulo + "</h1><p class=\"muted\">" + sub + '</p></div><div class="acts"><button class="btn sm ghost" data-reset>Reiniciar demonstração</button><button class="btn sm ghost" data-sair>Bloquear</button></div></div>' +
     '<p class="demo-flag">Demonstração com pedidos fictícios. Os nomes são exemplos e não representam clientes reais.</p>';
 }
 function tag(o) { return '<span class="tag ' + STATUS[o.status].c + '">' + STATUS[o.status].t + "</span>"; }
@@ -348,7 +365,7 @@ function abrirAgenda(id, date) {
 
 /* ===== Render e eventos ===== */
 var VIEWS = { inicio: vInicio, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda };
-function render() { var r = route(); renderNav(r); $("#app").innerHTML = VIEWS[r](); $("#app").className = r.replace("/", "-"); }
+function render() { var r = route(); renderNav(r); $("#app").innerHTML = travado(r) ? vLogin() : VIEWS[r](); $("#app").className = r.replace("/", "-"); if (travado(r) && $("#login")) $("#login input").focus(); }
 function irPara(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
 var alvo = null, agendarDepois = null;
@@ -383,6 +400,7 @@ document.addEventListener("click", function (e) {
     ui.semana = Math.round((monday(fromIso(dia)) - base) / 604800000);
     $("#sheet").close(); render(); return toast(x.nome + " agendado para " + br(dia) + ", " + x.slot + "h.");
   }
+  if ("sair" in a) { try { sessionStorage.removeItem(AUTH); } catch (x) {} location.hash = "inicio"; return render(); }
   if ("reset" in a) {
     if (!window.confirm("Apagar os pedidos deste aparelho e voltar aos exemplos?")) return;
     memory = seed(); save(); ui.filtro = "todos"; ui.periodo = "30"; ui.semana = 0; render(); toast("Demonstração reiniciada.");
@@ -400,7 +418,17 @@ document.addEventListener("input", function (e) {
   var n = e.target.value.replace(/\D/g, "").slice(0, 11);
   e.target.value = n.length > 6 ? "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(-4) : n.length > 2 ? "(" + n.slice(0, 2) + ") " + n.slice(2) : n;
 });
-document.addEventListener("submit", function (e) { e.preventDefault(); if (e.target.id === "pedido") enviarPedido(e.target); });
+document.addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (e.target.id === "pedido") enviarPedido(e.target);
+  if (e.target.id === "login") {
+    var f = e.target, err = $(".err", f);
+    sha256("raialshop:" + f.senha.value).then(function (h) {
+      if (h === CFG.senhaHash) { try { sessionStorage.setItem(AUTH, "1"); } catch (x) {} render(); }
+      else { err.textContent = "Senha incorreta."; f.senha.value = ""; f.senha.focus(); }
+    }, function () { err.textContent = "Este navegador não permite verificar a senha. Abra o endereço https da loja."; });
+  }
+});
 
 render();
 })();
