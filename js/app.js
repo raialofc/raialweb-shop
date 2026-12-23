@@ -1,10 +1,11 @@
-/* Raial Shop: loja + área do desenvolvedor. Os dados ficam no navegador (localStorage). */
+/* Raial Shop: loja + área do desenvolvedor. Pedidos no Supabase; o modo demonstração usa só o navegador (localStorage). */
 (function () {
 "use strict";
 
 /* ===== Configuração: edite aqui ===== */
 var CFG = {
-  senhaHash: "f377cbe5d5e2bb5e66b9b9d3dd394fdc9b7103905989b62ce2db5ca74ba11ada",   // SHA-256 de "raialshop:" + senha (veja o README para trocar)
+  sbUrl: "https://dpzzrhjcqgkhenpxdqoc.supabase.co",
+  sbKey: "sb_publishable_dEWTypiX6dtPc8eIe6QcnQ_xnJYQc9G",   // chave pública: pode ficar no código, quem protege os dados é o RLS
   whats: "5511954829424",
   whatsTxt: "(11) 95482-9424",
   insta: "raial.web",
@@ -116,6 +117,32 @@ function waLink(num, msg) { return "https://wa.me/" + num + "?text=" + encodeURI
 
 /* ===== Dados ===== */
 var KEY = "raialshop-v1", memory = null;
+var DEMO = "raialshop-demo", real = { orders: [], ok: false };
+var sb = null, user = null;
+try { sb = window.supabase.createClient(CFG.sbUrl, CFG.sbKey); sb.auth.onAuthStateChange(function (ev, ses) { user = ses && ses.user ? ses.user.email : null; }); } catch (e) { sb = null; }
+function demo() { try { return sessionStorage.getItem(DEMO) === "1"; } catch (e) { return false; } }
+function fromDb(d) {
+  return { id: +d.id, nome: d.nome, wpp: d.wpp, email: d.email || "", uf: String(d.uf).trim(), cidade: d.cidade, produto: d.produto, preco: +d.valor,
+    trabalho: d.trabalho, outro: d.outro || "", criado: iso(new Date(d.criado)), status: d.status, pago: !!d.pago, inicio: d.inicio || "", slot: d.slot, exemplo: false };
+}
+function carregar() {
+  return sb.from("pedidos").select("*").order("id", { ascending: false }).then(function (r) {
+    if (r.error) throw r.error;
+    real.orders = r.data.map(fromDb); real.ok = true;
+  });
+}
+function mut(o, patch) {
+  for (var k in patch) o[k] = patch[k];
+  if (demo()) { save(); return Promise.resolve(true); }
+  var db = {};
+  ["status", "pago", "slot"].forEach(function (k) { if (k in patch) db[k] = patch[k]; });
+  if ("inicio" in patch) db.inicio = patch.inicio || null;
+  if ("preco" in patch) db.valor = patch.preco;
+  return sb.from("pedidos").update(db).eq("id", o.id).then(function (r) {
+    if (r.error) { toast(r.error.code === "23505" ? "Esse horário acabou de ser ocupado." : "Não foi possível salvar. Tente de novo."); real.ok = false; render(); return false; }
+    return true;
+  }, function () { toast("Sem conexão com o servidor."); real.ok = false; render(); return false; });
+}
 
 function nthWorkday(n) { // n>0 futuro, n<0 passado
   var d = today(), step = n > 0 ? 1 : -1, left = Math.abs(n);
@@ -143,11 +170,12 @@ function seed() {
   ] };
 }
 function load() {
+  if (!demo()) return real;
   if (memory) return memory;
   try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.orders) return (memory = s); } catch (e) {}
   memory = seed(); save(); return memory;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) {} }
+function save() { if (!demo()) return; try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) {} }
 function order(id) { return load().orders.filter(function (o) { return o.id === id; })[0]; }
 function ocupado(date, slot, ignore) {
   return load().orders.filter(function (o) { return o.id !== ignore && o.inicio === date && o.slot === slot && (o.status === "agendado" || o.status === "concluido"); })[0];
@@ -158,18 +186,12 @@ var LOJA = [["inicio", "Início", "home"], ["catalogo", "Catálogo", "grid"]];
 var DEV = [["dev/pedidos", "Pedidos", "inbox"], ["dev/valores", "Valores", "chart"], ["dev/agenda", "Agenda", "cal"]];
 var ui = { filtro: "todos", periodo: "30", de: "", ate: "", semana: 0 };
 
-var AUTH = "raialshop-auth";
-function liberado() { try { return sessionStorage.getItem(AUTH) === "1"; } catch (e) { return false; } }
+function liberado() { return demo() || !!user; }
 function travado(r) { return r.indexOf("dev/") === 0 && !liberado(); }
-function sha256(t) {
-  if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("sem crypto"));
-  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
-    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
-  });
-}
 function vLogin() {
-  return '<div class="login"><span class="ok lock">' + ic("lock") + '</span><h1>Área do desenvolvedor</h1><p class="muted">Digite a senha para ver pedidos, valores e agenda.</p>' +
-    '<form id="login" novalidate><label>Senha<input type="password" name="senha" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="btn org full">Entrar</button></form>' +
+  return '<div class="login"><span class="ok lock">' + ic("lock") + '</span><h1>Área do desenvolvedor</h1><p class="muted">Entre com o seu e-mail para ver pedidos, valores e agenda.</p>' +
+    '<form id="login" novalidate><label>E-mail<input type="email" name="email" autocomplete="username" required></label><label>Senha<input type="password" name="senha" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="btn org full">Entrar</button></form>' +
+    '<div class="demo-box"><p class="muted">Gravando um vídeo? O modo demonstração mostra pedidos fictícios, só neste aparelho, sem usar o banco de dados.</p><button class="btn ghost full" data-demo>Modo demonstração</button></div>' +
     '<a class="link" href="#inicio">Voltar à loja</a></div>';
 }
 function route() { var r = location.hash.slice(1); return LOJA.concat(DEV).some(function (x) { return x[0] === r; }) ? r : "inicio"; }
@@ -228,11 +250,12 @@ function abrirPedido(id) {
   d.innerHTML = '<form id="pedido" novalidate><header><div><h2 id="sheetTitle">' + p.nome + '</h2><p class="price">' + preco(p) + '</p></div><button type="button" class="close" data-close aria-label="Fechar">' + ic("x") + "</button></header>" +
     '<label>Seu nome<input name="nome" autocomplete="name" maxlength="60" required></label>' +
     '<label>Contato de WhatsApp<input name="wpp" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="15" required></label>' +
+    '<label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="120" required></label>' +
     '<div class="two"><label>Estado<select name="uf" required><option value="">UF</option>' + UFS.map(function (u) { return "<option>" + u + "</option>"; }).join("") + '</select></label><label>Cidade<input name="cidade" maxlength="60" required></label></div>' +
     '<label>Produto escolhido<select name="produto">' + PRODUCTS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === id ? " selected" : "") + ">" + x.nome + " (" + preco(x) + ")</option>"; }).join("") + "</select></label>" +
     '<fieldset><legend>Para que tipo de trabalho?</legend><div class="chips">' + TRABALHOS.map(function (t) { return '<label class="chip"><input type="radio" name="trabalho" value="' + esc(t) + '" required><span>' + t + "</span></label>"; }).join("") + "</div></fieldset>" +
     '<label id="outroBox" hidden>Descreva o seu trabalho<textarea name="outro" rows="3" maxlength="200"></textarea></label>' +
-    '<label class="consent"><input type="checkbox" name="ok" required><span>Autorizo o contato pelo WhatsApp sobre este pedido.</span></label>' +
+    '<label class="consent"><input type="checkbox" name="ok" required><span>Autorizo o contato pelo WhatsApp e por e-mail sobre este pedido. Uso os seus dados só para isso.</span></label>' +
     '<p class="err" role="alert"></p><button class="btn org full">Enviar pedido</button></form>';
   d.showModal(); d.scrollTop = 0;
 }
@@ -240,28 +263,43 @@ function enviarPedido(f) {
   var v = {}; new FormData(f).forEach(function (x, k) { v[k] = String(x).trim(); });
   var falta = !v.nome ? ["nome", "Informe o seu nome."] :
     (v.wpp || "").replace(/\D/g, "").length < 10 ? ["wpp", "Informe o WhatsApp com DDD."] :
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email || "") ? ["email", "Informe um e-mail válido."] :
     !v.uf ? ["uf", "Escolha o estado."] : !v.cidade ? ["cidade", "Informe a cidade."] :
     !v.trabalho ? ["trabalho", "Escolha o tipo de trabalho."] :
     v.trabalho === "Outro" && !v.outro ? ["outro", "Descreva o seu trabalho."] :
     !v.ok ? ["ok", "Marque a autorização de contato."] : null;
   if (falta) { $(".err", f).textContent = falta[1]; var campo = $('[name="' + falta[0] + '"]', f); campo.focus(); return; }
-  var s = load(), p = prod(v.produto);
-  var o = { id: ++s.seq, nome: v.nome, wpp: v.wpp, uf: v.uf, cidade: v.cidade, produto: p.id, preco: p.preco, trabalho: v.trabalho,
-    outro: v.trabalho === "Outro" ? v.outro : "", criado: iso(today()), status: "novo", pago: false, inicio: "", slot: null, exemplo: false };
-  s.orders.push(o); save();
-  var msg = "Olá, Kelvin! Fiz o pedido nº " + o.id + " na Raial Shop.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + preco(p) + ")\nTrabalho: " + trabalho(o);
-  $("#sheet").innerHTML = '<div class="done"><span class="ok">' + ic("check") + '</span><h2 id="sheetTitle">Pedido nº ' + o.id + " registrado</h2><p>" + esc(o.nome) + ", envie o resumo pelo WhatsApp para o pedido chegar ao Kelvin.</p>" +
-    '<div class="summary">' + esc(msg) + "</div>" +
+  var p = prod(v.produto), btn = $("button.full", f), outro = v.trabalho === "Outro" ? v.outro : "";
+  var o = { nome: v.nome, wpp: v.wpp, email: v.email, uf: v.uf, cidade: v.cidade, produto: p.id, preco: p.preco, trabalho: v.trabalho, outro: outro, criado: iso(today()), status: "novo", pago: false, inicio: "", slot: null, exemplo: false };
+  if (demo()) { var s = load(); o.id = ++s.seq; s.orders.push(o); save(); return confirmado(o, p); }
+  if (!sb) { $(".err", f).textContent = "Não foi possível conectar ao servidor. Fale com o Kelvin pelo WhatsApp."; return; }
+  btn.disabled = true; btn.textContent = "Enviando…";
+  sb.rpc("criar_pedido", { p_nome: o.nome, p_wpp: o.wpp, p_email: o.email, p_uf: o.uf, p_cidade: o.cidade, p_produto: o.produto, p_trabalho: o.trabalho, p_outro: outro }).then(function (r) {
+    if (r.error || !r.data) throw r.error || new Error("sem id");
+    o.id = +r.data; confirmado(o, p);
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = "Enviar pedido";
+    $(".err", f).textContent = "Não foi possível enviar agora. Tente de novo ou chame o Kelvin pelo WhatsApp.";
+  });
+}
+function confirmado(o, p) {
+  var msg = "Olá, Kelvin! Fiz o pedido nº " + o.id + " na Raial Shop.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nE-mail: " + o.email + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + preco(p) + ")\nTrabalho: " + trabalho(o);
+  $("#sheet").innerHTML = '<div class="done"><span class="ok">' + ic("check") + '</span><h2 id="sheetTitle">Pedido nº ' + o.id + " registrado</h2><p>" + esc(o.nome) + ", recebemos o seu pedido.</p>" +
+    '<div class="confirm"><p><b>WhatsApp confirmado:</b> ' + esc(o.wpp) + "</p><p><b>E-mail:</b> " + esc(o.email) + "</p><p>O Desenvolvedor irá entrar em contato. Aguarde.</p></div>" +
+    '<p class="muted">Quer agilizar? Envie o resumo pelo WhatsApp.</p><div class="summary">' + esc(msg) + "</div>" +
     '<a class="btn org full" target="_blank" rel="noopener" href="' + waLink(CFG.whats, msg) + '">' + ic("chat") + "Enviar pelo WhatsApp</a>" +
-    '<button class="btn ghost full" data-ver>' + ic("lock") + "Ver na área do desenvolvedor</button>" +
+    (liberado() ? '<button class="btn ghost full" data-ver>' + ic("lock") + "Ver na área do desenvolvedor</button>" : "") +
     '<button class="link" data-close>Voltar ao catálogo</button></div>';
   renderNav(route());
 }
 
 /* ===== Área do desenvolvedor ===== */
 function devHead(titulo, sub) {
-  return '<div class="devhead"><div><h1>' + titulo + "</h1><p class=\"muted\">" + sub + '</p></div><div class="acts"><button class="btn sm ghost" data-reset>Reiniciar demonstração</button><button class="btn sm ghost" data-sair>Bloquear</button></div></div>' +
-    '<p class="demo-flag">Demonstração com pedidos fictícios. Os nomes são exemplos e não representam clientes reais.</p>';
+  var acts = demo() ? '<button class="btn sm ghost" data-reset>Reiniciar demonstração</button><button class="btn sm ghost" data-sair>Sair da demonstração</button>' :
+    '<button class="btn sm ghost" data-atualizar>Atualizar</button><button class="btn sm ghost" data-senha>Trocar senha</button><button class="btn sm ghost" data-sair>Sair</button>';
+  return '<div class="devhead"><div><h1>' + titulo + "</h1><p class=\"muted\">" + sub + '</p></div><div class="acts">' + acts + "</div></div>" +
+    (demo() ? '<p class="demo-flag">Modo demonstração: pedidos fictícios guardados só neste aparelho. Os nomes são exemplos e não representam clientes reais.</p>' :
+      '<p class="muted small">Conectado como ' + esc(user) + ". Pedidos reais, salvos no servidor.</p>");
 }
 function tag(o) { return '<span class="tag ' + STATUS[o.status].c + '">' + STATUS[o.status].t + "</span>"; }
 
@@ -281,8 +319,9 @@ function vPedidos() {
       else if (o.status === "recusado") acts = '<button class="btn sm ghost" data-reabrir="' + o.id + '">Reabrir pedido</button>';
       else acts = '<a class="btn sm ghost" href="#dev/agenda">' + ic("cal") + br(o.inicio) + ", " + o.slot + "h</a>";
       if (VENDIDOS.indexOf(o.status) > -1) acts += '<button class="btn sm ' + (o.pago ? "paid" : "ghost") + '" data-pago="' + o.id + '" aria-pressed="' + o.pago + '">' + (o.pago ? ic("check") + "Pago" : "Marcar como pago") + "</button>";
+      if (o.status !== "recusado") acts += '<button class="btn sm ghost" data-valor="' + o.id + '">Ajustar valor</button>';
       return '<article class="order ' + o.status + '"><header><div><h2>' + esc(o.nome) + '</h2><p class="muted">Pedido nº ' + o.id + ", " + br(o.criado) + "</p></div>" + tag(o) + "</header><dl>" +
-        "<div><dt>" + ic("chat") + "WhatsApp</dt><dd>" + esc(o.wpp) + "</dd></div>" +
+        "<div><dt>" + ic("chat") + "WhatsApp</dt><dd>" + esc(o.wpp) + "</dd></div>" + (o.email ? "<div><dt>" + ic("chat") + 'E-mail</dt><dd class="mail">' + esc(o.email) + "</dd></div>" : "") +
         "<div><dt>" + ic("pin") + "Local</dt><dd>" + esc(o.cidade) + "/" + esc(o.uf) + "</dd></div>" +
         "<div><dt>" + ic(p.layers[p.layers.length - 1]) + "Produto</dt><dd>" + p.nome + " <b>" + money(o.preco) + "</b></dd></div>" +
         "<div><dt>" + ic("work") + "Trabalho</dt><dd>" + esc(trabalho(o)) + "</dd></div></dl><footer>" + acts + "</footer></article>";
@@ -371,12 +410,22 @@ function abrirAgenda(id, date) {
 
 /* ===== Render e eventos ===== */
 var VIEWS = { inicio: vInicio, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda };
-function render() { var r = route(); renderNav(r); $("#app").innerHTML = travado(r) ? vLogin() : VIEWS[r](); $("#app").className = r.replace("/", "-"); if (travado(r) && $("#login")) $("#login input").focus(); }
+function render() {
+  var r = route(), app = $("#app"); renderNav(r);
+  if (travado(r)) app.innerHTML = vLogin();
+  else if (r.indexOf("dev/") === 0 && !demo() && !real.ok) {
+    app.innerHTML = '<p class="empty">Carregando pedidos…</p>';
+    carregar().then(render, function () { app.innerHTML = '<p class="empty">Não foi possível carregar os pedidos. Verifique a conexão e tente de novo.</p><div class="acts"><button class="btn ghost" data-atualizar>Tentar de novo</button><button class="btn ghost" data-sair>Sair</button></div>'; });
+  } else app.innerHTML = VIEWS[r]();
+  app.className = r.replace("/", "-");
+  if (travado(r) && $("#login")) $("#login input").focus();
+}
 function irPara(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
 var alvo = null, agendarDepois = null;
 window.addEventListener("hashchange", function () {
   if ($("#sheet").open) $("#sheet").close();
+  if (route().indexOf("dev/") !== 0) real.ok = false;
   render(); window.scrollTo(0, 0);
   if (alvo) { irPara(alvo); alvo = null; }
   if (agendarDepois) { abrirAgenda(agendarDepois); agendarDepois = null; }
@@ -393,20 +442,35 @@ document.addEventListener("click", function (e) {
   if (a.filtro) { ui.filtro = a.filtro; return render(); }
   if (a.periodo) { ui.periodo = a.periodo; return render(); }
   if (a.semana) { ui.semana += +a.semana; return render(); }
-  if (a.aceitar) { order(+a.aceitar).status = "aceito"; save(); ui.semana = 0; agendarDepois = +a.aceitar; location.hash = "dev/agenda"; return; }
-  if (a.recusar) { order(+a.recusar).status = "recusado"; save(); toast("Pedido recusado."); return render(); }
-  if (a.reabrir) { order(+a.reabrir).status = "novo"; save(); return render(); }
+  if (a.aceitar) { var oa = order(+a.aceitar); return mut(oa, { status: "aceito" }).then(function (ok) { if (ok) { ui.semana = 0; agendarDepois = oa.id; location.hash = "dev/agenda"; } }); }
+  if (a.recusar) return mut(order(+a.recusar), { status: "recusado" }).then(function (ok) { if (ok) { toast("Pedido recusado."); render(); } });
+  if (a.reabrir) return mut(order(+a.reabrir), { status: "novo" }).then(function (ok) { if (ok) render(); });
   if (a.agendar) return abrirAgenda(+a.agendar);
-  if (a.pago) { var o = order(+a.pago); o.pago = !o.pago; save(); return render(); }
-  if (a.concluir) { order(+a.concluir).status = "concluido"; save(); toast("Trabalho concluído."); return render(); }
+  if (a.pago) { var op = order(+a.pago); return mut(op, { pago: !op.pago }).then(function (ok) { if (ok) render(); }); }
+  if (a.concluir) return mut(order(+a.concluir), { status: "concluido" }).then(function (ok) { if (ok) { toast("Trabalho concluído."); render(); } });
+  if (a.valor) {
+    var ov = order(+a.valor), txt = window.prompt("Valor combinado para o pedido nº " + ov.id + " (R$)", String(ov.preco)); if (txt === null) return;
+    var n = parseFloat(String(txt).replace(/\./g, "").replace(",", ".")); if (!(n >= 0) || n > 1000000) return toast("Valor inválido.");
+    return mut(ov, { preco: n }).then(function (ok) { if (ok) render(); });
+  }
+  if ("atualizar" in a) { real.ok = false; return render(); }
+  if ("demo" in a) { try { sessionStorage.setItem(DEMO, "1"); } catch (x) {} memory = null; location.hash = "dev/pedidos"; return render(); }
+  if ("senha" in a) return abrirSenha();
   if (a.slot) {
     var id = +$("#dia").dataset.id, dia = $("#dia").value, x = order(id);
-    x.inicio = dia; x.slot = +a.slot; if (x.status !== "concluido") x.status = "agendado"; save();
-    var base = monday(today()); if (isWeekend(today())) base = addDays(base, 7);
-    ui.semana = Math.round((monday(fromIso(dia)) - base) / 604800000);
-    $("#sheet").close(); render(); return toast(x.nome + " agendado para " + br(dia) + ", " + x.slot + "h.");
+    return mut(x, { inicio: dia, slot: +a.slot, status: x.status === "concluido" ? "concluido" : "agendado" }).then(function (ok) {
+      if (!ok) { $("#sheet").close(); return; }
+      var base = monday(today()); if (isWeekend(today())) base = addDays(base, 7);
+      ui.semana = Math.round((monday(fromIso(dia)) - base) / 604800000);
+      $("#sheet").close(); render(); toast(x.nome + " agendado para " + br(dia) + ", " + x.slot + "h.");
+    });
   }
-  if ("sair" in a) { try { sessionStorage.removeItem(AUTH); } catch (x) {} location.hash = "inicio"; return render(); }
+  if ("sair" in a) {
+    try { sessionStorage.removeItem(DEMO); } catch (x) {}
+    memory = null; real.ok = false; real.orders = []; user = null;
+    if (sb) sb.auth.signOut().catch(function () {});
+    if (location.hash === "#inicio") render(); else location.hash = "inicio"; return;
+  }
   if ("reset" in a) {
     if (!window.confirm("Apagar os pedidos deste aparelho e voltar aos exemplos?")) return;
     memory = seed(); save(); ui.filtro = "todos"; ui.periodo = "30"; ui.semana = 0; render(); toast("Demonstração reiniciada.");
@@ -427,14 +491,34 @@ document.addEventListener("input", function (e) {
 document.addEventListener("submit", function (e) {
   e.preventDefault();
   if (e.target.id === "pedido") enviarPedido(e.target);
+  if (e.target.id === "senha") trocarSenha(e.target);
   if (e.target.id === "login") {
-    var f = e.target, err = $(".err", f);
-    sha256("raialshop:" + f.senha.value).then(function (h) {
-      if (h === CFG.senhaHash) { try { sessionStorage.setItem(AUTH, "1"); } catch (x) {} render(); }
-      else { err.textContent = "Senha incorreta."; f.senha.value = ""; f.senha.focus(); }
-    }, function () { err.textContent = "Este navegador não permite verificar a senha. Abra o endereço https da loja."; });
+    var f = e.target, err = $(".err", f), btn = $("button", f);
+    if (!sb) { err.textContent = "Não foi possível conectar ao servidor."; return; }
+    btn.disabled = true;
+    sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.senha.value }).then(function (r) {
+      btn.disabled = false;
+      if (r.error || !r.data.session) { err.textContent = "E-mail ou senha incorretos."; f.senha.value = ""; f.senha.focus(); return; }
+      user = r.data.session.user.email; real.ok = false; render();
+    }, function () { btn.disabled = false; err.textContent = "Sem conexão com o servidor. Tente de novo."; });
   }
 });
 
-render();
+function abrirSenha() {
+  var d = $("#sheet");
+  d.innerHTML = '<form id="senha"><header><div><h2 id="sheetTitle">Trocar senha</h2><p>Use pelo menos 10 caracteres.</p></div><button type="button" class="close" data-close aria-label="Fechar">' + ic("x") + "</button></header>" +
+    '<label>Nova senha<input type="password" name="nova" autocomplete="new-password" minlength="10" required></label><p class="err" role="alert"></p><button class="btn org full">Salvar nova senha</button></form>';
+  d.showModal();
+}
+function trocarSenha(f) {
+  var v = f.nova.value, err = $(".err", f);
+  if (v.length < 10) { err.textContent = "A senha precisa ter pelo menos 10 caracteres."; return; }
+  sb.auth.updateUser({ password: v }).then(function (r) {
+    if (r.error) { err.textContent = "Não foi possível trocar a senha. Entre de novo e tente outra vez."; return; }
+    $("#sheet").close(); toast("Senha alterada.");
+  });
+}
+
+function start() { render(); }
+if (sb) sb.auth.getSession().then(function (r) { user = r.data.session ? r.data.session.user.email : null; }).catch(function () {}).then(start); else start();
 })();

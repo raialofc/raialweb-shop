@@ -239,3 +239,12 @@ dd b{color:var(--org);white-space:nowrap}
 .brand-over{left:auto;right:-4%;width:70%;opacity:.95;transform:translateY(14%)}
 .brand-over{right:2%;width:60%;transform:translateY(10%)}
 .brand-over{right:0;width:64%;opacity:.72;transform:translateY(24%)}
+
+/* Supabase: login, confirmação e avisos */
+.login label{display:block;text-align:left;margin-bottom:12px}
+.demo-box{margin:22px 0 8px;padding-top:18px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.demo-box .muted{font-size:13px;margin-bottom:10px}
+.confirm{margin:14px 0;padding:12px 14px;border-radius:14px;background:rgba(124,58,237,.16);border:1px solid rgba(124,58,237,.4);text-align:left}
+.confirm p{margin:4px 0}
+.small{font-size:13px;margin-top:10px}
+.mail{overflow-wrap:anywhere}
