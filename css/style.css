@@ -223,3 +223,5 @@ dd b{color:var(--org);white-space:nowrap}
 .ok.lock .i{stroke-width:2}
 .devhead .acts{grid-column:auto}
 .brand{width:min(100%,230px)}@media(min-width:780px){.brand{width:min(100%,340px)}}
+.price small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+@media(min-width:780px){.ln strong{font-size:17px}}

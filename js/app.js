@@ -12,9 +12,12 @@ var CFG = {
   blocoHoras: 2
 };
 
-var LAYERS = { site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
+var LAYERS = { convite: "Convite", site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
 
 var PRODUCTS = [
+  { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
+    frase: "Seu convite em uma página, pronto para enviar pelo WhatsApp.",
+    obs: ["Criação e desenvolvimento do zero", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
   { id: "p1", nome: "Sites", preco: 200, layers: ["site"],
     frase: "Sua vitrine na internet, aberta o dia todo.",
     obs: ["Criação e desenvolvimento do zero", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
@@ -33,7 +36,7 @@ var PRODUCTS = [
 ];
 
 var TRABALHOS = [
-  "Músico(a) / Artista", "Confeiteiro(a) / Padeiro(a)", "Designer de sobrancelhas", "Manicure / Nail designer",
+  "Músico(a) / Artista", "Evento / Festa", "Confeiteiro(a) / Padeiro(a)", "Designer de sobrancelhas", "Manicure / Nail designer",
   "Barbeiro(a) / Cabeleireiro(a)", "Mecânico(a)", "Clínica (saúde ou estética)", "Lojista / Comércio",
   "Restaurante / Lanchonete", "Personal trainer", "Outro"
 ];
@@ -54,6 +57,7 @@ var I = {
   work: '<path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/>',
   chart: '<path d="M4 20V4M4 20h16M8 17v-5M13 17V8M18 17v-7"/>',
   cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+  convite: '<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>',
   site: '<path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/>',
   app: '<path d="M7 3h10v18H7zM11 18h2"/>',
   ia: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 16v5M16.500 18.500h5"/>',
@@ -71,6 +75,7 @@ function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'
 /* Ilustração do produto: cada camada contratada acrescenta um elemento. */
 function art(p) {
   var has = function (k) { return p.layers.indexOf(k) > -1; };
+  if (has("convite")) return '<svg class="art" viewBox="0 0 320 170" role="img" aria-label="Ilustração: convite virtual"><circle cx="262" cy="30" r="86" fill="#7c3aed" opacity=".28"/><circle cx="30" cy="166" r="64" fill="#fb923c" opacity=".14"/><rect x="40" y="44" width="150" height="104" rx="12" fill="#f3efff"/><path d="M40 56l75 52 75-52" fill="none" stroke="#a78bfa" stroke-width="6" stroke-linejoin="round"/><circle cx="115" cy="108" r="14" fill="#fb923c"/><path d="M115 117s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="#2a1305"/><rect x="204" y="30" width="76" height="132" rx="12" fill="#1a0d2e" stroke="#f3efff" stroke-width="4"/><rect x="214" y="48" width="56" height="40" rx="6" fill="#a78bfa"/><rect x="214" y="98" width="56" height="8" rx="4" fill="#f3efff"/><rect x="214" y="112" width="40" height="8" rx="4" fill="#f3efff" opacity=".6"/><rect x="214" y="132" width="56" height="18" rx="9" fill="#fb923c"/></svg>';
   var s = '<svg class="art" viewBox="0 0 320 170" role="img" aria-label="Ilustração: ' + p.layers.map(function (k) { return LAYERS[k]; }).join(", ") + '">';
   s += '<circle cx="262" cy="30" r="86" fill="#7c3aed" opacity=".28"/><circle cx="30" cy="166" r="64" fill="#fb923c" opacity=".14"/>';
   s += '<rect x="34" y="24" width="190" height="124" rx="12" fill="#f3efff"/><rect x="34" y="24" width="190" height="24" rx="12" fill="#a78bfa"/><rect x="34" y="38" width="190" height="10" fill="#a78bfa"/><circle cx="48" cy="36" r="3.500" fill="#12081f"/><circle cx="60" cy="36" r="3.500" fill="#12081f"/>';
@@ -83,7 +88,7 @@ function art(p) {
   return s + "</svg>";
 }
 function layersRow(p) {
-  return '<ul class="layers">' + Object.keys(LAYERS).map(function (k) {
+  return '<ul class="layers">' + Object.keys(LAYERS).filter(function (k) { return k !== "convite" || p.layers.indexOf("convite") > -1; }).filter(function (k) { return p.layers.indexOf("convite") < 0 || k === "convite"; }).map(function (k) {
     var on = p.layers.indexOf(k) > -1;
     return '<li class="' + (on ? "on" : "off") + '">' + ic(k) + "<span>" + LAYERS[k] + "</span><span class=\"sr\">" + (on ? " incluído" : " não incluído") + "</span></li>";
   }).join("") + "</ul>";
@@ -92,6 +97,7 @@ function layersRow(p) {
 /* ===== Utilidades ===== */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function preco(p) { return (p.aPartir ? "a partir de " : "") + money(p.preco); }
 function money(n) { return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 function prod(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -195,7 +201,7 @@ function vInicio() {
     '<section class="play"><img src="img/play.jpg" alt="Imagem ilustrativa gerada por IA: pessoas mostrando seus negócios no celular, com o texto Raial Web, dá o play" width="720" height="1280" loading="lazy"><p class="small">Imagem ilustrativa gerada por IA.</p></section>' +
     "<section><h2>Os produtos</h2><p class=\"muted\">Cada plano acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
     PRODUCTS.map(function (p) {
-      return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>Criação de ' + p.nome + "</b><strong>" + money(p.preco) + "</strong></span>" + layersRow(p) + "</a></li>";
+      return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>Criação de ' + p.nome + "</b><strong>" + preco(p) + "</strong></span>" + layersRow(p) + "</a></li>";
     }).join("") + "</ul></section>" + rodape();
 }
 function rodape() {
@@ -209,7 +215,7 @@ function vCatalogo() {
     '<img class="promo" src="img/card.jpg" alt="Raial Web: seu negócio online. Sites, catálogos, convites virtuais e apps PWA" width="900" height="1125">' +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + money(p.preco).replace(",00", "") + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + PRODUCTS.map(function (p) {
-      return '<article class="product" id="' + p.id + '">' + art(p) + '<div class="body"><h2>' + p.nome + '</h2><p class="price">' + money(p.preco) + "</p><p>" + p.frase + "</p>" + layersRow(p) +
+      return '<article class="product" id="' + p.id + '">' + art(p) + '<div class="body"><h2>' + p.nome + '</h2><p class="price">' + preco(p) + "</p><p>" + p.frase + "</p>" + layersRow(p) +
         "<ul class=\"obs\">" + p.obs.map(function (o) { return "<li>" + ic("check") + o + "</li>"; }).join("") + "</ul>" +
         '<button class="btn org full" data-pedir="' + p.id + '">Pedir este plano</button></div></article>';
     }).join("") + "</div>" +
@@ -219,11 +225,11 @@ function vCatalogo() {
 /* ===== Folha de pedido ===== */
 function abrirPedido(id) {
   var p = prod(id), d = $("#sheet");
-  d.innerHTML = '<form id="pedido" novalidate><header><div><h2 id="sheetTitle">' + p.nome + '</h2><p class="price">' + money(p.preco) + '</p></div><button type="button" class="close" data-close aria-label="Fechar">' + ic("x") + "</button></header>" +
+  d.innerHTML = '<form id="pedido" novalidate><header><div><h2 id="sheetTitle">' + p.nome + '</h2><p class="price">' + preco(p) + '</p></div><button type="button" class="close" data-close aria-label="Fechar">' + ic("x") + "</button></header>" +
     '<label>Seu nome<input name="nome" autocomplete="name" maxlength="60" required></label>' +
     '<label>Contato de WhatsApp<input name="wpp" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="15" required></label>' +
     '<div class="two"><label>Estado<select name="uf" required><option value="">UF</option>' + UFS.map(function (u) { return "<option>" + u + "</option>"; }).join("") + '</select></label><label>Cidade<input name="cidade" maxlength="60" required></label></div>' +
-    '<label>Produto escolhido<select name="produto">' + PRODUCTS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === id ? " selected" : "") + ">" + x.nome + " (" + money(x.preco) + ")</option>"; }).join("") + "</select></label>" +
+    '<label>Produto escolhido<select name="produto">' + PRODUCTS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === id ? " selected" : "") + ">" + x.nome + " (" + preco(x) + ")</option>"; }).join("") + "</select></label>" +
     '<fieldset><legend>Para que tipo de trabalho?</legend><div class="chips">' + TRABALHOS.map(function (t) { return '<label class="chip"><input type="radio" name="trabalho" value="' + esc(t) + '" required><span>' + t + "</span></label>"; }).join("") + "</div></fieldset>" +
     '<label id="outroBox" hidden>Descreva o seu trabalho<textarea name="outro" rows="3" maxlength="200"></textarea></label>' +
     '<label class="consent"><input type="checkbox" name="ok" required><span>Autorizo o contato pelo WhatsApp sobre este pedido.</span></label>' +
@@ -243,7 +249,7 @@ function enviarPedido(f) {
   var o = { id: ++s.seq, nome: v.nome, wpp: v.wpp, uf: v.uf, cidade: v.cidade, produto: p.id, preco: p.preco, trabalho: v.trabalho,
     outro: v.trabalho === "Outro" ? v.outro : "", criado: iso(today()), status: "novo", pago: false, inicio: "", slot: null, exemplo: false };
   s.orders.push(o); save();
-  var msg = "Olá, Kelvin! Fiz o pedido nº " + o.id + " na Raial Shop.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + money(p.preco) + ")\nTrabalho: " + trabalho(o);
+  var msg = "Olá, Kelvin! Fiz o pedido nº " + o.id + " na Raial Shop.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + preco(p) + ")\nTrabalho: " + trabalho(o);
   $("#sheet").innerHTML = '<div class="done"><span class="ok">' + ic("check") + '</span><h2 id="sheetTitle">Pedido nº ' + o.id + " registrado</h2><p>" + esc(o.nome) + ", envie o resumo pelo WhatsApp para o pedido chegar ao Kelvin.</p>" +
     '<div class="summary">' + esc(msg) + "</div>" +
     '<a class="btn org full" target="_blank" rel="noopener" href="' + waLink(CFG.whats, msg) + '">' + ic("chat") + "Enviar pelo WhatsApp</a>" +
