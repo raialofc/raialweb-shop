@@ -227,24 +227,10 @@ dd b{color:var(--org);white-space:nowrap}
 @media(min-width:780px){.ln strong{font-size:17px}}
 .play img{width:100%!important;max-width:none;aspect-ratio:16/9;object-fit:cover}
 @media(min-width:780px){.play{grid-template-columns:1fr;justify-items:start}.play img{max-width:1080px}}
-.brand-over{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;opacity:.8;pointer-events:none;transform:translateY(6%)}
-.dev-photo figcaption{z-index:2}
-.dev-photo>img:first-child{filter:brightness(.6) contrast(1.08)}
-.brand-over{left:8%;right:auto;width:84%;opacity:.9;transform:translateY(10%)}
 .dev-photo{overflow:visible;background:none;border-radius:0}
-.stage{position:relative;border-radius:28px 28px 90px 28px;overflow:hidden;background:var(--panel)}
-.stage>img:first-child{filter:brightness(.7) contrast(1.05)}
-.dev-photo figcaption{position:static;inset:auto;padding:12px 4px 0;background:none}
+.dev-photo figcaption{position:static;inset:auto;padding:12px 4px 0;background:none;z-index:2}
 .dev-photo b{font-size:28px}
-.brand-over{left:auto;right:-4%;width:70%;opacity:.95;transform:translateY(14%)}
-.brand-over{right:2%;width:60%;transform:translateY(10%)}
-.brand-over{right:0;width:64%;opacity:.72;transform:translateY(24%)}
-
-/* Supabase: login, confirmação e avisos */
-.login label{display:block;text-align:left;margin-bottom:12px}
-.demo-box{margin:22px 0 8px;padding-top:18px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
-.demo-box .muted{font-size:13px;margin-bottom:10px}
-.confirm{margin:14px 0;padding:12px 14px;border-radius:14px;background:rgba(124,58,237,.16);border:1px solid rgba(124,58,237,.4);text-align:left}
-.confirm p{margin:4px 0}
-.small{font-size:13px;margin-top:10px}
-.mail{overflow-wrap:anywhere}
+.stage{position:relative;aspect-ratio:4/4.6;border-radius:28px 28px 90px 28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#3b1a6b 0%,#1c0d33 55%,#12081f 100%)}
+.dev-photo .stage img{position:absolute;display:block;height:auto;aspect-ratio:auto;object-fit:contain}
+.dev-photo .brand-back{left:-4%;top:-2%;width:108%;opacity:1}
+.dev-photo .person{left:9%;bottom:0;width:82%;height:auto;filter:contrast(1.04) brightness(.96)}

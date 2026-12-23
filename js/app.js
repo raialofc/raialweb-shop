@@ -214,7 +214,7 @@ function vInicio() {
     "<h1>Raial Shop</h1>" +
     '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início. Tudo é criado e desenvolvido do zero para você.</p>' +
     '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
-    '<figure class="dev-photo"><div class="stage"><img src="img/kelvin.jpg" alt="Kelvin Raial, desenvolvedor da Raial Web" width="1000" height="1250"><img class="brand-over" src="img/raialweb.png" alt="Raial Web" width="640" height="640"></div><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP</figcaption></figure>' +
+    '<figure class="dev-photo"><div class="stage"><img class="brand-back" src="img/raialweb.png" alt="Raial Web" width="640" height="640"><img class="person" src="img/kelvin-cut.webp" alt="Kelvin Raial, desenvolvedor da Raial Web" width="880" height="1100"></div><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP</figcaption></figure>' +
     "</section>" +
     '<section class="how"><h2>Como pedir</h2><ol>' +
     "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os cinco produtos no catálogo.</span></li>" +
