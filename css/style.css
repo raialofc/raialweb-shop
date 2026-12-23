@@ -225,3 +225,5 @@ dd b{color:var(--org);white-space:nowrap}
 .brand{width:min(100%,230px)}@media(min-width:780px){.brand{width:min(100%,340px)}}
 .price small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
 @media(min-width:780px){.ln strong{font-size:17px}}
+.play img{width:100%!important;max-width:none;aspect-ratio:16/9;object-fit:cover}
+@media(min-width:780px){.play{grid-template-columns:1fr;justify-items:start}.play img{max-width:1080px}}

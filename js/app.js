@@ -198,7 +198,7 @@ function vInicio() {
     "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os cinco produtos no catálogo.</span></li>" +
     "<li>" + ic("chat") + "<b>Envie o pedido</b><span>Informe seus dados e o seu tipo de trabalho.</span></li>" +
     "<li>" + ic("cal") + "<b>Combine a data</b><span>Pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>" +
-    '<section class="play"><img src="img/play.jpg" alt="Imagem ilustrativa gerada por IA: pessoas mostrando seus negócios no celular, com o texto Raial Web, dá o play" width="720" height="1280" loading="lazy"><p class="small">Imagem ilustrativa gerada por IA.</p></section>' +
+    '<section class="play"><img src="img/play.jpg" alt="Imagem ilustrativa gerada por IA: pessoas mostrando seus negócios no celular, com o texto Raial Web, dá o play" width="1200" height="675" loading="lazy"><p class="small">Imagem ilustrativa gerada por IA.</p></section>' +
     "<section><h2>Os produtos</h2><p class=\"muted\">Cada plano acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
     PRODUCTS.map(function (p) {
       return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>Criação de ' + p.nome + "</b><strong>" + preco(p) + "</strong></span>" + layersRow(p) + "</a></li>";
