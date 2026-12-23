@@ -231,3 +231,11 @@ dd b{color:var(--org);white-space:nowrap}
 .dev-photo figcaption{z-index:2}
 .dev-photo>img:first-child{filter:brightness(.6) contrast(1.08)}
 .brand-over{left:8%;right:auto;width:84%;opacity:.9;transform:translateY(10%)}
+.dev-photo{overflow:visible;background:none;border-radius:0}
+.stage{position:relative;border-radius:28px 28px 90px 28px;overflow:hidden;background:var(--panel)}
+.stage>img:first-child{filter:brightness(.7) contrast(1.05)}
+.dev-photo figcaption{position:static;inset:auto;padding:12px 4px 0;background:none}
+.dev-photo b{font-size:28px}
+.brand-over{left:auto;right:-4%;width:70%;opacity:.95;transform:translateY(14%)}
+.brand-over{right:2%;width:60%;transform:translateY(10%)}
+.brand-over{right:0;width:64%;opacity:.72;transform:translateY(24%)}
