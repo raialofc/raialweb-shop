@@ -188,7 +188,7 @@ function renderNav(r) {
 /* ===== Início ===== */
 function vInicio() {
   return '<section class="cover">' +
-    '<div class="cover-text">'' +
+    '<div class="cover-text">' +
     "<h1>Raial Shop</h1>" +
     '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início. Tudo é criado e desenvolvido do zero para você.</p>' +
     '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
