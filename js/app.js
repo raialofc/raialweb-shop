@@ -13,9 +13,12 @@ var CFG = {
   blocoHoras: 2
 };
 
-var LAYERS = { convite: "Convite", site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
+var LAYERS = { video: "Vídeo", convite: "Convite", site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
 
 var PRODUCTS = [
+  { id: "p6", nome: "Vídeo de IA", preco: 50, aPartir: true, layers: ["video"],
+    frase: "Um vídeo curto feito com inteligência artificial para divulgar o seu negócio.",
+    obs: ["Criação do zero com inteligência artificial", "Vídeo curto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
   { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
     frase: "Seu convite em uma página, pronto para enviar pelo WhatsApp.",
     obs: ["Criação e desenvolvimento do zero", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
@@ -58,6 +61,7 @@ var I = {
   work: '<path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/>',
   chart: '<path d="M4 20V4M4 20h16M8 17v-5M13 17V8M18 17v-7"/>',
   cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+  video: '<path d="M3 6h13v12H3zM16 10l5-3v10l-5-3z"/>',
   convite: '<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>',
   site: '<path d="M3 5h18v14H3zM3 9h18M6 7h.01M9 7h.01"/>',
   app: '<path d="M7 3h10v18H7zM11 18h2"/>',
@@ -76,6 +80,7 @@ function ic(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'
 /* Ilustração do produto: cada camada contratada acrescenta um elemento. */
 function art(p) {
   var has = function (k) { return p.layers.indexOf(k) > -1; };
+  if (has("video")) return '<svg class="art" viewBox="0 0 320 170" role="img" aria-label="Ilustração: vídeo de IA"><circle cx="262" cy="30" r="86" fill="#7c3aed" opacity=".28"/><circle cx="30" cy="166" r="64" fill="#fb923c" opacity=".14"/><rect x="54" y="26" width="212" height="118" rx="14" fill="#f3efff"/><rect x="54" y="26" width="212" height="22" rx="14" fill="#a78bfa"/><rect x="54" y="38" width="212" height="10" fill="#a78bfa"/><rect x="66" y="58" width="188" height="68" rx="8" fill="#1a0d2e"/><circle cx="160" cy="92" r="22" fill="#fb923c"/><path d="M153 80l20 12-20 12z" fill="#2a1305"/><rect x="66" y="132" width="120" height="6" rx="3" fill="#d8ccfb"/><rect x="66" y="132" width="52" height="6" rx="3" fill="#7c3aed"/><g transform="translate(246 6)"><circle cx="24" cy="24" r="22" fill="#fb923c"/><path d="M24 11l3.500 9.500L37 24l-9.500 3.500L24 37l-3.500-9.500L11 24l9.500-3.500z" fill="#2a1305"/></g></svg>';
   if (has("convite")) return '<svg class="art" viewBox="0 0 320 170" role="img" aria-label="Ilustração: convite virtual"><circle cx="262" cy="30" r="86" fill="#7c3aed" opacity=".28"/><circle cx="30" cy="166" r="64" fill="#fb923c" opacity=".14"/><rect x="40" y="44" width="150" height="104" rx="12" fill="#f3efff"/><path d="M40 56l75 52 75-52" fill="none" stroke="#a78bfa" stroke-width="6" stroke-linejoin="round"/><circle cx="115" cy="108" r="14" fill="#fb923c"/><path d="M115 117s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="#2a1305"/><rect x="204" y="30" width="76" height="132" rx="12" fill="#1a0d2e" stroke="#f3efff" stroke-width="4"/><rect x="214" y="48" width="56" height="40" rx="6" fill="#a78bfa"/><rect x="214" y="98" width="56" height="8" rx="4" fill="#f3efff"/><rect x="214" y="112" width="40" height="8" rx="4" fill="#f3efff" opacity=".6"/><rect x="214" y="132" width="56" height="18" rx="9" fill="#fb923c"/></svg>';
   var s = '<svg class="art" viewBox="0 0 320 170" role="img" aria-label="Ilustração: ' + p.layers.map(function (k) { return LAYERS[k]; }).join(", ") + '">';
   s += '<circle cx="262" cy="30" r="86" fill="#7c3aed" opacity=".28"/><circle cx="30" cy="166" r="64" fill="#fb923c" opacity=".14"/>';
@@ -89,7 +94,7 @@ function art(p) {
   return s + "</svg>";
 }
 function layersRow(p) {
-  return '<ul class="layers">' + Object.keys(LAYERS).filter(function (k) { return k !== "convite" || p.layers.indexOf("convite") > -1; }).filter(function (k) { return p.layers.indexOf("convite") < 0 || k === "convite"; }).map(function (k) {
+  return '<ul class="layers">' + Object.keys(LAYERS).filter(function (k) { var solo = k === "convite" || k === "video"; var temSolo = p.layers.indexOf("convite") > -1 || p.layers.indexOf("video") > -1; return temSolo ? p.layers.indexOf(k) > -1 : !solo; }).map(function (k) {
     var on = p.layers.indexOf(k) > -1;
     return '<li class="' + (on ? "on" : "off") + '">' + ic(k) + "<span>" + LAYERS[k] + "</span><span class=\"sr\">" + (on ? " incluído" : " não incluído") + "</span></li>";
   }).join("") + "</ul>";
@@ -214,10 +219,10 @@ function vInicio() {
     "<h1>Raial Shop</h1>" +
     '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início. Tudo é criado e desenvolvido do zero para você.</p>' +
     '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
-    '<figure class="dev-photo"><div class="stage"><img class="brand-back" src="img/raialweb.png" alt="Raial Web" width="640" height="640"><img class="person" src="img/kelvin-cut.webp" alt="Kelvin Raial, desenvolvedor da Raial Web" width="880" height="1100"></div><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP</figcaption></figure>' +
+    '<figure class="dev-photo"><div class="stage"><img class="brand-back" src="img/raialweb.png" alt="Raial Web" width="640" height="640"><img class="person" src="img/kelvin-cut.webp" alt="Kelvin Raial, desenvolvedor da Raial Web" width="900" height="1059"></div><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP</figcaption></figure>' +
     "</section>" +
     '<section class="how"><h2>Como pedir</h2><ol>' +
-    "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os cinco produtos no catálogo.</span></li>" +
+    "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os produtos no catálogo.</span></li>" +
     "<li>" + ic("chat") + "<b>Envie o pedido</b><span>Informe seus dados e o seu tipo de trabalho.</span></li>" +
     "<li>" + ic("cal") + "<b>Combine a data</b><span>Pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>" +
     '<section class="play"><img src="img/play.jpg" alt="Imagem ilustrativa gerada por IA: pessoas mostrando seus negócios no celular, com o texto Raial Web, dá o play" width="1200" height="675" loading="lazy"><p class="small">Imagem ilustrativa gerada por IA.</p></section>' +
