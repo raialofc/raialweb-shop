@@ -235,15 +235,18 @@ function precoBloco(p) {
   return p.negociar ? '<p class="from mono">Valor</p><p class="price neg">A negociar</p>' :
     '<p class="from mono">' + (p.aPartir ? "A partir de" : "Valor") + '</p><p class="price">' + curto(p) + "</p>";
 }
+function tituloPacote(p) { var t = p.nome.split(" ("); return esc(t[0]) + (t[1] ? '<small class="sub">(' + esc(t[1].replace(/\)$/, "")) + ")</small>" : ""); }
 function cardPacote(p, o) {
   o = o || {};
   var lista = '<ul class="pk-list">' + principais(p).map(function (t) { return "<li>" + ic("check") + "<span>" + esc(t) + "</span></li>"; }).join("") + "</ul>";
   var det = o.detalhe ? '<details><summary>O que está incluso</summary>' + layersRow(p) + "</details>" : "";
   var acao = o.destaque ? '<button class="btn org full lg" data-pedir="' + p.id + '">Pedir este pacote ' + ic("arrow") + "</button>" :
     '<button class="go" data-pedir="' + p.id + '" aria-label="Pedir ' + esc(p.nome) + '">' + ic("arrow") + "</button>";
-  return '<article class="pk' + (o.destaque ? " feat" : "") + '" id="' + (o.prefixo || "") + p.id + '">' +
-    '<div class="pk-img">' + (o.destaque ? '<span class="pk-tag">Pacote em destaque</span>' : "") + capa(p) + "</div>" +
-    '<div class="pk-body"><h3>' + esc(p.nome) + "</h3>" + precoBloco(p) + '<p class="frase">' + esc(p.frase) + "</p>" + lista + det + acao + "</div></article>";
+  var topo = o.destaque ?
+    '<div class="feat-top"><img class="ft-photo" src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="120" height="150" loading="lazy" decoding="async"><div><span class="pk-tag">Pacote em destaque</span><p class="ft-benef">' + esc(p.frase) + "</p></div></div>" :
+    '<div class="pk-img">' + capa(p) + "</div>";
+  return '<article class="pk' + (o.destaque ? " feat" : "") + '" id="' + (o.prefixo || "") + p.id + '">' + topo +
+    '<div class="pk-body"><h3>' + tituloPacote(p) + "</h3>" + precoBloco(p) + (o.destaque ? "" : '<p class="frase">' + esc(p.frase) + "</p>") + lista + det + acao + "</div></article>";
 }
 function ordemCards() { var d = prod("p3"); return [d].concat(PRODUCTS.filter(function (x) { return x !== d; })); }
 
@@ -268,9 +271,9 @@ function vInicio() {
     '<p class="lead">Criação de sites, aplicativos, convites virtuais e vídeos de IA para pequenos negócios. Escolha o pacote, envie o pedido e combine a data direto com o desenvolvedor.</p>' +
     '<div class="row"><a class="btn org lg" href="#catalogo">Ver pacotes e preços</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div>" +
     '<dl class="proofs">' +
-    '<div><dd><span data-count="' + PRODUCTS.length + '">' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
-    '<div><dd><small>R$</small><span data-count="50">50</span></dd><dt>Plano a partir de</dt></div>' +
-    '<div><dd><span data-count="' + CFG.slots.length + '">' + CFG.slots.length + '</span></dd><dt>Inícios por dia útil</dt></div></dl></div>' +
+    '<div><dd><span>' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
+    '<div><dd><small>R$</small><span>50</span></dd><dt>Plano a partir de</dt></div>' +
+    '<div><dd><span>' + CFG.slots.length + '</span></dd><dt>Inícios por dia útil</dt></div></dl></div>' +
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
@@ -280,8 +283,7 @@ function vInicio() {
     '<li><span class="n">03</span><b>Combine a data</b><span class="d">O pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>' +
 
     '<section class="portal" id="portal" aria-labelledby="portalTitulo"><div class="portal-stage"><div class="portal-bg" role="img" aria-label="Portal grafite com o monograma R se abrindo, com luz laranja e roxa"></div><div class="portal-glow"></div><div class="portal-vig"></div>' +
-    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Seu negócio <em class="o">no ar</em></h2><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div>' +
-    '<p class="portal-hint">Rola pra ver os pacotes</p></div></section>' +
+    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Seu negócio <em class="o">no ar</em></h2><p class="portal-sub">Site, app, convite ou vídeo de IA prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
 
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
     '<div class="pk-grid">' + ordemCards().map(function (p, i) { return cardPacote(p, { destaque: i === 0, prefixo: "h-" }); }).join("") + "</div></section>" +
@@ -290,7 +292,7 @@ function vInicio() {
 
     '<section class="guide"><p class="eyebrow">Qual pacote serve para mim</p><h2>Comece pelo que você <em class="o">quer</em></h2><div class="pick">' + guia.map(function (g) {
       var p = prod(g[1]);
-      return '<button data-ir="h-' + p.id + '"><span class="q">' + g[0] + '</span><span class="r">' + esc(curto(p)) + " · " + esc(p.nome.split(" (")[0]) + '</span><span class="arrow">' + ic("arrow") + "</span></button>";
+      return '<button data-ir="h-' + p.id + '"><span class="q">' + g[0] + '</span><span class="r">Indicado: ' + esc(p.nome.split(" (")[0]) + '</span><span class="arrow">' + ic("arrow") + "</span></button>";
     }).join("") + "</div></section>" +
 
     '<section class="faq"><p class="eyebrow">Dúvidas</p><h2>Perguntas <em class="o">frequentes</em></h2>' + faq.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") + "</section>" +
@@ -304,30 +306,8 @@ function rodape() {
     '<p class="small">Contamos visitas e cliques de forma anônima, sem cookies e sem dados pessoais. Os dados do pedido são usados só para contato.</p></footer>';
 }
 
-/* Movimento com propósito: contadores do hero e portal na rolagem. */
-var limpaInicio = null;
-function iniciarInicio() {
-  if (limpaInicio) { limpaInicio(); limpaInicio = null; }
-  if (route() !== "inicio") return;
-  var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var contadores = [].slice.call(document.querySelectorAll("[data-count]"));
-  if (!calmo) contadores.forEach(function (el) {
-    var alvo = +el.dataset.count, t0 = null; el.textContent = "0";
-    function passo(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(alvo * e); if (k < 1) requestAnimationFrame(passo); }
-    requestAnimationFrame(passo);
-  });
-  var portal = $("#portal"); if (!portal || calmo) return;
-  var ticking = false;
-  function medir() {
-    ticking = false;
-    var r = portal.getBoundingClientRect(), span = Math.max(portal.offsetHeight - innerHeight, 1);
-    var p = Math.max(0, Math.min(1, -r.top / span));
-    portal.style.setProperty("--p", p.toFixed(3)); portal.classList.toggle("done", p > 0.78);
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(medir); } }
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); medir();
-  limpaInicio = function () { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); };
-}
+/* Início: contadores fixos (sem animação, valores nunca aparecem errados) e portal estático. */
+function iniciarInicio() {}
 
 /* ===== Raial LAB ===== */
 function vLab() {
@@ -340,13 +320,13 @@ function vLab() {
   return '<section class="cover lab-hero"><div class="hero-copy"><p class="eyebrow">Raial LAB · Aprenda IA na prática</p>' +
     '<h1>Aprenda a usar IA <em class="o">sem complicação</em></h1>' +
     '<p class="lead">O espaço da Raial Web para quem quer aprender inteligência artificial na prática: fazer vídeos, escrever prompts e usar cada plataforma no dia a dia e no trabalho.</p>' +
-    '<p class="mono fz">Em breve: o curso de IA da Raial Web</p></div>' +
+    '<span class="btn ghost lg off" aria-disabled="true">Raial LAB em breve</span><p class="lab-note">As aulas estão em preparação. A entrada será liberada em breve.</p></div>' +
     '<figure class="hero-photo"><img src="img/lab.jpg?v=2" alt="Kelvin e Sol no laboratório criativo da Raial LAB, com uma tela de plataformas de IA ao fundo. Imagem gerada por IA" width="1200" height="1333" fetchpriority="high"></figure></section>' +
     '<section><p class="eyebrow">Trilhas</p><h2>O que você aprende <em class="o">fazendo</em></h2><ol class="steps trilhas">' + trilhas.map(function (t, i) {
       return '<li><span class="n">0' + (i + 1) + "</span><b>" + t[0] + '</b><span class="d">' + t[1] + '</span><span class="mono fz">Aprende fazendo</span></li>';
     }).join("") + "</ol></section>" +
     '<section class="trust"><p class="eyebrow">Quem ensina</p><h2>Direto do que é <em class="o">aplicado</em> todo dia</h2><p class="muted">O Kelvin Raial é desenvolvedor da Raial Web e estudante de graduação em Inteligência Artificial. Ele ensina o que aplica todos os dias nos projetos.</p>' +
-    '<p class="muted small">As aulas estão sendo preparadas com carinho. Valores, turmas, datas e carga horária ainda não foram definidos.</p></section>' +
+    '<p class="muted small">As aulas estão em preparação com carinho e a entrada será liberada em breve. Valores, turmas, datas e carga horária ainda não foram definidos.</p></section>' +
     '<section class="cert"><p class="eyebrow">Certificado</p><h2>Ao concluir, você recebe seu <em class="o">certificado</em></h2><p class="muted">Quem concluir o curso recebe um certificado de conclusão de curso livre. Estamos preparando tudo com muito carinho: aulas, conteúdo e certificado. A carga horária e o formato ainda serão definidos e avisados aqui.</p><p class="muted small">Curso livre de capacitação, sem equivalência a curso técnico, graduação ou pós-graduação, e sem habilitação para o exercício de profissão regulamentada. Não é diploma e não é autorizado ou reconhecido pelo MEC.</p></section>' +
     '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>O curso de IA vem <em class="o">em breve</em></h2><p class="muted">Estamos preparando as aulas. Por enquanto, veja os pacotes de sites, apps, convites e vídeos de IA da Raial Web.</p><div class="row"><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
 }
