@@ -330,7 +330,7 @@ function iniciarInicio() {
 }
 
 /* ===== Raial LAB ===== */
-function waLab() { return waLink(CFG.whats, "Olá, Kelvin! Quero aprender na Raial LAB."); }
+function waLab() { return "https://chat.whatsapp.com/KAy63CrZjRf2TotpWg6Pr1"; }
 function vLab() {
   var trilhas = [
     ["Prompts que funcionam", "Escreva pedidos que a IA entende e refine o resultado até ficar do jeito que você quer."],
@@ -341,15 +341,15 @@ function vLab() {
   return '<section class="cover lab-hero"><div class="hero-copy"><p class="eyebrow">Raial LAB · Aprenda IA na prática</p>' +
     '<h1>Aprenda a usar IA <em class="o">sem complicação</em></h1>' +
     '<p class="lead">O espaço da Raial Web para quem quer aprender inteligência artificial na prática: fazer vídeos, escrever prompts e usar cada plataforma no dia a dia e no trabalho.</p>' +
-    '<div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Quero aprender na Raial LAB ' + ic("arrow") + '</a></div></div>' +
+    '<div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Entrar no grupo do Raial LAB ' + ic("arrow") + '</a></div></div>' +
     '<figure class="hero-photo"><img src="img/lab.jpg?v=2" alt="Kelvin e Sol no laboratório criativo da Raial LAB, com uma tela de plataformas de IA ao fundo. Imagem gerada por IA" width="1200" height="1333" fetchpriority="high"></figure></section>' +
     '<section><p class="eyebrow">Trilhas</p><h2>O que você aprende <em class="o">fazendo</em></h2><ol class="steps trilhas">' + trilhas.map(function (t, i) {
       return '<li><span class="n">0' + (i + 1) + "</span><b>" + t[0] + '</b><span class="d">' + t[1] + '</span><span class="mono fz">Aprende fazendo</span></li>';
     }).join("") + "</ol></section>" +
     '<section class="trust"><p class="eyebrow">Quem ensina</p><h2>Direto do que é <em class="o">aplicado</em> todo dia</h2><p class="muted">O Kelvin Raial é desenvolvedor da Raial Web e estudante de graduação em Inteligência Artificial. Ele ensina o que aplica todos os dias nos projetos.</p>' +
-    '<p class="muted small">Valores, turmas e datas ainda não foram divulgados. Chame no WhatsApp para saber quando abre.</p></section>' +
+    '<p class="muted small">As aulas ainda estão sendo preparadas. Valores, turmas e datas ainda não foram divulgados. Entre no grupo do WhatsApp para receber os avisos: só os administradores publicam.</p></section>' +
     '<section class="cert"><p class="eyebrow">Certificado</p><h2>Certificado de <em class="o">conclusão</em></h2><p class="muted">Quem cumprir o critério anunciado antes da matrícula recebe um certificado de conclusão de curso livre, com nome, curso, período, carga horária e conteúdo, e um código para conferir a autenticidade.</p><p class="muted small">Curso livre de capacitação, sem equivalência a curso técnico, graduação ou pós-graduação, e sem habilitação para o exercício de profissão regulamentada. Não é diploma e não é autorizado ou reconhecido pelo MEC.</p></section>' +
-    '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>Vamos aprender IA <em class="o">juntos?</em></h2><p class="muted">Chame no WhatsApp e conte o que você quer aprender.</p><div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Quero aprender na Raial LAB ' + ic("arrow") + '</a><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
+    '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>Vamos aprender IA <em class="o">juntos?</em></h2><p class="muted">Entre no grupo do WhatsApp para ser avisado quando as aulas abrirem. Só os administradores publicam, sem conversa paralela.</p><div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Entrar no grupo do Raial LAB ' + ic("arrow") + '</a><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
 }
 
 /* ===== Catálogo ===== */
