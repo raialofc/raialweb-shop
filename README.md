@@ -1,4 +1,4 @@
-# Raial Shop
+# Raial Web
 
 Loja de demonstração da Raial Web (HTML, CSS e JavaScript, sem servidor).
 
@@ -35,3 +35,7 @@ No SQL Editor do Supabase: `insert into public.admins (email) values ('outra@pes
 ## Link da bio
 
 `bio.html` é a página para o Instagram (https://raialofc.github.io/raialweb-shop/bio.html). Os botões abrem a loja com `?utm_source=ig`, então o painel mostra quantas visitas vieram do Instagram. Quando houver domínio próprio, basta apontá-lo para o GitHub Pages.
+
+## Visual (kit do MUSE)
+
+O visual vem de `raial-web-kit-claude`: tokens e fontes (Archivo, Inter, JetBrains Mono, hospedadas em `fonts/`), logo em SVG (`img/logo-r.svg`, recriado a partir da folha do kit), capas dos pacotes em `img/capas/p0..p6.jpg`, foto do hero em `img/hero.jpg` e o fundo do portal R em `img/portal.jpg`. As regras do redesign ficam em `css/site.css`, carregado depois de `css/style.css`. O portal R reage à rolagem e é desligado para quem usa "reduzir movimento".

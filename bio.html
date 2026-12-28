@@ -13,34 +13,35 @@
 <meta property="og:url" content="https://raialofc.github.io/raialweb-shop/bio.html">
 <meta property="og:image" content="https://raialofc.github.io/raialweb-shop/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12081f">
-<link rel="icon" href="img/icon-192.png">
-<link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0B0B12">
+<link rel="icon" href="img/logo-r.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
 <style>
-@font-face{font-family:Perm;src:url(fonts/permanent-marker.woff2) format("woff2");font-display:swap}
-:root{--bg:#12081f;--panel:#201038;--line:rgba(167,139,250,.28);--ink:#f3efff;--mut:#c3b6e8;--pur:#7c3aed;--lil:#a78bfa;--org:#fb923c}
+@font-face{font-family:Archivo;font-weight:900;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:900;font-style:italic;font-display:swap;src:url(fonts/archivo-latin-900-italic.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#0B0B12;--panel:#15151F;--line:rgba(168,85,247,.28);--ink:#F7F5FF;--mut:#B9B3CC;--pur:#7C3AED;--lil:#C4A5FF;--org:#FF7A1A;--display:Archivo,"Arial Black",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(90% 40% at 50% 0%,rgba(124,58,237,.45),transparent 70%),radial-gradient(70% 30% at 100% 25%,rgba(251,146,60,.14),transparent 70%),var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:26px 16px calc(40px + env(safe-area-inset-bottom))}
+body{min-height:100vh;background:radial-gradient(90% 40% at 50% 0%,rgba(124,58,237,.3),transparent 70%),radial-gradient(70% 30% at 100% 25%,rgba(255,122,26,.09),transparent 70%),var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:26px 16px calc(40px + env(safe-area-inset-bottom))}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--org);outline-offset:3px}
 main{max-width:520px;margin:0 auto}
 header{text-align:center}
-.avatar{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;border:3px solid var(--org);box-shadow:0 0 0 6px rgba(251,146,60,.16),0 10px 40px rgba(124,58,237,.55)}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-h1{font:400 clamp(34px,10vw,46px)/1 Perm,cursive}
-h1 b{font-weight:400;color:var(--org)}
+.avatar{width:84px;height:84px;border-radius:22px;margin:0 auto 12px;border:1.5px solid rgba(168,85,247,.55);background:#15151F;display:grid;place-items:center;box-shadow:0 10px 40px rgba(124,58,237,.45)}
+.avatar svg{height:52px;width:auto}
+h1{font:900 clamp(30px,9vw,40px)/1 var(--display);letter-spacing:-.02em}
 .handle{margin-top:6px;color:var(--mut);font-weight:600;font-size:14.5px}
 .pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .pills span{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(32,16,56,.7);font-size:13px;font-weight:700}
 .hero{position:relative;margin-top:22px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#2a1450,#150a28 70%)}
-.hero .bg{position:absolute;inset:0;background:url(img/capa.jpg) center 20%/cover;opacity:.22}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) 57% 30%/cover;opacity:.25}
 .hero .in{position:relative;padding:20px 18px 18px}
-.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--org)}
+.live{display:inline-flex;align-items:center;gap:7px;font:700 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--org)}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--org);box-shadow:0 0 0 4px rgba(251,146,60,.25)}
-.big{margin:6px 0 0;text-align:center;font:400 clamp(64px,22vw,100px)/.9 Perm,cursive;letter-spacing:.01em}
-.big em{display:block;font-style:normal;color:var(--org)}
+.big{margin:6px 0 0;text-align:center;font:900 clamp(56px,19vw,92px)/.9 var(--display);letter-spacing:-.03em}
+.big em{display:block;font-style:italic;color:var(--org)}
 .ribbon{margin:14px -22px 0;transform:rotate(-2deg);padding:7px 0;background:repeating-linear-gradient(135deg,var(--org) 0 14px,#f97316 14px 28px);color:#2a1305;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-align:center}
 .hero h2{margin-top:16px;font-size:21px;line-height:1.2;font-weight:900}
 .hero p{margin-top:6px;color:var(--mut);font-size:14.5px;font-weight:600}
@@ -52,7 +53,7 @@ h1 b{font-weight:400;color:var(--org)}
 .link:hover{border-color:var(--lil)}
 .th{width:64px;height:64px;border-radius:12px;background:var(--pur) center/cover;display:grid;place-items:center}
 .th svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.link small.tg{display:block;color:var(--org);font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.link small.tg{display:block;color:var(--org);font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .link b{display:block;font-size:16.5px;font-weight:800;line-height:1.2}
 .link small.d{display:block;color:var(--mut);font-size:13.5px;font-weight:600;margin-top:2px}
 .go{color:var(--lil);font-size:22px;font-weight:800}
@@ -64,8 +65,8 @@ footer p+p{margin-top:6px}
 <body>
 <main>
   <header>
-    <div class="avatar"><img src="img/logo-rw.jpg" alt="Logo da Raial Web" width="92" height="92"></div>
-    <h1>Raial <b>Web</b></h1>
+    <div class="avatar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="140 325 230 280" aria-hidden="true"><defs><linearGradient id="brp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9446e6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="bro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#f45d0c"/></linearGradient></defs><polygon fill="url(#brp)" points="146,330 305,330 353,373 353,457 304,498 252,442 282,441 297,428 297,400 280,383 188,383 146,347"/><polygon fill="url(#brp)" points="146,365 203,500 203,600 146,600"/><polygon fill="#5b2a9c" points="200,457 220,503 328,600 366,600"/><polygon fill="url(#bro)" points="165,383 232,437 366,600 198,455"/></svg></div>
+    <h1>RAIAL WEB</h1>
     <p class="handle">@raial.web · Sites, apps, convites e vídeos de IA</p>
     <div class="pills"><span>Guarulhos/SP</span><span>Pedidos pelo WhatsApp</span></div>
   </header>
@@ -84,9 +85,9 @@ footer p+p{margin-top:6px}
   </section>
 
   <nav class="links" aria-label="Links">
-    <a class="link" href="./?utm_source=ig#catalogo" data-t="pedir" data-d="bio"><span class="th" style="background-image:url(img/capa.jpg)"></span><span><small class="tg">Raial Shop</small><b>Pedir o meu pacote</b><small class="d">Catálogo com preços e pedido online</small></span><span class="go" aria-hidden="true">›</span></a>
-    <a class="link" href="./?utm_source=ig#catalogo" data-t="pedir" data-d="p6"><span class="th" style="background-image:url(img/play.jpg)"></span><span><small class="tg">Vídeo de IA</small><b>A partir de R$ 50</b><small class="d">Para o seu negócio ou perfil</small></span><span class="go" aria-hidden="true">›</span></a>
-    <a class="link" href="./?utm_source=ig#catalogo" data-t="pedir" data-d="p0"><span class="th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg></span><span><small class="tg">Convites virtuais</small><b>A partir de R$ 150</b><small class="d">Convite animado para compartilhar</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="link" href="./?utm_source=ig#catalogo" data-t="pedir" data-d="bio"><span class="th" style="background-image:url(img/capas/p3.jpg)"></span><span><small class="tg">Raial Web</small><b>Pedir o meu pacote</b><small class="d">Catálogo com preços e pedido online</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="link" href="./?utm_source=ig#catalogo" data-t="pedir" data-d="p6"><span class="th" style="background-image:url(img/capas/p6.jpg)"></span><span><small class="tg">Vídeo de IA</small><b>A partir de R$ 50</b><small class="d">Para o seu negócio ou perfil</small></span><span class="go" aria-hidden="true">›</span></a>
+    <a class="link" href="./?utm_source=ig#catalogo" data-t="pedir" data-d="p0"><span class="th" style="background-image:url(img/capas/p0.jpg)"></span><span><small class="tg">Convites virtuais</small><b>A partir de R$ 150</b><small class="d">Convite animado para compartilhar</small></span><span class="go" aria-hidden="true">›</span></a>
     <a class="link" href="https://wa.me/5511954829424?text=Ol%C3%A1%2C%20Kelvin!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20mais." target="_blank" rel="noopener" data-t="whatsapp" data-d="bio"><span class="th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><small class="tg">WhatsApp</small><b>Falar no WhatsApp</b><small class="d">(11) 95482-9424</small></span><span class="go" aria-hidden="true">›</span></a>
     <a class="link" href="https://instagram.com/raial.web" target="_blank" rel="noopener" data-t="instagram" data-d="bio"><span class="th"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span><small class="tg">Instagram</small><b>@raial.web</b><small class="d">Bastidores e novidades</small></span><span class="go" aria-hidden="true">›</span></a>
   </nav>

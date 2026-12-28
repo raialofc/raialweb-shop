@@ -1,4 +1,3 @@
-@font-face{font-family:Perm;src:url(../fonts/permanent-marker.woff2) format("woff2");font-display:swap}
 :root{--bg:#12081f;--panel:#201038;--panel2:#190c2d;--line:rgba(167,139,250,.24);--ink:#f3efff;--mut:#c3b6e8;--pur:#7c3aed;--lil:#a78bfa;--org:#fb923c;--good:#4ade80;--bad:#f87171;--warn:#fde047}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
