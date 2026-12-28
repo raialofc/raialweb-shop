@@ -235,3 +235,6 @@ dd b{color:var(--org);white-space:nowrap}
 .dev-photo .brand-back{left:-4%;top:-2%;width:108%;opacity:1}
 .dev-photo .person{left:9%;bottom:0;width:82%;height:auto;filter:contrast(1.04) brightness(.96)}
 .stage{background:none;border-radius:0}
+.stage{border-radius:28px 28px 90px 28px;background:var(--panel)}
+.dev-photo .stage img.capa{position:static;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.dev-photo .ia{display:block;margin-top:2px;font-size:12px;opacity:.75}
