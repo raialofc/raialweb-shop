@@ -348,6 +348,7 @@ function vLab() {
     }).join("") + "</ol></section>" +
     '<section class="trust"><p class="eyebrow">Quem ensina</p><h2>Direto do que é <em class="o">aplicado</em> todo dia</h2><p class="muted">O Kelvin Raial é desenvolvedor da Raial Web e estudante de graduação em Inteligência Artificial. Ele ensina o que aplica todos os dias nos projetos.</p>' +
     '<p class="muted small">Valores, turmas e datas ainda não foram divulgados. Chame no WhatsApp para saber quando abre.</p></section>' +
+    '<section class="cert"><p class="eyebrow">Certificado</p><h2>Certificado de <em class="o">conclusão</em></h2><p class="muted">Quem cumprir o critério anunciado antes da matrícula recebe um certificado de conclusão de curso livre, com nome, curso, período, carga horária e conteúdo, e um código para conferir a autenticidade.</p><p class="muted small">Curso livre de capacitação, sem equivalência a curso técnico, graduação ou pós-graduação, e sem habilitação para o exercício de profissão regulamentada. Não é diploma e não é autorizado ou reconhecido pelo MEC.</p></section>' +
     '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>Vamos aprender IA <em class="o">juntos?</em></h2><p class="muted">Chame no WhatsApp e conte o que você quer aprender.</p><div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Quero aprender na Raial LAB ' + ic("arrow") + '</a><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
 }
 

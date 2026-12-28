@@ -232,3 +232,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
   .lt-body{padding:34px;align-content:center}
 }
 #nav a span{white-space:nowrap}
+
+.cert{padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.cert .muted{margin-top:12px;max-width:60ch;font-size:16.5px}
+.cert .muted.small{font-size:13.5px}
