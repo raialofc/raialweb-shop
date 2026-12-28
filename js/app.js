@@ -198,7 +198,8 @@ function trackVisita(r) {
   if (r.indexOf("dev/") === 0) return;
   var k = "raialshop-v:" + r;
   try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
-  track("visita", r);
+  var src = ""; try { var q = new URLSearchParams(location.search).get("utm_source"); if (q && /^[a-z0-9_-]{1,12}$/i.test(q)) sessionStorage.setItem("raialshop-src", q.toLowerCase()); src = sessionStorage.getItem("raialshop-src") || ""; } catch (e) {}
+  track("visita", r + (src ? ":" + src : ""));
 }
 var TITULOS = { inicio: "Raial Shop | Sites, apps, convites e vídeos de IA para o seu negócio", catalogo: "Catálogo e preços | Raial Shop",
   "dev/pedidos": "Pedidos | Raial Shop", "dev/valores": "Valores | Raial Shop", "dev/agenda": "Agenda | Raial Shop" };
@@ -399,7 +400,7 @@ function blocoVisitas(r, pedidos) {
   var porProd = {}; ev.filter(function (e) { return e.tipo === "pedir"; }).forEach(function (e) { porProd[e.detalhe] = (porProd[e.detalhe] || 0) + 1; });
   var top = Object.keys(porProd).sort(function (a, b) { return porProd[b] - porProd[a]; }).slice(0, 3).map(function (id) { var p = prod(id); return p ? p.nome + " (" + porProd[id] + ")" : ""; }).filter(Boolean).join(", ");
   return '<section class="metrics"><h2>Visitas e cliques</h2><div class="kpis">' +
-    '<div class="kpi"><span>Visitas</span><b>' + v + "</b><small>por sessão, sem contar você</small></div>" +
+    '<div class="kpi"><span>Visitas</span><b>' + v + "</b><small>" + ev.filter(function (e) { return e.tipo === "visita" && /:ig$/.test(e.detalhe); }).length + " vindas do Instagram</small></div>" +
     '<div class="kpi"><span>Cliques em Pedir</span><b>' + n("pedir") + "</b><small>" + (top ? "mais clicados: " + esc(top) : "ainda sem cliques") + "</small></div>" +
     '<div class="kpi"><span>Cliques no WhatsApp</span><b>' + n("whatsapp") + "</b><small>" + n("instagram") + " no Instagram</small></div>" +
     '<div class="kpi"><span>Pedidos por visita</span><b>' + (taxa === null ? "sem dados" : String(taxa).replace(".", ",") + "%") + "</b><small>" + pedidos.length + " pedidos no período</small></div></div>" +

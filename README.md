@@ -31,3 +31,7 @@ No SQL Editor do Supabase: `insert into public.admins (email) values ('outra@pes
 - Título, descrição, prévia de compartilhamento (`img/og.jpg`) e dados estruturados (JSON-LD, gerado a partir dos pacotes em `js/app.js`) estão no `index.html` e no `app.js`.
 - `sitemap.xml` pode ser enviado no Google Search Console. O `robots.txt` precisa ficar na raiz do domínio, então não vale neste endereço do GitHub Pages.
 - Visitas e cliques (Pedir, WhatsApp, Instagram) são contados de forma anônima na tabela `eventos`, sem cookies. Aparecem em Valores, e suas próprias visitas logado não contam.
+
+## Link da bio
+
+`bio.html` é a página para o Instagram (https://raialofc.github.io/raialweb-shop/bio.html). Os botões abrem a loja com `?utm_source=ig`, então o painel mostra quantas visitas vieram do Instagram. Quando houver domínio próprio, basta apontá-lo para o GitHub Pages.
