@@ -163,7 +163,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .store h1{font-family:var(--display);font-size:clamp(34px,9.4vw,60px);line-height:1;text-transform:uppercase;margin-top:10px}
 .store p.muted{margin-top:10px;max-width:50ch}
 .contacts{display:flex;gap:8px;margin-top:16px;width:auto;margin-left:0}
-.quick{padding:12px 18px;margin:14px -18px 0;background:rgba(11,11,18,.9);backdrop-filter:blur(8px);top:64px}
+.quick{position:static;padding:12px 18px;margin:14px -18px 0;background:none}
 .quick button{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .products{display:grid;gap:14px;margin-top:6px;grid-template-columns:1fr}
 .note{color:var(--muted)}
@@ -240,3 +240,4 @@ html,body{overflow-x:clip}
 .lab-note{margin-top:12px;color:var(--muted);font-size:15.5px}
 @media(min-width:780px){
 }
+.top{z-index:30}
