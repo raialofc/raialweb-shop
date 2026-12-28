@@ -248,7 +248,7 @@ function cardPacote(p, o) {
   return '<article class="pk' + (o.destaque ? " feat" : "") + '" id="' + (o.prefixo || "") + p.id + '">' + topo +
     '<div class="pk-body"><h3>' + tituloPacote(p) + "</h3>" + precoBloco(p) + (o.destaque ? "" : '<p class="frase">' + esc(p.frase) + "</p>") + lista + det + acao + "</div></article>";
 }
-function ordemCards() { var d = prod("p3"); return [d].concat(PRODUCTS.filter(function (x) { return x !== d; })); }
+function ordemCards() { return PRODUCTS.map(function (x, i) { return [x, i]; }).sort(function (a, b) { var pa = a[0].negociar ? Infinity : a[0].preco, pb = b[0].negociar ? Infinity : b[0].preco; return pa - pb || a[1] - b[1]; }).map(function (t) { return t[0]; }); }
 
 /* ===== Início ===== */
 function vInicio() {
@@ -286,7 +286,7 @@ function vInicio() {
     '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Seu negócio <em class="o">no ar</em></h2><p class="portal-sub">Site, app, convite ou vídeo de IA prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
 
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
-    '<div class="pk-grid">' + ordemCards().map(function (p, i) { return cardPacote(p, { destaque: i === 0, prefixo: "h-" }); }).join("") + "</div></section>" +
+    '<div class="pk-grid">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", prefixo: "h-" }); }).join("") + "</div></section>" +
 
     '<section class="lab-teaser"><div class="lt-img"><img src="img/lab.jpg?v=2" alt="" width="1200" height="1333" loading="lazy"></div><div class="lt-body"><p class="eyebrow o">Raial LAB · Aprenda IA na prática</p><h2>Aprenda a usar IA <em class="o">sem complicação</em></h2><p class="muted">Prompts, vídeos e IA no WhatsApp e no trabalho, aprendidos na prática.</p><span class="mono fz">Em breve</span></div></section>' +
 
@@ -335,8 +335,8 @@ function vLab() {
 function vCatalogo() {
   return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Criação e desenvolvimento do zero. Valores a partir de; o final é combinado antes de começar.</p>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Web.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
-    '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
-    '<div class="products">' + ordemCards().map(function (p, i) { return cardPacote(p, { destaque: i === 0, detalhe: true }); }).join("") + "</div>" +
+    '<nav class="quick" aria-label="Atalhos dos produtos">' + ordemCards().map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
+    '<div class="products">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", detalhe: true }); }).join("") + "</div>" +
     '<p class="note">Domínio e serviços de terceiros não estão incluídos no valor. Prazo e detalhes são combinados antes do início.</p>' + rodape();
 }
 

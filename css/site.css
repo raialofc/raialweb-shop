@@ -178,14 +178,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
   .steps{grid-template-columns:repeat(3,1fr);gap:16px}
   #app.inicio .portal{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
   .pk-grid{grid-template-columns:repeat(2,1fr)}
-  .pk.feat{grid-column:1/-1;flex-direction:row}
   .pk.feat .pk-img{aspect-ratio:auto;flex:0 0 46%;min-height:340px}
   .pk.feat .pk-img img{position:absolute;inset:0;object-position:50% 38%}
   .pk.feat .pk-img:after{inset:0 0 0 auto;width:40%;height:auto;background:linear-gradient(90deg,transparent,#241236)}
   .pk.feat .pk-body{padding:30px 30px 30px 14px;justify-content:center}
   .pk.feat .btn.full{width:auto;align-self:flex-start;margin-top:10px}
   .products{grid-template-columns:repeat(2,1fr)}
-  .products .pk.feat{grid-column:1/-1}
   .pick{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
   .final{padding:52px 48px}
 }
@@ -241,7 +239,4 @@ html,body{overflow-x:clip}
 .btn.off{pointer-events:none;cursor:default;border-style:dashed;color:var(--text)}
 .lab-note{margin-top:12px;color:var(--muted);font-size:15.5px}
 @media(min-width:780px){
-  .pk.feat{align-items:center}
-  .feat-top{flex:0 0 46%;padding:30px 14px 30px 30px;gap:24px}
-  .ft-photo{width:170px;height:215px}
 }
