@@ -209,3 +209,4 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
   .pk:hover,.pk:hover .pk-img img{transform:none}
 }
 .guide h2 em,.faq h2 em{font-size:inherit;font-weight:inherit;color:var(--orange)}
+.pk .layers{gap:4px}.pk .layers li{font-size:10.5px;letter-spacing:-.01em;padding:7px 0;min-width:0}.pk .layers li span:not(.sr){max-width:100%;overflow:hidden;text-overflow:clip}

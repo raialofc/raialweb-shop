@@ -34,9 +34,9 @@ var PRODUCTS = [
   { id: "p4", nome: "Sites & App com IA e Gestão (Financeiro + Estoque)", preco: 600, aPartir: true, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
     obs: ["Criação e desenvolvimento do zero", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
-  { id: "p5", nome: "Site & App + Gestão Financeira + Automação", preco: 0, negociar: true, layers: ["site", "app", "gestao", "auto"],
-    frase: "Tarefas repetidas passam a rodar sozinhas, com o financeiro sob controle.",
-    obs: ["Criação e desenvolvimento do zero", "Site e app com gestão financeira", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
+  { id: "p5", nome: "Pacote FULL", preco: 0, negociar: true, layers: ["site", "app", "ia", "gestao", "auto"],
+    frase: "Tudo incluso: site, app, IA, gestão de dinheiro e estoque e automação.",
+    obs: ["Criação e desenvolvimento do zero", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
 ];
 
 var TRABALHOS = [
@@ -252,7 +252,7 @@ function vInicio() {
   var guia = [
     ["Quero um convite para uma festa", "p0"], ["Quero divulgar o meu negócio em vídeo", "p6"], ["Quero aparecer na internet com um site", "p1"],
     ["Quero receber pedidos e clientes pelo celular", "p2"], ["Quero textos e estimativas feitos com IA", "p3"],
-    ["Quero controlar dinheiro e estoque", "p4"], ["Quero automatizar tarefas repetidas", "p5"]
+    ["Quero controlar dinheiro e estoque", "p4"], ["Quero tudo incluso, com automação", "p5"]
   ];
   var faq = [
     ["O que significa \"a partir de\"?", "É o valor mínimo do pacote. O valor final depende do que o seu negócio precisa e é combinado com você antes de começar."],
