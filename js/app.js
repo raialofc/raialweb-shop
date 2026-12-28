@@ -271,7 +271,7 @@ function vInicio() {
     '<div><dd><span data-count="' + PRODUCTS.length + '">' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
     '<div><dd><small>R$</small><span data-count="50">50</span></dd><dt>Plano a partir de</dt></div>' +
     '<div><dd><span data-count="' + CFG.slots.length + '">' + CFG.slots.length + '</span></dd><dt>Inícios por dia útil</dt></div></dl></div>' +
-    '<figure class="hero-photo"><img src="img/hero.jpg" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1600" height="838" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
+    '<figure class="hero-photo"><img src="img/hero.jpg" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
     '<section class="how"><p class="eyebrow">Como funciona</p><h2>Do pedido ao <em class="o">início</em> em 3 passos</h2><ol class="steps">' +
