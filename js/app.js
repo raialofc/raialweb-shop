@@ -22,21 +22,21 @@ var PRODUCTS = [
   { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
     frase: "Seu convite em uma página, pronto para enviar pelo WhatsApp.",
     obs: ["Criação e desenvolvimento do zero", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
-  { id: "p1", nome: "Sites", preco: 200, layers: ["site"],
+  { id: "p1", nome: "Sites", preco: 150, aPartir: true, layers: ["site"],
     frase: "Sua vitrine na internet, aberta o dia todo.",
     obs: ["Criação e desenvolvimento do zero", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
-  { id: "p2", nome: "Sites & App", preco: 450, layers: ["site", "app"],
+  { id: "p2", nome: "Sites & App", preco: 300, aPartir: true, layers: ["site", "app"],
     frase: "O site mais um app que instala no celular.",
     obs: ["Criação e desenvolvimento do zero", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
-  { id: "p3", nome: "Sites & App com IA", preco: 800, layers: ["site", "app", "ia"],
+  { id: "p3", nome: "Sites & App com IA", preco: 350, aPartir: true, layers: ["site", "app", "ia"],
     frase: "A inteligência artificial ajuda a vender e a planejar.",
     obs: ["Criação e desenvolvimento do zero", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
-  { id: "p4", nome: "Site & App com IA e Gestão", preco: 1200, layers: ["site", "app", "ia", "gestao"],
+  { id: "p4", nome: "Sites & App com IA e Gestão (Financeiro + Estoque)", preco: 600, aPartir: true, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
-    obs: ["Criação e desenvolvimento do zero", "Tudo do plano com IA", "Painel de vendas, despesas e saldo", "Controle de estoque ou agenda"] },
-  { id: "p5", nome: "Site & App com IA + Automação", preco: 2000, layers: ["site", "app", "ia", "auto"],
-    frase: "Tarefas repetidas passam a rodar sozinhas.",
-    obs: ["Criação e desenvolvimento do zero", "Site, app e IA", "Avisos, lembretes e relatórios automáticos", "Serviços de terceiros, se houver, à parte"] }
+    obs: ["Criação e desenvolvimento do zero", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
+  { id: "p5", nome: "Site & App + Gestão Financeira + Automação", preco: 0, negociar: true, layers: ["site", "app", "gestao", "auto"],
+    frase: "Tarefas repetidas passam a rodar sozinhas, com o financeiro sob controle.",
+    obs: ["Criação e desenvolvimento do zero", "Site e app com gestão financeira", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
 ];
 
 var TRABALHOS = [
@@ -103,7 +103,9 @@ function layersRow(p) {
 /* ===== Utilidades ===== */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-function preco(p) { return (p.aPartir ? "a partir de " : "") + money(p.preco); }
+function preco(p) { return p.negociar ? "A negociar" : (p.aPartir ? "a partir de " : "") + money(p.preco); }
+function curto(p) { return p.negociar ? "A negociar" : money(p.preco).replace(",00", ""); }
+function valorTxt(o) { return o.preco > 0 ? money(o.preco) : "A negociar"; }
 function money(n) { return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 function prod(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -169,7 +171,7 @@ function seed() {
     o(1004, "Knust", "RJ", "Niterói", "p1", "Mecânico(a)", 12, "agendado", { inicio: nthWorkday(3), slot: 14 }),
     o(1005, "Cjota", "MG", "Belo Horizonte", "p2", "Barbeiro(a) / Cabeleireiro(a)", 8, "agendado", { inicio: nthWorkday(5), slot: 16 }),
     o(1006, "Luccas Carlos", "SP", "Guarulhos", "p3", "Designer de sobrancelhas", 5, "aceito", {}),
-    o(1007, "Joao Gomes", "PE", "Serrita", "p5", "Músico(a) / Artista", 2, "novo", {}),
+    o(1007, "Joao Gomes", "PE", "Serrita", "p5", "Músico(a) / Artista", 2, "novo", { preco: 1800 }),
     o(1008, "Xamã", "RJ", "Rio de Janeiro", "p1", "Outro", 1, "novo", { outro: "Loja de roupas e bonés autorais" }),
     o(1009, "Kawe", "SP", "São Paulo", "p2", "Personal trainer", 0, "novo", {})
   ] };
@@ -240,7 +242,7 @@ function vCatalogo() {
   return '<div class="store"><img src="img/logo-rw.jpg" alt="" width="72" height="72"><div><h1>Catálogo</h1><p>Criação e desenvolvimento do zero</p></div>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Shop.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
     '<img class="promo" src="img/card.jpg" alt="Raial Web: seu negócio online. Sites, catálogos, convites virtuais e apps PWA" width="900" height="1125">' +
-    '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + money(p.preco).replace(",00", "") + "</button>"; }).join("") + "</nav>" +
+    '<nav class="quick" aria-label="Atalhos dos produtos">' + PRODUCTS.map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + PRODUCTS.map(function (p) {
       return '<article class="product" id="' + p.id + '">' + art(p) + '<div class="body"><h2>' + p.nome + '</h2><p class="price">' + preco(p) + "</p><p>" + p.frase + "</p>" + layersRow(p) +
         "<ul class=\"obs\">" + p.obs.map(function (o) { return "<li>" + ic("check") + o + "</li>"; }).join("") + "</ul>" +
@@ -328,7 +330,7 @@ function vPedidos() {
       return '<article class="order ' + o.status + '"><header><div><h2>' + esc(o.nome) + '</h2><p class="muted">Pedido nº ' + o.id + ", " + br(o.criado) + "</p></div>" + tag(o) + "</header><dl>" +
         "<div><dt>" + ic("chat") + "WhatsApp</dt><dd>" + esc(o.wpp) + "</dd></div>" + (o.email ? "<div><dt>" + ic("chat") + 'E-mail</dt><dd class="mail">' + esc(o.email) + "</dd></div>" : "") +
         "<div><dt>" + ic("pin") + "Local</dt><dd>" + esc(o.cidade) + "/" + esc(o.uf) + "</dd></div>" +
-        "<div><dt>" + ic(p.layers[p.layers.length - 1]) + "Produto</dt><dd>" + p.nome + " <b>" + money(o.preco) + "</b></dd></div>" +
+        "<div><dt>" + ic(p.layers[p.layers.length - 1]) + "Produto</dt><dd>" + p.nome + " <b>" + valorTxt(o) + "</b></dd></div>" +
         "<div><dt>" + ic("work") + "Trabalho</dt><dd>" + esc(trabalho(o)) + "</dd></div></dl><footer>" + acts + "</footer></article>";
     }).join("") + "</div>" : '<p class="empty">Nenhum pedido neste filtro.</p>');
 }
