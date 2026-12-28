@@ -63,7 +63,7 @@ em.pl{font-style:italic;color:var(--lil)}
 .proofs dd small{font:700 13px var(--mono);color:var(--orange-2);margin-right:2px}
 .proofs div{display:flex;flex-direction:column}
 .hero-photo{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--border);box-shadow:0 0 0 6px rgba(124,58,237,.07),0 24px 70px rgba(124,58,237,.35)}
-.hero-photo img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.hero-photo img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:57% 30%}
 .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,11,18,.55));pointer-events:none}
 .hero-photo figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
 
@@ -177,7 +177,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
   .top-cta{margin-left:6px;order:3}
   .top{gap:6px}
   .cover{grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;margin-top:48px}
-  .hero-photo img{aspect-ratio:4/5;object-position:50% 30%}
+  .hero-photo img{aspect-ratio:4/4.6;object-position:57% 30%}
   .steps{grid-template-columns:repeat(3,1fr);gap:16px}
   #app.inicio .portal{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
   .pk-grid{grid-template-columns:repeat(2,1fr)}
