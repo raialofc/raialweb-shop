@@ -186,7 +186,7 @@ function trackVisita(r) {
   var src = ""; try { var q = new URLSearchParams(location.search).get("utm_source"); if (q && /^[a-z0-9_-]{1,12}$/i.test(q)) sessionStorage.setItem("raialshop-src", q.toLowerCase()); src = sessionStorage.getItem("raialshop-src") || ""; } catch (e) {}
   track("visita", r + (src ? ":" + src : ""));
 }
-var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos de IA para o seu negócio", catalogo: "Catálogo e preços | Raial Web",
+var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos de IA para o seu negócio", catalogo: "Catálogo e preços | Raial Web", lab: "Raial LAB: aprenda IA na prática | Raial Web",
   "dev/pedidos": "Pedidos | Raial Web", "dev/valores": "Valores | Raial Web", "dev/agenda": "Agenda | Raial Web" };
 function jsonLd() {
   var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialofc.github.io/raialweb-shop/",
@@ -202,7 +202,7 @@ function jsonLd() {
 }
 
 /* ===== Navegação ===== */
-var LOJA = [["inicio", "Início", "home"], ["catalogo", "Catálogo", "grid"]];
+var LOJA = [["inicio", "Início", "home"], ["lab", "Raial LAB", "ia"], ["catalogo", "Catálogo", "grid"]];
 var DEV = [["dev/pedidos", "Pedidos", "inbox"], ["dev/valores", "Valores", "chart"], ["dev/agenda", "Agenda", "cal"]];
 var ui = { filtro: "todos", periodo: "30", de: "", ate: "", semana: 0 };
 
@@ -286,6 +286,8 @@ function vInicio() {
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
     '<div class="pk-grid">' + ordemCards().map(function (p, i) { return cardPacote(p, { destaque: i === 0, prefixo: "h-" }); }).join("") + "</div></section>" +
 
+    '<section class="lab-teaser"><div class="lt-img"><img src="img/lab.jpg?v=1" alt="" width="1100" height="1467" loading="lazy"></div><div class="lt-body"><p class="eyebrow o">Raial LAB · Aprenda IA na prática</p><h2>Aprenda a usar IA <em class="o">sem complicação</em></h2><p class="muted">Prompts, vídeos e IA no WhatsApp e no trabalho, aprendidos na prática.</p><a class="btn org" href="#lab">Conhecer o Raial LAB ' + ic("arrow") + "</a></div></section>" +
+
     '<section class="guide"><p class="eyebrow">Qual pacote serve para mim</p><h2>Comece pelo que você <em class="o">quer</em></h2><div class="pick">' + guia.map(function (g) {
       var p = prod(g[1]);
       return '<button data-ir="h-' + p.id + '"><span class="q">' + g[0] + '</span><span class="r">' + esc(curto(p)) + " · " + esc(p.nome.split(" (")[0]) + '</span><span class="arrow">' + ic("arrow") + "</span></button>";
@@ -325,6 +327,28 @@ function iniciarInicio() {
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(medir); } }
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); medir();
   limpaInicio = function () { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); };
+}
+
+/* ===== Raial LAB ===== */
+function waLab() { return waLink(CFG.whats, "Olá, Kelvin! Quero aprender na Raial LAB."); }
+function vLab() {
+  var trilhas = [
+    ["Prompts que funcionam", "Escreva pedidos que a IA entende e refine o resultado até ficar do jeito que você quer."],
+    ["Vídeos com IA", "Crie um vídeo curto do roteiro à animação, usando as plataformas de IA na prática."],
+    ["IA no WhatsApp e no dia a dia", "Use o assistente de IA no WhatsApp para resolver tarefas do dia a dia."],
+    ["IA no trabalho e no seu negócio", "Aplique a IA na sua profissão: textos, atendimento, organização e vendas."]
+  ];
+  return '<section class="cover lab-hero"><div class="hero-copy"><p class="eyebrow">Raial LAB · Aprenda IA na prática</p>' +
+    '<h1>Aprenda a usar IA <em class="o">sem complicação</em></h1>' +
+    '<p class="lead">O espaço da Raial Web para quem quer aprender inteligência artificial na prática: fazer vídeos, escrever prompts e usar cada plataforma no dia a dia e no trabalho.</p>' +
+    '<div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Quero aprender na Raial LAB ' + ic("arrow") + '</a></div></div>' +
+    '<figure class="hero-photo"><img src="img/lab.jpg?v=1" alt="Kelvin e Sol no laboratório criativo da Raial LAB, com uma tela de plataformas de IA ao fundo. Imagem gerada por IA" width="' + 1100 + '" height="' + 1467 + '" fetchpriority="high"></figure></section>' +
+    '<section><p class="eyebrow">Trilhas</p><h2>O que você aprende <em class="o">fazendo</em></h2><ol class="steps trilhas">' + trilhas.map(function (t, i) {
+      return '<li><span class="n">0' + (i + 1) + "</span><b>" + t[0] + '</b><span class="d">' + t[1] + '</span><span class="mono fz">Aprende fazendo</span></li>';
+    }).join("") + "</ol></section>" +
+    '<section class="trust"><p class="eyebrow">Quem ensina</p><h2>Direto do que é <em class="o">aplicado</em> todo dia</h2><p class="muted">O Kelvin Raial é desenvolvedor da Raial Web e estudante de graduação em Inteligência Artificial. Ele ensina o que aplica todos os dias nos projetos.</p>' +
+    '<p class="muted small">Valores, turmas e datas ainda não foram divulgados. Chame no WhatsApp para saber quando abre.</p></section>' +
+    '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>Vamos aprender IA <em class="o">juntos?</em></h2><p class="muted">Chame no WhatsApp e conte o que você quer aprender.</p><div class="row"><a class="btn org lg" href="' + waLab() + '" target="_blank" rel="noopener">Quero aprender na Raial LAB ' + ic("arrow") + '</a><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
 }
 
 /* ===== Catálogo ===== */
@@ -515,7 +539,7 @@ function abrirAgenda(id, date) {
 }
 
 /* ===== Render e eventos ===== */
-var VIEWS = { inicio: vInicio, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda };
+var VIEWS = { inicio: vInicio, lab: vLab, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda };
 function render() {
   var r = route(), app = $("#app"); renderNav(r);
   if (travado(r)) app.innerHTML = vLogin();

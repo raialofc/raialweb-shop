@@ -68,9 +68,9 @@ em.pl{font-style:italic;color:var(--lil)}
 .hero-photo figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
 
 /* ===== seções ===== */
-#app.inicio section{margin-top:56px}
-#app.inicio section>.eyebrow+h2{margin-top:10px}
-#app.inicio section h2{font-size:clamp(28px,7.6vw,44px);line-height:1.02;text-transform:uppercase;font-weight:900}
+#app.inicio section,#app.lab section{margin-top:56px}
+#app.inicio section>.eyebrow+h2,#app.lab section>.eyebrow+h2{margin-top:10px}
+#app.inicio section h2,#app.lab section h2{font-size:clamp(28px,7.6vw,44px);line-height:1.02;text-transform:uppercase;font-weight:900}
 .sec-head-p{margin-top:12px;max-width:52ch}
 
 /* como funciona */
@@ -210,3 +210,25 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
 }
 .guide h2 em,.faq h2 em{font-size:inherit;font-weight:inherit;color:var(--orange)}
 .pk .layers{gap:4px}.pk .layers li{font-size:10.5px;letter-spacing:-.01em;padding:7px 0;min-width:0}.pk .layers li span:not(.sr){max-width:100%;overflow:hidden;text-overflow:clip}
+
+/* Raial LAB */
+.lab-hero{margin-top:26px!important}
+.lab-hero .hero-photo img{aspect-ratio:3/4;object-position:50% 35%}
+.trilhas li{display:block;position:relative;padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.trilhas li span.d{display:block;margin-top:6px;color:var(--muted);font-size:15.5px}
+.trilhas .fz{display:block;margin-top:14px;color:var(--orange-2)}
+.trust .muted{margin-top:12px;max-width:58ch;font-size:16.5px}
+.trust .muted.small{font-size:14px}
+.lab-teaser{display:grid;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(170deg,#241236,var(--card))}
+.lt-img img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 38%}
+.lt-body{padding:22px;display:grid;gap:12px;justify-items:start}
+.lt-body h2{font-size:clamp(26px,7vw,38px)!important}
+.lt-body .muted{max-width:42ch}
+@media(min-width:780px){
+  .trilhas{grid-template-columns:repeat(2,1fr)!important}
+  .lab-hero .hero-photo img{aspect-ratio:4/5}
+  .lab-teaser{grid-template-columns:.85fr 1.15fr;align-items:stretch}
+  .lt-img img{aspect-ratio:auto;min-height:100%}
+  .lt-body{padding:34px;align-content:center}
+}
+#nav a span{white-space:nowrap}
