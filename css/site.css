@@ -213,7 +213,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
 
 /* Raial LAB */
 .lab-hero{margin-top:26px!important}
-.lab-hero .hero-photo img{aspect-ratio:3/4;object-position:50% 35%}
+.lab-hero .hero-photo img{aspect-ratio:4/5;object-position:50% 40%}
 .trilhas li{display:block;position:relative;padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden}
 .trilhas li span.d{display:block;margin-top:6px;color:var(--muted);font-size:15.5px}
 .trilhas .fz{display:block;margin-top:14px;color:var(--orange-2)}
