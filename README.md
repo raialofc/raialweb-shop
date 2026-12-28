@@ -26,3 +26,8 @@ Preços, textos, WhatsApp, Instagram e horários ficam no topo de `js/app.js`.
 
 ## Dar acesso a outro e-mail
 No SQL Editor do Supabase: `insert into public.admins (email) values ('outra@pessoa.com');` e crie o usuário em Authentication > Users.
+
+## SEO e medição
+- Título, descrição, prévia de compartilhamento (`img/og.jpg`) e dados estruturados (JSON-LD, gerado a partir dos pacotes em `js/app.js`) estão no `index.html` e no `app.js`.
+- `sitemap.xml` pode ser enviado no Google Search Console. O `robots.txt` precisa ficar na raiz do domínio, então não vale neste endereço do GitHub Pages.
+- Visitas e cliques (Pedir, WhatsApp, Instagram) são contados de forma anônima na tabela `eventos`, sem cookies. Aparecem em Valores, e suas próprias visitas logado não contam.

@@ -124,7 +124,7 @@ function waLink(num, msg) { return "https://wa.me/" + num + "?text=" + encodeURI
 
 /* ===== Dados ===== */
 var KEY = "raialshop-v1", memory = null;
-var DEMO = "raialshop-demo", real = { orders: [], ok: false };
+var DEMO = "raialshop-demo", real = { orders: [], ev: [], ok: false };
 var sb = null, user = null;
 try { sb = window.supabase.createClient(CFG.sbUrl, CFG.sbKey); sb.auth.onAuthStateChange(function (ev, ses) { user = ses && ses.user ? ses.user.email : null; }); } catch (e) { sb = null; }
 function demo() { try { return sessionStorage.getItem(DEMO) === "1"; } catch (e) { return false; } }
@@ -135,8 +135,9 @@ function fromDb(d) {
 function carregar() {
   return sb.from("pedidos").select("*").order("id", { ascending: false }).then(function (r) {
     if (r.error) throw r.error;
-    real.orders = r.data.map(fromDb); real.ok = true;
-  });
+    real.orders = r.data.map(fromDb);
+    return sb.from("eventos").select("tipo,detalhe,criado").gte("criado", new Date(Date.now() - 400 * 864e5).toISOString()).order("criado", { ascending: false }).limit(20000);
+  }).then(function (r) { real.ev = r && !r.error ? r.data : []; real.ok = true; });
 }
 function mut(o, patch) {
   for (var k in patch) o[k] = patch[k];
@@ -188,6 +189,32 @@ function ocupado(date, slot, ignore) {
   return load().orders.filter(function (o) { return o.id !== ignore && o.inicio === date && o.slot === slot && (o.status === "agendado" || o.status === "concluido"); })[0];
 }
 
+/* ===== Medição anônima (sem cookies, sem dados pessoais) ===== */
+function track(tipo, detalhe) {
+  if (!sb || demo() || user) return;
+  try { sb.rpc("registrar_evento", { p_tipo: tipo, p_detalhe: detalhe || "" }).then(function () {}, function () {}); } catch (e) {}
+}
+function trackVisita(r) {
+  if (r.indexOf("dev/") === 0) return;
+  var k = "raialshop-v:" + r;
+  try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
+  track("visita", r);
+}
+var TITULOS = { inicio: "Raial Shop | Sites, apps, convites e vídeos de IA para o seu negócio", catalogo: "Catálogo e preços | Raial Shop",
+  "dev/pedidos": "Pedidos | Raial Shop", "dev/valores": "Valores | Raial Shop", "dev/agenda": "Agenda | Raial Shop" };
+function jsonLd() {
+  var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialofc.github.io/raialweb-shop/",
+    image: "https://raialofc.github.io/raialweb-shop/img/og.jpg", telephone: "+55 " + CFG.whatsTxt, founder: { "@type": "Person", name: "Kelvin Raial" },
+    description: "Criação de sites, aplicativos, convites virtuais e vídeos com inteligência artificial para pequenos negócios, desenvolvidos do zero.",
+    address: { "@type": "PostalAddress", addressLocality: "Guarulhos", addressRegion: "SP", addressCountry: "BR" }, areaServed: "BR", sameAs: ["https://instagram.com/" + CFG.insta],
+    hasOfferCatalog: { "@type": "OfferCatalog", name: "Pacotes da Raial Shop", itemListElement: PRODUCTS.map(function (p) {
+      var o = { "@type": "Offer", itemOffered: { "@type": "Service", name: "Criação de " + p.nome, description: p.frase } };
+      if (!p.negociar) { o.priceCurrency = "BRL"; o.priceSpecification = { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: p.preco }; }
+      return o;
+    }) } };
+  var el = document.createElement("script"); el.type = "application/ld+json"; el.textContent = JSON.stringify(d); document.head.appendChild(el);
+}
+
 /* ===== Navegação ===== */
 var LOJA = [["inicio", "Início", "home"], ["catalogo", "Catálogo", "grid"]];
 var DEV = [["dev/pedidos", "Pedidos", "inbox"], ["dev/valores", "Valores", "chart"], ["dev/agenda", "Agenda", "cal"]];
@@ -216,25 +243,44 @@ function renderNav(r) {
 
 /* ===== Início ===== */
 function vInicio() {
+  var guia = [
+    ["Quero um convite para uma festa", "p0"], ["Quero divulgar o meu negócio em vídeo", "p6"], ["Quero aparecer na internet com um site", "p1"],
+    ["Quero receber pedidos e clientes pelo celular", "p2"], ["Quero textos e estimativas feitos com IA", "p3"],
+    ["Quero controlar dinheiro e estoque", "p4"], ["Quero automatizar tarefas repetidas", "p5"]
+  ];
+  var faq = [
+    ["O que significa \"a partir de\"?", "É o valor mínimo do pacote. O valor final depende do que o seu negócio precisa e é combinado com você antes de começar."],
+    ["Como faço o pedido?", "Escolha o pacote, preencha o formulário e o Kelvin entra em contato pelo WhatsApp e por e-mail."],
+    ["Posso pedir só um convite ou um vídeo?", "Pode. Convites virtuais e Vídeo de IA são pedidos avulsos, sem precisar de site."],
+    ["Quando o trabalho começa?", "Depois que o pedido é aceito, o desenvolvedor escolhe a data de início na agenda, de segunda a sexta, das 10h às 20h."],
+    ["Tudo é feito do zero?", "Sim. Cada site, app, convite ou vídeo é criado e desenvolvido do zero para o seu negócio."]
+  ];
   return '<section class="cover">' +
     '<div class="cover-text">' +
-    "<h1>Raial Shop</h1>" +
-    '<p class="lead">A loja da Raial Web. Escolha o site ou o aplicativo do seu negócio, envie o pedido e combine a data de início. Tudo é criado e desenvolvido do zero para você.</p>' +
-    '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver o catálogo</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></div>" +
-    '<figure class="dev-photo"><div class="stage"><img class="capa" src="img/capa.jpg" alt="Kelvin Raial, desenvolvedor da Raial Web, no escritório. Imagem ilustrativa gerada por IA" width="900" height="1125"></div><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP<small class="ia">Imagem ilustrativa gerada por IA.</small></figcaption></figure>' +
+    "<h1>Seu negócio na internet, criado do zero</h1>" +
+    '<p class="lead">Sites, aplicativos, convites virtuais e vídeos de IA para pequenos negócios. Escolha o pacote, envie o pedido e combine a data de início direto com o desenvolvedor.</p>' +
+    '<div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Ver pacotes e preços</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero saber mais.") + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div>" +
+    '<ul class="facts"><li>' + ic("check") + "Criado e desenvolvido do zero</li><li>" + ic("check") + "A partir de R$ 50</li><li>" + ic("check") + "Atendimento direto com o desenvolvedor</li></ul></div>" +
+    '<figure class="dev-photo"><div class="stage"><img class="capa" src="img/capa.jpg" alt="Kelvin Raial, desenvolvedor da Raial Web, no escritório. Imagem ilustrativa gerada por IA" width="900" height="1125" fetchpriority="high"></div><figcaption><b>Kelvin Raial</b>Desenvolvedor da Raial Web, Guarulhos/SP<small class="ia">Imagem ilustrativa gerada por IA.</small></figcaption></figure>' +
     "</section>" +
     '<section class="how"><h2>Como pedir</h2><ol>' +
-    "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os produtos no catálogo.</span></li>" +
+    "<li>" + ic("grid") + "<b>Escolha</b><span>Veja os pacotes no catálogo.</span></li>" +
     "<li>" + ic("chat") + "<b>Envie o pedido</b><span>Informe seus dados e o seu tipo de trabalho.</span></li>" +
     "<li>" + ic("cal") + "<b>Combine a data</b><span>Pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>" +
     '<section class="play"><img src="img/play.jpg" alt="Imagem ilustrativa gerada por IA: pessoas mostrando seus negócios no celular, com o texto Raial Web, dá o play" width="1200" height="675" loading="lazy"><p class="small">Imagem ilustrativa gerada por IA.</p></section>' +
-    "<section><h2>Os produtos</h2><p class=\"muted\">Cada plano acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
+    '<section class="guide"><h2>Qual pacote serve para mim?</h2><ul>' + guia.map(function (g) {
+      var p = prod(g[1]);
+      return '<li><a href="#catalogo" data-goto="' + p.id + '"><span>' + g[0] + '</span><b>' + p.nome + "</b></a></li>";
+    }).join("") + "</ul></section>" +
+    "<section><h2>Os pacotes</h2><p class=\"muted\">Cada pacote acrescenta uma camada ao seu negócio.</p><ul class=\"ladder\">" +
     PRODUCTS.map(function (p) {
       return '<li><a href="#catalogo" data-goto="' + p.id + '"><span class="ln"><b>Criação de ' + p.nome + "</b><strong>" + preco(p) + "</strong></span>" + layersRow(p) + "</a></li>";
-    }).join("") + "</ul></section>" + rodape();
+    }).join("") + "</ul></section>" +
+    '<section class="faq"><h2>Perguntas frequentes</h2>' + faq.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") + "</section>" +
+    '<section class="final"><h2>Vamos tirar o seu negócio do papel?</h2><p class="muted">Peça pelo site ou chame no WhatsApp. O Kelvin responde direto.</p><div class="row"><a class="btn org" href="#catalogo">' + ic("grid") + 'Escolher o meu pacote</a><a class="btn ghost" href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop e quero fazer um pedido.") + '" target="_blank" rel="noopener">' + ic("chat") + "Chamar no WhatsApp</a></div></section>" + rodape();
 }
 function rodape() {
-  return '<footer><p class="logo">Raial <b>Shop</b></p><p>Desenvolvido por Kelvin Raial.</p><p><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">' + ic("insta") + "@" + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop.") + '" target="_blank" rel="noopener">' + ic("chat") + CFG.whatsTxt + "</a></p></footer>";
+  return '<footer><p class="logo">Raial <b>Shop</b></p><p>Desenvolvido por Kelvin Raial.</p><p class="small">Contamos visitas e cliques de forma anônima, sem cookies e sem dados pessoais. Os dados do pedido são usados só para contato.</p><p><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">' + ic("insta") + "@" + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Shop.") + '" target="_blank" rel="noopener">' + ic("chat") + CFG.whatsTxt + "</a></p></footer>";
 }
 
 /* ===== Catálogo ===== */
@@ -345,6 +391,20 @@ function periodoRange() {
 }
 function soma(list) { return list.reduce(function (s, o) { return s + o.preco; }, 0); }
 
+function blocoVisitas(r, pedidos) {
+  if (demo()) return "";
+  var ev = (real.ev || []).filter(function (e) { var d = iso(new Date(e.criado)); return d >= r[0] && d <= r[1]; });
+  var n = function (t) { return ev.filter(function (e) { return e.tipo === t; }).length; };
+  var v = n("visita"), taxa = v ? Math.round((pedidos.length / v) * 1000) / 10 : null;
+  var porProd = {}; ev.filter(function (e) { return e.tipo === "pedir"; }).forEach(function (e) { porProd[e.detalhe] = (porProd[e.detalhe] || 0) + 1; });
+  var top = Object.keys(porProd).sort(function (a, b) { return porProd[b] - porProd[a]; }).slice(0, 3).map(function (id) { var p = prod(id); return p ? p.nome + " (" + porProd[id] + ")" : ""; }).filter(Boolean).join(", ");
+  return '<section class="metrics"><h2>Visitas e cliques</h2><div class="kpis">' +
+    '<div class="kpi"><span>Visitas</span><b>' + v + "</b><small>por sessão, sem contar você</small></div>" +
+    '<div class="kpi"><span>Cliques em Pedir</span><b>' + n("pedir") + "</b><small>" + (top ? "mais clicados: " + esc(top) : "ainda sem cliques") + "</small></div>" +
+    '<div class="kpi"><span>Cliques no WhatsApp</span><b>' + n("whatsapp") + "</b><small>" + n("instagram") + " no Instagram</small></div>" +
+    '<div class="kpi"><span>Pedidos por visita</span><b>' + (taxa === null ? "sem dados" : String(taxa).replace(".", ",") + "%") + "</b><small>" + pedidos.length + " pedidos no período</small></div></div>" +
+    '<p class="muted small">Contagem anônima desde 28/12/2026. Poucas visitas dão só uma tendência, não uma conclusão.</p></section>';
+}
 function vValores() {
   var r = periodoRange();
   var no = load().orders.filter(function (o) { return o.criado >= r[0] && o.criado <= r[1]; });
@@ -367,7 +427,7 @@ function vValores() {
     '<div class="kpi"><span>A receber</span><b>' + money(soma(vend) - soma(pagos)) + "</b><small>aceitos e ainda não pagos</small></div>" +
     '<div class="kpi"><span>Total vendido</span><b>' + money(soma(vend)) + "</b><small>" + un(vend.length) + (vend.length ? ", média de " + money(soma(vend) / vend.length) : "") + "</small></div>" +
     '<div class="kpi"><span>Aguardando aceite</span><b>' + money(soma(novos)) + "</b><small>" + novos.length + (novos.length === 1 ? " pedido novo" : " pedidos novos") + "</small></div></div>" +
-    destaque +
+    destaque + blocoVisitas(r, no) +
     '<section class="bars"><h2>Vendas por produto</h2>' + porProd.slice().sort(function (a, b) { return b.q - a.q || b.v - a.v; }).map(function (x) {
       return '<div class="bar"><p><span>' + x.p.nome + "</span><span><b>" + x.q + "</b> " + (x.q === 1 ? "venda" : "vendas") + ", " + money(x.v) + '</span></p><div><i style="width:' + (max ? (x.q / max) * 100 : 0) + '%"></i></div></div>';
     }).join("") + "</section>";
@@ -425,6 +485,7 @@ function render() {
     carregar().then(render, function () { app.innerHTML = '<p class="empty">Não foi possível carregar os pedidos. Verifique a conexão e tente de novo.</p><div class="acts"><button class="btn ghost" data-atualizar>Tentar de novo</button><button class="btn ghost" data-sair>Sair</button></div>'; });
   } else app.innerHTML = VIEWS[r]();
   app.className = r.replace("/", "-");
+  document.title = TITULOS[r] || TITULOS.inicio; trackVisita(r);
   if (travado(r) && $("#login")) $("#login input").focus();
 }
 function irPara(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -442,6 +503,8 @@ document.addEventListener("click", function (e) {
   if (e.target === $("#sheet")) { $("#sheet").close(); return; }
   var el = e.target.closest("button,a"); if (!el) return;
   var a = el.dataset;
+  if (el.tagName === "A" && el.href) { if (el.href.indexOf("wa.me") > -1) track("whatsapp", route()); else if (el.href.indexOf("instagram.com") > -1) track("instagram", route()); }
+  if (a.pedir) track("pedir", a.pedir);
   if (a.goto) { if (route() === "catalogo") irPara(a.goto); else alvo = a.goto; return; }
   if (a.pedir) return abrirPedido(a.pedir);
   if ("close" in a) return $("#sheet").close();
@@ -526,6 +589,6 @@ function trocarSenha(f) {
   });
 }
 
-function start() { render(); }
+function start() { jsonLd(); render(); }
 if (sb) sb.auth.getSession().then(function (r) { user = r.data.session ? r.data.session.user.email : null; }).catch(function () {}).then(start); else start();
 })();
