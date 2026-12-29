@@ -302,3 +302,7 @@ html,body{overflow-x:clip}
 .tk{display:flex;width:max-content;animation:rwTicker 26s linear infinite}
 .tk span{flex:none;padding:12px 0;white-space:pre;font:800 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e9d5ff;text-shadow:0 0 10px rgba(168,85,247,.8)}
 @keyframes rwTicker{to{transform:translateX(-25%)}}
+
+/* Selo "Feito com IA, dirigido pelo Kelvin" em cada pacote */
+.dir{display:flex;align-items:center;gap:7px;margin-top:10px;font:700 11px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d8b4fe;text-shadow:0 0 10px rgba(168,85,247,.6)}
+.dir svg{flex:none;width:15px;height:15px;stroke:currentColor}

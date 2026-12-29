@@ -17,26 +17,26 @@ var LAYERS = { video: "Vídeo", convite: "Convite", site: "Site", app: "App", ia
 
 var PRODUCTS = [
   { id: "p6", nome: "Vídeo de IA", preco: 50, aPartir: true, layers: ["video"],
-    frase: "Um vídeo curto feito com inteligência artificial para divulgar o seu negócio.",
-    obs: ["Criação do zero com inteligência artificial", "Vídeo curto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
+    frase: "Um vídeo curto, criado com IA, para divulgar o seu negócio nas redes.",
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Vídeo de 30 segundos a 1 minuto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
   { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
-    frase: "Seu convite em uma página, pronto para enviar pelo WhatsApp.",
-    obs: ["Desenvolvido do zero com IA generativa", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
+    frase: "Seu convite programado com IA, pronto para enviar pelo WhatsApp.",
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
   { id: "p1", nome: "Sites", preco: 150, aPartir: true, layers: ["site"],
-    frase: "Sua vitrine na internet, aberta o dia todo.",
-    obs: ["Desenvolvido do zero com IA generativa", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
+    frase: "Seu site programado com IA, uma vitrine aberta o dia todo.",
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
   { id: "p2", nome: "Sites & App", preco: 300, aPartir: true, layers: ["site", "app"],
-    frase: "O site mais um app que instala no celular.",
-    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
+    frase: "O site mais um app que instala no celular, programados com IA.",
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
   { id: "p3", nome: "Sites & App com IA", preco: 350, aPartir: true, layers: ["site", "app", "ia"],
     frase: "A inteligência artificial ajuda a vender e a planejar.",
-    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
   { id: "p4", nome: "Sites & App com IA e Gestão (Financeiro + Estoque)", preco: 600, aPartir: true, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
-    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
   { id: "p5", nome: "Pacote FULL", preco: 0, negociar: true, layers: ["site", "app", "ia", "gestao", "auto"],
     frase: "Tudo incluso: site, app, IA, gestão de dinheiro e estoque e automação.",
-    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
+    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
 ];
 
 var TRABALHOS = [
@@ -229,7 +229,7 @@ function renderNav(r) {
 
 /* ===== Marca e componentes ===== */
 var MONO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 325 230 280" role="img" aria-label="Raial Web"><defs><linearGradient id="rp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9446e6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#f45d0c"/></linearGradient></defs><polygon fill="url(#rp)" points="146,330 305,330 353,373 353,457 304,498 252,442 282,441 297,428 297,400 280,383 188,383 146,347"/><polygon fill="url(#rp)" points="146,365 203,500 203,600 146,600"/><polygon fill="#5b2a9c" points="200,457 220,503 328,600 366,600"/><polygon fill="url(#ro)" points="165,383 232,437 366,600 198,455"/></svg>';
-function principais(p) { return p.obs.filter(function (o) { return o !== "Desenvolvido do zero com IA generativa"; }).slice(0, 3); }
+function principais(p) { return p.obs.filter(function (o) { return o !== "Feito com IA, dirigido pelo Kelvin"; }).slice(0, 3); }
 function capa(p) { return '<img src="img/capas/' + p.id + '.jpg" alt="" width="400" height="800" loading="lazy" decoding="async">'; }
 function precoBloco(p) {
   return p.negociar ? '<p class="from mono">Valor</p><p class="price neg">A negociar</p>' :
@@ -246,7 +246,7 @@ function cardPacote(p, o) {
     '<div class="feat-top"><img class="ft-photo" src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="120" height="150" loading="lazy" decoding="async"><div><span class="pk-tag">Pacote em destaque</span><p class="ft-benef">' + esc(p.frase) + "</p></div></div>" :
     '<div class="pk-img">' + capa(p) + "</div>";
   return '<article class="pk' + (o.destaque ? " feat" : "") + '" id="' + (o.prefixo || "") + p.id + '">' + topo +
-    '<div class="pk-body"><h3>' + tituloPacote(p) + "</h3>" + precoBloco(p) + (o.destaque ? "" : '<p class="frase">' + esc(p.frase) + "</p>") + lista + det + acao + "</div></article>";
+    '<div class="pk-body"><h3>' + tituloPacote(p) + "</h3>" + precoBloco(p) + '<p class="dir">' + ic("ia") + "Feito com IA, dirigido pelo Kelvin</p>" + (o.destaque ? "" : '<p class="frase">' + esc(p.frase) + "</p>") + lista + det + acao + "</div></article>";
 }
 function ordemCards() { return PRODUCTS.map(function (x, i) { return [x, i]; }).sort(function (a, b) { var pa = a[0].negociar ? Infinity : a[0].preco, pb = b[0].negociar ? Infinity : b[0].preco; return pa - pb || a[1] - b[1]; }).map(function (t) { return t[0]; }); }
 
@@ -266,9 +266,9 @@ function vInicio() {
   ];
   var wa = waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Web e quero saber mais.");
   return '<section class="cover">' +
-    '<div class="hero-copy"><p class="live"><i></i>Pedidos abertos</p><p class="eyebrow">IA no seu negócio · Sites · Apps · Convites · Vídeos</p>' +
-    '<h1>IA no seu negócio, <em class="o">do zero</em></h1>' +
-    '<p class="lead">Sites, aplicativos, convites virtuais e vídeos desenvolvidos por Kelvin com IA generativa para pequenos negócios. Escolha o pacote, envie o pedido e combine a data direto com o desenvolvedor.</p>' +
+    '<div class="hero-copy"><p class="live"><i></i>Pedidos abertos</p><p class="eyebrow">Sites · Apps · Convites · Vídeos, programados com IA</p>' +
+    '<h1>Seu negócio do zero, <em class="o">com IA</em></h1>' +
+    '<p class="lead">O Kelvin dirige a inteligência artificial: dá os comandos, revisa cada entrega e você recebe site, app, convite ou vídeo sob medida para o seu negócio. Escolha o pacote, envie o pedido e combine a data direto com ele.</p>' +
     '<div class="row"><a class="btn org lg" href="#catalogo">Ver pacotes e preços</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div>" +
     '<dl class="proofs">' +
     '<div><dd><span>' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
@@ -277,7 +277,7 @@ function vInicio() {
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
-    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>IA no seu negócio ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos de IA ✦ Desenvolvido por Kelvin ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
+    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>Seu negócio do zero, com IA ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos de IA ✦ Dirigido pelo Kelvin ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
 
     '<section class="how"><p class="eyebrow">Como funciona</p><h2>Do pedido ao <em class="o">início</em> em 3 passos</h2><ol class="steps">' +
     '<li><span class="n">01</span><b>Escolha</b><span class="d">Veja os pacotes e os preços e escolha o que serve para o seu negócio.</span></li>' +
@@ -285,7 +285,7 @@ function vInicio() {
     '<li><span class="n">03</span><b>Combine a data</b><span class="d">O pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>' +
 
     '<section class="portal" id="portal" aria-labelledby="portalTitulo"><div class="portal-stage"><div class="portal-bg" role="img" aria-label="Portal grafite com o monograma R se abrindo, com luz laranja e roxa"></div><div class="portal-glow"></div><div class="portal-vig"></div>' +
-    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Seu negócio <em class="o">no ar</em></h2><p class="portal-sub">Site, app, convite ou vídeo desenvolvidos com IA generativa, prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
+    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Dê o play no seu negócio <em class="o">com IA</em></h2><p class="portal-sub">Programado com IA e dirigido pelo Kelvin: site, app, convite ou vídeo prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
 
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
     '<div class="pk-grid">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", prefixo: "h-" }); }).join("") + "</div></section>" +
