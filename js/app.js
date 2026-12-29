@@ -266,7 +266,7 @@ function vInicio() {
   ];
   var wa = waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Web e quero saber mais.");
   return '<section class="cover">' +
-    '<div class="hero-copy"><p class="eyebrow">IA no seu negócio · Sites · Apps · Convites · Vídeos</p>' +
+    '<div class="hero-copy"><p class="live"><i></i>Pedidos abertos</p><p class="eyebrow">IA no seu negócio · Sites · Apps · Convites · Vídeos</p>' +
     '<h1>IA no seu negócio, <em class="o">do zero</em></h1>' +
     '<p class="lead">Sites, aplicativos, convites virtuais e vídeos desenvolvidos por Kelvin com IA generativa para pequenos negócios. Escolha o pacote, envie o pedido e combine a data direto com o desenvolvedor.</p>' +
     '<div class="row"><a class="btn org lg" href="#catalogo">Ver pacotes e preços</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div>" +
@@ -276,6 +276,8 @@ function vInicio() {
     '<div><dd><span>IA</span></dd><dt>Desenvolvido com IA, sob direção do Kelvin</dt></div></dl></div>' +
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
+
+    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>IA no seu negócio ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos de IA ✦ Desenvolvido por Kelvin ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
 
     '<section class="how"><p class="eyebrow">Como funciona</p><h2>Do pedido ao <em class="o">início</em> em 3 passos</h2><ol class="steps">' +
     '<li><span class="n">01</span><b>Escolha</b><span class="d">Veja os pacotes e os preços e escolha o que serve para o seu negócio.</span></li>' +
@@ -307,7 +309,23 @@ function rodape() {
 }
 
 /* Início: contadores fixos (sem animação, valores nunca aparecem errados) e portal estático. */
-function iniciarInicio() {}
+var contou = false;
+function iniciarInicio() {
+  if (contou || route() !== "inicio") return;
+  var els = document.querySelectorAll(".proofs dd span"); if (!els.length) return; contou = true;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [].forEach.call(els, function (el) {
+    var fim = parseInt(el.textContent, 10); if (!(fim > 0)) return;
+    var t0 = null; el.textContent = "0";
+    function passo(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / 1100);
+      el.textContent = String(Math.round(fim * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(passo); else el.textContent = String(fim);
+    }
+    requestAnimationFrame(passo);
+  });
+}
 
 /* ===== Raial LAB ===== */
 function vLab() {

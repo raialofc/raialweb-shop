@@ -266,3 +266,39 @@ html,body{overflow-x:clip}
 
 .proofs div{transition:transform .2s,border-color .2s}
 .proofs div:hover{transform:translateY(-2px);border-color:var(--purple-bright)}
+
+/* Neon roxo (29/12): logo e fotos brilhando, selo pulsando, faixa em movimento, linha de varredura. Só CSS. */
+.top .logo svg{filter:drop-shadow(0 0 5px rgba(168,85,247,.9)) drop-shadow(0 0 14px rgba(124,58,237,.7));animation:rwNeonLogo 4s linear infinite}
+@keyframes rwNeonLogo{
+  0%,18%,22%,60%,64%,100%{filter:drop-shadow(0 0 5px rgba(168,85,247,.9)) drop-shadow(0 0 14px rgba(124,58,237,.7))}
+  20%,62%{filter:drop-shadow(0 0 1px rgba(168,85,247,.5))}
+  40%{filter:drop-shadow(0 0 8px rgba(192,132,252,1)) drop-shadow(0 0 22px rgba(124,58,237,.9))}}
+
+.live{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px;padding:7px 13px;border-radius:99px;border:1px solid rgba(168,85,247,.6);
+  background:rgba(124,58,237,.14);font:700 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#e9d5ff;box-shadow:0 0 18px rgba(168,85,247,.25)}
+.live i{flex:none;width:8px;height:8px;border-radius:50%;background:#c084fc;animation:rwPulseP 1.6s ease-out infinite}
+@keyframes rwPulseP{0%{box-shadow:0 0 0 0 rgba(192,132,252,.85)}70%{box-shadow:0 0 0 10px rgba(192,132,252,0)}100%{box-shadow:0 0 0 0 rgba(192,132,252,0)}}
+
+.hero-photo{border-color:rgba(168,85,247,.7);animation:rwNeonBox 3.6s ease-in-out infinite alternate}
+@keyframes rwNeonBox{
+  from{box-shadow:0 0 0 1px rgba(168,85,247,.35),0 0 18px rgba(168,85,247,.35),0 24px 70px rgba(124,58,237,.3)}
+  to{box-shadow:0 0 0 1px rgba(192,132,252,.8),0 0 38px rgba(168,85,247,.7),0 24px 80px rgba(124,58,237,.5)}}
+.hero-photo::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#d8b4fe,transparent);box-shadow:0 0 16px 3px rgba(168,85,247,.8);opacity:.9;animation:rwScan 4.8s ease-in-out infinite}
+@keyframes rwScan{0%{transform:translateY(0);opacity:0}8%{opacity:.9}85%{opacity:.9}100%{transform:translateY(560px);opacity:0}}
+@media(min-width:780px){@keyframes rwScan{0%{transform:translateY(0);opacity:0}8%{opacity:.9}85%{opacity:.9}100%{transform:translateY(700px);opacity:0}}}
+
+.ft-photo{animation:rwRing 2.8s ease-in-out infinite alternate}
+@keyframes rwRing{from{box-shadow:0 0 0 0 rgba(168,85,247,.0),0 0 12px rgba(168,85,247,.5)}to{box-shadow:0 0 0 4px rgba(168,85,247,.25),0 0 28px rgba(192,132,252,.9)}}
+@keyframes rwGlow{
+  from{box-shadow:0 0 0 1px rgba(168,85,247,.55),0 0 26px rgba(168,85,247,.4),0 24px 60px rgba(124,58,237,.3)}
+  to{box-shadow:0 0 0 1px rgba(255,122,26,.55),0 0 30px rgba(255,122,26,.35),0 24px 70px rgba(255,122,26,.22)}}
+
+.cover h1 em{animation:rwTxt 3.4s ease-in-out infinite alternate}
+@keyframes rwTxt{from{text-shadow:0 0 0 rgba(255,122,26,0)}to{text-shadow:0 0 22px rgba(255,122,26,.55)}}
+
+.ticker{overflow:hidden;margin:30px calc(50% - 50vw) 0;border-block:1px solid rgba(168,85,247,.5);
+  background:linear-gradient(90deg,rgba(124,58,237,.28),rgba(255,122,26,.14),rgba(124,58,237,.28));box-shadow:0 0 22px rgba(168,85,247,.28)}
+.tk{display:flex;width:max-content;animation:rwTicker 26s linear infinite}
+.tk span{flex:none;padding:12px 0;white-space:pre;font:800 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e9d5ff;text-shadow:0 0 10px rgba(168,85,247,.8)}
+@keyframes rwTicker{to{transform:translateX(-25%)}}
