@@ -204,7 +204,7 @@ dd b{color:var(--org);white-space:nowrap}
   .bynome .tag{grid-column:auto;grid-row:auto;justify-self:start}
   .acts{grid-column:auto;justify-content:flex-end}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.ticker .tk,.hero-photo::before,.btn.org::after,.pk::after{animation:none!important}}
 
 /* imagens da marca */
 .logo{display:flex;align-items:center;gap:9px}
