@@ -585,8 +585,8 @@ document.addEventListener("click", function (e) {
   var a = el.dataset;
   if (el.tagName === "A" && el.href) { if (el.href.indexOf("wa.me") > -1) track("whatsapp", route()); else if (el.href.indexOf("instagram.com") > -1) track("instagram", route()); }
   if (a.pedir) track("pedir", a.pedir);
-  if (a.ir) { irPara(a.ir); return; }
-  if (a.goto) { if (route() === "catalogo") irPara(a.goto); else alvo = a.goto; return; }
+  if (a.ir) { e.preventDefault(); irPara(a.ir); return; }
+  if (a.goto) { e.preventDefault(); if (route() === "catalogo") irPara(a.goto); else alvo = a.goto; return; }
   if (a.pedir) return abrirPedido(a.pedir);
   if ("close" in a) return $("#sheet").close();
   if ("ver" in a) { ui.filtro = "todos"; location.hash = "dev/pedidos"; return; }
