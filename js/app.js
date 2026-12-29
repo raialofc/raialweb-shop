@@ -282,7 +282,7 @@ function vInicio() {
     '<dl class="proofs">' +
     '<div><dd><span>' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
     '<div><dd><small>R$</small><span>50</span></dd><dt>Plano a partir de</dt></div>' +
-    '<div><dd><span>IA</span></dd><dt>Desenvolvido com IA, sob direção do Kelvin</dt></div></dl></div>' +
+    '<div><dd><span>42</span><small class="u">h</small></dd><dt>Entrega dentro das primeiras 42 horas</dt></div></dl></div>' +
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
