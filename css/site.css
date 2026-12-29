@@ -306,3 +306,20 @@ html,body{overflow-x:clip}
 /* Selo "Feito com IA, dirigido pelo Kelvin" em cada pacote */
 .dir{display:flex;align-items:center;gap:7px;margin-top:10px;font:700 11px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d8b4fe;text-shadow:0 0 10px rgba(168,85,247,.6)}
 .dir svg{flex:none;width:15px;height:15px;stroke:currentColor}
+
+/* Sob medida e exemplos */
+.custom .sec-head-p,.demos .sec-head-p{margin-top:10px}
+.cust-grid{display:grid;gap:10px;margin-top:22px;list-style:none;padding:0}
+.cust-grid li{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.cust-grid li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a855f7,var(--orange));box-shadow:0 0 14px rgba(168,85,247,.7)}
+.cust-grid b{display:block;font:800 18px/1.2 var(--display);letter-spacing:-.01em}
+.cust-grid span{display:block;margin-top:6px;color:var(--muted);font-size:15.5px}
+.limits{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:60ch}
+.demo-grid{display:grid;gap:10px;margin-top:22px}
+.demo{display:grid;gap:6px;padding:18px;border-radius:20px;background:var(--card);border:1px solid rgba(168,85,247,.35);transition:transform .2s,border-color .2s,box-shadow .2s}
+.demo:hover{transform:translateY(-2px);border-color:#c084fc;box-shadow:0 0 26px rgba(168,85,247,.35)}
+.demo b{font:800 18px/1.2 var(--display);letter-spacing:-.01em}
+.demo span{color:var(--muted);font-size:15.5px}
+.demo i{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#d8b4fe;display:inline-flex;align-items:center;gap:8px;margin-top:4px}
+.demo i svg{width:16px;height:16px;stroke:currentColor}
+@media(min-width:780px){.cust-grid{grid-template-columns:repeat(4,1fr)}.demo-grid{grid-template-columns:repeat(3,1fr)}}

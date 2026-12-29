@@ -13,6 +13,14 @@ var CFG = {
   blocoHoras: 2
 };
 
+var DEMOS = [
+  ["https://raialofc.github.io/Studio-amostra/", "App de agenda e clientes", "Para salão e serviços: agenda, clientes, caixa e página do cliente. Instala no celular."],
+  ["https://raialofc.github.io/raial-web/sites.html", "Cardápio que vira pedido", "O cliente escolhe os itens e o pedido chega pronto no seu WhatsApp."],
+  ["https://raialofc.github.io/raial-web/apps.html", "Controle de estoque", "Entradas, saídas e aviso de produto acabando, direto no celular."],
+  ["https://raialofc.github.io/raial-web/painel.html", "Painel financeiro", "Vendas, despesas, lucro por produto e relatório do mês."],
+  ["https://raialofc.github.io/raial-web/ia.html", "IA para vender e planejar", "Estimativa de vendas e textos prontos para revisar."]
+];
+
 var LAYERS = { video: "Vídeo", convite: "Convite", site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
 
 var PRODUCTS = [
@@ -262,6 +270,7 @@ function vInicio() {
     ["Como faço o pedido?", "Escolha o pacote, preencha o formulário e o Kelvin entra em contato pelo WhatsApp e por e-mail."],
     ["Posso pedir só um convite ou um vídeo?", "Pode. Convites virtuais e Vídeo de IA são pedidos avulsos, sem precisar de site."],
     ["Quando o trabalho começa?", "Depois que o pedido é aceito, o desenvolvedor escolhe a data de início na agenda, de segunda a sexta, das 10h às 20h."],
+    ["Posso escolher cores, imagens e estilo?", "Pode. Tudo é sob medida: cores, logo, imagens, textos e funcionamento seguem o que você prefere. Ficam de fora conteúdo +18, ilegal ou enganoso e o uso da imagem de outras pessoas sem autorização."],
     ["Tudo é feito do zero?", "Sim. Cada site, app, convite ou vídeo é criado e desenvolvido do zero para o seu negócio."]
   ];
   var wa = waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Web e quero saber mais.");
@@ -287,8 +296,18 @@ function vInicio() {
     '<section class="portal" id="portal" aria-labelledby="portalTitulo"><div class="portal-stage"><div class="portal-bg" role="img" aria-label="Portal grafite com o monograma R se abrindo, com luz laranja e roxa"></div><div class="portal-glow"></div><div class="portal-vig"></div>' +
     '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Dê o play no seu negócio <em class="o">com IA</em></h2><p class="portal-sub">Programado com IA e dirigido pelo Kelvin: site, app, convite ou vídeo prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
 
+    '<section class="custom"><p class="eyebrow">Sob medida</p><h2>Do <em class="o">seu jeito</em>, não de um modelo pronto</h2><p class="muted sec-head-p">Cada projeto é feito para o seu negócio e combinado com você antes de começar.</p>' +
+    '<ul class="cust-grid"><li><b>Suas cores e sua marca</b><span>Paleta, logo e estilo do jeito que você gosta.</span></li>' +
+    '<li><b>Suas imagens</b><span>Suas fotos e produtos, ou imagens criadas com IA no estilo que você escolher.</span></li>' +
+    '<li><b>Seus textos e preços</b><span>A sua forma de falar com o cliente, do seu jeito.</span></li>' +
+    '<li><b>Seu jeito de trabalhar</b><span>Pedidos, estoque, agenda e relatórios seguem como o seu negócio funciona.</span></li></ul>' +
+    '<p class="limits">Só não fazemos conteúdo +18, ilegal ou enganoso, nem usamos a imagem de outras pessoas sem autorização.</p></section>' +
+
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
     '<div class="pk-grid">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", prefixo: "h-" }); }).join("") + "</div></section>" +
+
+    '<section class="demos"><p class="eyebrow">Exemplos</p><h2>Veja <em class="o">funcionando</em></h2><p class="muted sec-head-p">Demonstrações com dados fictícios. O seu projeto usa as suas cores, imagens e informações.</p><div class="demo-grid">' +
+    DEMOS.map(function (d) { return '<a class="demo" href="' + d[0] + '" target="_blank" rel="noopener"><b>' + d[1] + "</b><span>" + d[2] + '</span><i>Abrir exemplo ' + ic("arrow") + "</i></a>"; }).join("") + "</div></section>" +
 
     '<section class="lab-teaser"><div class="lt-img"><img src="img/lab.jpg?v=2" alt="" width="1200" height="1333" loading="lazy"></div><div class="lt-body"><p class="eyebrow o">Raial LAB · Aprenda IA na prática</p><h2>Aprenda a usar IA <em class="o">sem complicação</em></h2><p class="muted">Prompts, vídeos e IA no WhatsApp e no trabalho, aprendidos na prática.</p><span class="mono fz">Em breve</span></div></section>' +
 
@@ -351,7 +370,7 @@ function vLab() {
 
 /* ===== Catálogo ===== */
 function vCatalogo() {
-  return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo desenvolvido do zero por Kelvin, com IA generativa. Valores a partir de; o final é combinado antes de começar.</p>' +
+  return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo desenvolvido do zero por Kelvin, com IA generativa, sob medida: suas cores, suas imagens, do seu jeito. Valores a partir de; o final é combinado antes de começar.</p>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Web.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + ordemCards().map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", detalhe: true }); }).join("") + "</div>" +
