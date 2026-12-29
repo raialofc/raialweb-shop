@@ -21,22 +21,22 @@ var PRODUCTS = [
     obs: ["Criação do zero com inteligência artificial", "Vídeo curto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
   { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
     frase: "Seu convite em uma página, pronto para enviar pelo WhatsApp.",
-    obs: ["Criado do zero com IA generativa", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
+    obs: ["Desenvolvido do zero com IA generativa", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
   { id: "p1", nome: "Sites", preco: 150, aPartir: true, layers: ["site"],
     frase: "Sua vitrine na internet, aberta o dia todo.",
-    obs: ["Criado do zero com IA generativa", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
+    obs: ["Desenvolvido do zero com IA generativa", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
   { id: "p2", nome: "Sites & App", preco: 300, aPartir: true, layers: ["site", "app"],
     frase: "O site mais um app que instala no celular.",
-    obs: ["Criado do zero com IA generativa", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
+    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
   { id: "p3", nome: "Sites & App com IA", preco: 350, aPartir: true, layers: ["site", "app", "ia"],
     frase: "A inteligência artificial ajuda a vender e a planejar.",
-    obs: ["Criado do zero com IA generativa", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
+    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
   { id: "p4", nome: "Sites & App com IA e Gestão (Financeiro + Estoque)", preco: 600, aPartir: true, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
-    obs: ["Criado do zero com IA generativa", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
+    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
   { id: "p5", nome: "Pacote FULL", preco: 0, negociar: true, layers: ["site", "app", "ia", "gestao", "auto"],
     frase: "Tudo incluso: site, app, IA, gestão de dinheiro e estoque e automação.",
-    obs: ["Criado do zero com IA generativa", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
+    obs: ["Desenvolvido do zero com IA generativa", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
 ];
 
 var TRABALHOS = [
@@ -191,7 +191,7 @@ var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos de IA para 
 function jsonLd() {
   var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialofc.github.io/raialweb-shop/",
     image: "https://raialofc.github.io/raialweb-shop/img/og.jpg", telephone: "+55 " + CFG.whatsTxt, founder: { "@type": "Person", name: "Kelvin Raial" },
-    description: "Sites, aplicativos, convites virtuais e vídeos criados com IA generativa para pequenos negócios, do zero.",
+    description: "Sites, aplicativos, convites virtuais e vídeos desenvolvidos com IA generativa para pequenos negócios, do zero.",
     address: { "@type": "PostalAddress", addressLocality: "Guarulhos", addressRegion: "SP", addressCountry: "BR" }, areaServed: "BR", sameAs: ["https://instagram.com/" + CFG.insta],
     hasOfferCatalog: { "@type": "OfferCatalog", name: "Pacotes da Raial Web", itemListElement: PRODUCTS.map(function (p) {
       var o = { "@type": "Offer", itemOffered: { "@type": "Service", name: "Criação de " + p.nome, description: p.frase } };
@@ -229,7 +229,7 @@ function renderNav(r) {
 
 /* ===== Marca e componentes ===== */
 var MONO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 325 230 280" role="img" aria-label="Raial Web"><defs><linearGradient id="rp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9446e6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#f45d0c"/></linearGradient></defs><polygon fill="url(#rp)" points="146,330 305,330 353,373 353,457 304,498 252,442 282,441 297,428 297,400 280,383 188,383 146,347"/><polygon fill="url(#rp)" points="146,365 203,500 203,600 146,600"/><polygon fill="#5b2a9c" points="200,457 220,503 328,600 366,600"/><polygon fill="url(#ro)" points="165,383 232,437 366,600 198,455"/></svg>';
-function principais(p) { return p.obs.filter(function (o) { return o !== "Criado do zero com IA generativa"; }).slice(0, 3); }
+function principais(p) { return p.obs.filter(function (o) { return o !== "Desenvolvido do zero com IA generativa"; }).slice(0, 3); }
 function capa(p) { return '<img src="img/capas/' + p.id + '.jpg" alt="" width="400" height="800" loading="lazy" decoding="async">'; }
 function precoBloco(p) {
   return p.negociar ? '<p class="from mono">Valor</p><p class="price neg">A negociar</p>' :
@@ -268,12 +268,12 @@ function vInicio() {
   return '<section class="cover">' +
     '<div class="hero-copy"><p class="eyebrow">IA no seu negócio · Sites · Apps · Convites · Vídeos</p>' +
     '<h1>IA no seu negócio, <em class="o">do zero</em></h1>' +
-    '<p class="lead">Sites, aplicativos, convites virtuais e vídeos criados com IA generativa para pequenos negócios. Escolha o pacote, envie o pedido e combine a data direto com o desenvolvedor.</p>' +
+    '<p class="lead">Sites, aplicativos, convites virtuais e vídeos desenvolvidos por Kelvin com IA generativa para pequenos negócios. Escolha o pacote, envie o pedido e combine a data direto com o desenvolvedor.</p>' +
     '<div class="row"><a class="btn org lg" href="#catalogo">Ver pacotes e preços</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div>" +
     '<dl class="proofs">' +
     '<div><dd><span>' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
     '<div><dd><small>R$</small><span>50</span></dd><dt>Plano a partir de</dt></div>' +
-    '<div><dd><span>' + CFG.slots.length + '</span></dd><dt>Inícios por dia útil</dt></div></dl></div>' +
+    '<div><dd><span>IA</span></dd><dt>Desenvolvido com IA, sob direção do Kelvin</dt></div></dl></div>' +
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
@@ -283,7 +283,7 @@ function vInicio() {
     '<li><span class="n">03</span><b>Combine a data</b><span class="d">O pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>' +
 
     '<section class="portal" id="portal" aria-labelledby="portalTitulo"><div class="portal-stage"><div class="portal-bg" role="img" aria-label="Portal grafite com o monograma R se abrindo, com luz laranja e roxa"></div><div class="portal-glow"></div><div class="portal-vig"></div>' +
-    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Seu negócio <em class="o">no ar</em></h2><p class="portal-sub">Site, app, convite ou vídeo criados com IA generativa, prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
+    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Seu negócio <em class="o">no ar</em></h2><p class="portal-sub">Site, app, convite ou vídeo desenvolvidos com IA generativa, prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
 
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
     '<div class="pk-grid">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", prefixo: "h-" }); }).join("") + "</div></section>" +
@@ -302,7 +302,7 @@ function vInicio() {
 function rodape() {
   return '<footer><a class="logo" href="#inicio" aria-label="Raial Web, início">' + MONO.replace(/rp/g, "frp").replace(/ro"/g, 'fro"').replace(/#ro\)/g, "#fro)") + '<span>Raial<br>Web</span></a>' +
     '<div class="links"><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">@' + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Web.") + '" target="_blank" rel="noopener">WhatsApp ' + CFG.whatsTxt + "</a></div>" +
-    '<p class="small">Desenvolvido por Kelvin Raial, Guarulhos/SP. Todo o conteúdo da Raial Web é criado com IA generativa, e as imagens do site são ilustrativas.</p>' +
+    '<p class="small">Desenvolvido por Kelvin Raial, Guarulhos/SP. Todo o conteúdo da Raial Web é desenvolvido por Kelvin com IA generativa, e as imagens do site são ilustrativas.</p>' +
     '<p class="small">Contamos visitas e cliques de forma anônima, sem cookies e sem dados pessoais. Os dados do pedido são usados só para contato.</p></footer>';
 }
 
@@ -333,7 +333,7 @@ function vLab() {
 
 /* ===== Catálogo ===== */
 function vCatalogo() {
-  return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo criado do zero com IA generativa. Valores a partir de; o final é combinado antes de começar.</p>' +
+  return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo desenvolvido do zero por Kelvin, com IA generativa. Valores a partir de; o final é combinado antes de começar.</p>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Web.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + ordemCards().map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", detalhe: true }); }).join("") + "</div>" +
