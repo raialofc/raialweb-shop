@@ -34,7 +34,7 @@ No SQL Editor do Supabase: `insert into public.admins (email) values ('outra@pes
 
 ## Link da bio
 
-`bio.html` é a página para o Instagram (https://raialofc.github.io/raialweb-shop/bio.html). Os botões abrem a loja com `?utm_source=ig`, então o painel mostra quantas visitas vieram do Instagram. Quando houver domínio próprio, basta apontá-lo para o GitHub Pages.
+`bio.html` é a página para o Instagram (https://raialshop.com.br/bio.html). Os botões abrem a loja com `?utm_source=ig`, então o painel mostra quantas visitas vieram do Instagram. Quando houver domínio próprio, basta apontá-lo para o GitHub Pages.
 
 ## Visual (kit do MUSE)
 

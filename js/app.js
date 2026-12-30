@@ -197,8 +197,8 @@ function trackVisita(r) {
 var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos de IA para o seu negócio", catalogo: "Catálogo e preços | Raial Web", lab: "Raial LAB: aprenda IA na prática | Raial Web",
   "dev/pedidos": "Pedidos | Raial Web", "dev/valores": "Valores | Raial Web", "dev/agenda": "Agenda | Raial Web" };
 function jsonLd() {
-  var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialofc.github.io/raialweb-shop/",
-    image: "https://raialofc.github.io/raialweb-shop/img/og.jpg", telephone: "+55 " + CFG.whatsTxt, founder: { "@type": "Person", name: "Kelvin Raial" },
+  var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialshop.com.br/",
+    image: "https://raialshop.com.br/img/og.jpg", telephone: "+55 " + CFG.whatsTxt, founder: { "@type": "Person", name: "Kelvin Raial" },
     description: "Sites, aplicativos, convites virtuais e vídeos desenvolvidos com IA generativa para pequenos negócios, do zero.",
     address: { "@type": "PostalAddress", addressLocality: "Guarulhos", addressRegion: "SP", addressCountry: "BR" }, areaServed: "BR", sameAs: ["https://instagram.com/" + CFG.insta],
     hasOfferCatalog: { "@type": "OfferCatalog", name: "Pacotes da Raial Web", itemListElement: PRODUCTS.map(function (p) {
