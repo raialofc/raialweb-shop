@@ -194,7 +194,7 @@ function trackVisita(r) {
   var src = ""; try { var q = new URLSearchParams(location.search).get("utm_source"); if (q && /^[a-z0-9_-]{1,12}$/i.test(q)) sessionStorage.setItem("raialshop-src", q.toLowerCase()); src = sessionStorage.getItem("raialshop-src") || ""; } catch (e) {}
   track("visita", r + (src ? ":" + src : ""));
 }
-var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos de IA para o seu negócio", catalogo: "Catálogo e preços | Raial Web", lab: "Raial LAB: aprenda IA na prática | Raial Web",
+var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos feitos com IA para o seu negócio", catalogo: "Catálogo e preços | Raial Web", lab: "Raial LAB: aprenda IA na prática | Raial Web",
   "dev/pedidos": "Pedidos | Raial Web", "dev/valores": "Valores | Raial Web", "dev/agenda": "Agenda | Raial Web" };
 function jsonLd() {
   var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialshop.com.br/",
@@ -286,7 +286,7 @@ function vInicio() {
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
-    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>Seu negócio do zero, com IA ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos de IA ✦ Dirigido pelo Kelvin Raial ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
+    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>Seu negócio do zero, com IA ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos feitos com IA ✦ Dirigido pelo Kelvin Raial ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
 
     '<section class="how"><p class="eyebrow">Como funciona</p><h2>Do pedido ao <em class="o">início</em> em 3 passos</h2><ol class="steps">' +
     '<li><span class="n">01</span><b>Escolha</b><span class="d">Veja os pacotes e os preços e escolha o que serve para o seu negócio.</span></li>' +
@@ -365,7 +365,7 @@ function vLab() {
     '<section class="trust"><p class="eyebrow">Quem ensina</p><h2>Direto do que é <em class="o">aplicado</em> todo dia</h2><p class="muted">O Kelvin Raial é desenvolvedor da Raial Web e estudante de graduação em Inteligência Artificial. Ele ensina o que aplica todos os dias nos projetos.</p>' +
     '<p class="muted small">As aulas estão em preparação com carinho e a entrada será liberada em breve. Valores, turmas, datas e carga horária ainda não foram definidos.</p></section>' +
     '<section class="cert"><p class="eyebrow">Certificado</p><h2>Ao concluir, você recebe seu <em class="o">certificado</em></h2><p class="muted">Quem concluir o curso recebe um certificado de conclusão de curso livre. Estamos preparando tudo com muito carinho: aulas, conteúdo e certificado. A carga horária e o formato ainda serão definidos e avisados aqui.</p><p class="muted small">Curso livre de capacitação, sem equivalência a curso técnico, graduação ou pós-graduação, e sem habilitação para o exercício de profissão regulamentada. Não é diploma e não é autorizado ou reconhecido pelo MEC.</p></section>' +
-    '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>O curso de IA vem <em class="o">em breve</em></h2><p class="muted">Estamos preparando as aulas. Por enquanto, veja os pacotes de sites, apps, convites e vídeos de IA da Raial Web.</p><div class="row"><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
+    '<section class="final"><p class="eyebrow o">Raial LAB</p><h2>O curso de IA vem <em class="o">em breve</em></h2><p class="muted">Estamos preparando as aulas. Por enquanto, veja os pacotes de sites, apps, convites e vídeos da Raial Web, feitos com IA.</p><div class="row"><a class="btn ghost lg" href="#catalogo">Ver pacotes e preços</a></div></section>' + rodape();
 }
 
 /* ===== Catálogo ===== */
