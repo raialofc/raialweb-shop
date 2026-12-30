@@ -29,22 +29,22 @@ var PRODUCTS = [
     obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Vídeo de 30 segundos a 1 minuto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
   { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
     frase: "Seu convite programado com IA, pronto para enviar pelo WhatsApp.",
-    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos", "Suas cores, fotos e textos no convite"] },
   { id: "p1", nome: "Sites", preco: 150, aPartir: true, layers: ["site"],
     frase: "Seu site programado com IA, uma vitrine aberta o dia todo.",
-    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular", "Suas cores, imagens e textos"] },
   { id: "p2", nome: "Sites & App", preco: 300, aPartir: true, layers: ["site", "app"],
     frase: "O site mais um app que instala no celular, programados com IA.",
-    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes", "Painel simples para acompanhar os pedidos", "Instala pelo navegador, sem loja de aplicativos"] },
   { id: "p3", nome: "Sites & App com IA", preco: 350, aPartir: true, layers: ["site", "app", "ia"],
     frase: "A inteligência artificial ajuda a vender e a planejar.",
-    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico", "Sugestões de textos para as suas redes sociais", "IA ajustada ao jeito da sua marca", "Resumo das suas vendas com dicas geradas por IA"] },
   { id: "p4", nome: "Sites & App com IA e Gestão (Financeiro + Estoque)", preco: 600, aPartir: true, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
-    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque", "Painel de gestão sob medida para o seu negócio", "Relatórios de vendas, despesas e saldo", "Cadastro de produtos com entradas e saídas", "Explicação de como usar o painel"] },
   { id: "p5", nome: "Pacote FULL", preco: 0, negociar: true, layers: ["site", "app", "ia", "gestao", "auto"],
     frase: "Tudo incluso: site, app, IA, gestão de dinheiro e estoque e automação.",
-    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Automação das tarefas repetidas do seu dia", "Site, app, IA e gestão integrados em um só sistema", "Fluxo desenhado junto com você, sob medida", "Atendimento prioritário", "Ajustes e melhorias combinados após a entrega", "Valor combinado conforme o seu projeto"] }
 ];
 
 var TRABALHOS = [
@@ -237,7 +237,7 @@ function renderNav(r) {
 
 /* ===== Marca e componentes ===== */
 var MONO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 325 230 280" role="img" aria-label="Raial Web"><defs><linearGradient id="rp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9446e6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#f45d0c"/></linearGradient></defs><polygon fill="url(#rp)" points="146,330 305,330 353,373 353,457 304,498 252,442 282,441 297,428 297,400 280,383 188,383 146,347"/><polygon fill="url(#rp)" points="146,365 203,500 203,600 146,600"/><polygon fill="#5b2a9c" points="200,457 220,503 328,600 366,600"/><polygon fill="url(#ro)" points="165,383 232,437 366,600 198,455"/></svg>';
-function principais(p) { return p.obs.filter(function (o) { return o !== "Feito com IA, dirigido pelo Kelvin Raial"; }).slice(0, 3); }
+function principais(p) { return p.obs.filter(function (o) { return o !== "Feito com IA, dirigido pelo Kelvin Raial"; }); }
 function capa(p) { return '<img src="img/capas/' + p.id + '.jpg" alt="" width="400" height="800" loading="lazy" decoding="async">'; }
 function precoBloco(p) {
   return p.negociar ? '<p class="from mono">Valor</p><p class="price neg">A negociar</p>' :
