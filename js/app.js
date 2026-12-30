@@ -26,25 +26,25 @@ var LAYERS = { video: "Vídeo", convite: "Convite", site: "Site", app: "App", ia
 var PRODUCTS = [
   { id: "p6", nome: "Vídeo de IA", preco: 50, aPartir: true, layers: ["video"],
     frase: "Um vídeo curto, criado com IA, para divulgar o seu negócio nas redes.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Vídeo de 30 segundos a 1 minuto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Vídeo de 30 segundos a 1 minuto para Reels, Stories e WhatsApp", "Roteiro, imagens e animação inclusos", "Valor final varia com duração e complexidade"] },
   { id: "p0", nome: "Convites virtuais", preco: 150, aPartir: true, layers: ["convite"],
     frase: "Seu convite programado com IA, pronto para enviar pelo WhatsApp.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Data, local e mapa do evento", "Botão para o convidado confirmar presença", "Para casamento, aniversário, chá e outros eventos"] },
   { id: "p1", nome: "Sites", preco: 150, aPartir: true, layers: ["site"],
     frase: "Seu site programado com IA, uma vitrine aberta o dia todo.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Página com seus produtos ou serviços", "Botão de pedido pelo WhatsApp", "Funciona bem no celular"] },
   { id: "p2", nome: "Sites & App", preco: 300, aPartir: true, layers: ["site", "app"],
     frase: "O site mais um app que instala no celular, programados com IA.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano Sites", "Ícone na tela inicial, como um app", "Cadastro de pedidos e clientes"] },
   { id: "p3", nome: "Sites & App com IA", preco: 350, aPartir: true, layers: ["site", "app", "ia"],
     frase: "A inteligência artificial ajuda a vender e a planejar.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano Sites & App", "Textos e respostas prontos para revisar", "Estimativa de vendas a partir do seu histórico"] },
   { id: "p4", nome: "Sites & App com IA e Gestão (Financeiro + Estoque)", preco: 600, aPartir: true, layers: ["site", "app", "ia", "gestao"],
     frase: "Para enxergar quanto entra, sai e sobra.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano com IA", "Gestão financeira: vendas, despesas e saldo", "Controle de estoque"] },
   { id: "p5", nome: "Pacote FULL", preco: 0, negociar: true, layers: ["site", "app", "ia", "gestao", "auto"],
     frase: "Tudo incluso: site, app, IA, gestão de dinheiro e estoque e automação.",
-    obs: ["Feito com IA, dirigido pelo Kelvin", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
+    obs: ["Feito com IA, dirigido pelo Kelvin Raial", "Tudo do plano com IA e Gestão", "Avisos, lembretes e relatórios automáticos", "Valor combinado conforme o seu projeto"] }
 ];
 
 var TRABALHOS = [
@@ -237,7 +237,7 @@ function renderNav(r) {
 
 /* ===== Marca e componentes ===== */
 var MONO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 325 230 280" role="img" aria-label="Raial Web"><defs><linearGradient id="rp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9446e6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#f45d0c"/></linearGradient></defs><polygon fill="url(#rp)" points="146,330 305,330 353,373 353,457 304,498 252,442 282,441 297,428 297,400 280,383 188,383 146,347"/><polygon fill="url(#rp)" points="146,365 203,500 203,600 146,600"/><polygon fill="#5b2a9c" points="200,457 220,503 328,600 366,600"/><polygon fill="url(#ro)" points="165,383 232,437 366,600 198,455"/></svg>';
-function principais(p) { return p.obs.filter(function (o) { return o !== "Feito com IA, dirigido pelo Kelvin"; }).slice(0, 3); }
+function principais(p) { return p.obs.filter(function (o) { return o !== "Feito com IA, dirigido pelo Kelvin Raial"; }).slice(0, 3); }
 function capa(p) { return '<img src="img/capas/' + p.id + '.jpg" alt="" width="400" height="800" loading="lazy" decoding="async">'; }
 function precoBloco(p) {
   return p.negociar ? '<p class="from mono">Valor</p><p class="price neg">A negociar</p>' :
@@ -254,7 +254,7 @@ function cardPacote(p, o) {
     '<div class="feat-top"><img class="ft-photo" src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="120" height="150" loading="lazy" decoding="async"><div><span class="pk-tag">Pacote em destaque</span><p class="ft-benef">' + esc(p.frase) + "</p></div></div>" :
     '<div class="pk-img">' + capa(p) + "</div>";
   return '<article class="pk' + (o.destaque ? " feat" : "") + '" id="' + (o.prefixo || "") + p.id + '">' + topo +
-    '<div class="pk-body"><h3>' + tituloPacote(p) + "</h3>" + precoBloco(p) + '<p class="dir">' + ic("ia") + "Feito com IA, dirigido pelo Kelvin</p>" + (o.destaque ? "" : '<p class="frase">' + esc(p.frase) + "</p>") + lista + det + acao + "</div></article>";
+    '<div class="pk-body"><h3>' + tituloPacote(p) + "</h3>" + precoBloco(p) + '<p class="dir">' + ic("ia") + "Feito com IA, dirigido pelo Kelvin Raial</p>" + (o.destaque ? "" : '<p class="frase">' + esc(p.frase) + "</p>") + lista + det + acao + "</div></article>";
 }
 function ordemCards() { return PRODUCTS.map(function (x, i) { return [x, i]; }).sort(function (a, b) { var pa = a[0].negociar ? Infinity : a[0].preco, pb = b[0].negociar ? Infinity : b[0].preco; return pa - pb || a[1] - b[1]; }).map(function (t) { return t[0]; }); }
 
@@ -267,17 +267,17 @@ function vInicio() {
   ];
   var faq = [
     ["O que significa \"a partir de\"?", "É o valor mínimo do pacote. O valor final depende do que o seu negócio precisa e é combinado com você antes de começar."],
-    ["Como faço o pedido?", "Escolha o pacote, preencha o formulário e o Kelvin entra em contato pelo WhatsApp e por e-mail."],
+    ["Como faço o pedido?", "Escolha o pacote, preencha o formulário e o Kelvin Raial entra em contato pelo WhatsApp e por e-mail."],
     ["Posso pedir só um convite ou um vídeo?", "Pode. Convites virtuais e Vídeo de IA são pedidos avulsos, sem precisar de site."],
     ["Quando o trabalho começa?", "Depois que o pedido é aceito, o desenvolvedor escolhe a data de início na agenda, de segunda a sexta, das 10h às 20h."],
     ["Posso escolher cores, imagens e estilo?", "Pode. Tudo é sob medida: cores, logo, imagens, textos e funcionamento seguem o que você prefere. Ficam de fora conteúdo +18, ilegal ou enganoso e o uso da imagem de outras pessoas sem autorização."],
     ["Tudo é feito do zero?", "Sim. Cada site, app, convite ou vídeo é criado e desenvolvido do zero para o seu negócio."]
   ];
-  var wa = waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Web e quero saber mais.");
+  var wa = waLink(CFG.whats, "Olá, Kelvin Raial! Vim pela Raial Web e quero saber mais.");
   return '<section class="cover">' +
     '<div class="hero-copy"><p class="live"><i></i>Pedidos abertos</p><p class="eyebrow">Sites · Apps · Convites · Vídeos, programados com IA</p>' +
     '<h1>Seu negócio do zero, <em class="o">com IA</em></h1>' +
-    '<p class="lead">O Kelvin dirige a inteligência artificial: dá os comandos, revisa cada entrega e você recebe site, app, convite ou vídeo sob medida para o seu negócio. Escolha o pacote, envie o pedido e combine a data direto com ele.</p>' +
+    '<p class="lead">O Kelvin Raial dirige a inteligência artificial: dá os comandos, revisa cada entrega e você recebe site, app, convite ou vídeo sob medida para o seu negócio. Escolha o pacote, envie o pedido e combine a data direto com ele.</p>' +
     '<div class="row"><a class="btn org lg" href="#catalogo">Ver pacotes e preços</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div>" +
     '<dl class="proofs">' +
     '<div><dd><span>' + PRODUCTS.length + '</span></dd><dt>Pacotes para escolher</dt></div>' +
@@ -286,15 +286,15 @@ function vInicio() {
     '<figure class="hero-photo"><img src="img/hero.jpg?v=3" alt="Kelvin e Sol, a dupla da Raial Web, em imagem gerada por IA" width="1200" height="1500" fetchpriority="high"><figcaption>Kelvin · Sol</figcaption></figure>' +
     "</section>" +
 
-    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>Seu negócio do zero, com IA ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos de IA ✦ Dirigido pelo Kelvin ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
+    '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>Seu negócio do zero, com IA ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos de IA ✦ Dirigido pelo Kelvin Raial ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
 
     '<section class="how"><p class="eyebrow">Como funciona</p><h2>Do pedido ao <em class="o">início</em> em 3 passos</h2><ol class="steps">' +
     '<li><span class="n">01</span><b>Escolha</b><span class="d">Veja os pacotes e os preços e escolha o que serve para o seu negócio.</span></li>' +
-    '<li><span class="n">02</span><b>Envie o pedido</b><span class="d">Informe seus dados e o tipo de trabalho. O Kelvin entra em contato.</span></li>' +
+    '<li><span class="n">02</span><b>Envie o pedido</b><span class="d">Informe seus dados e o tipo de trabalho. O Kelvin Raial entra em contato.</span></li>' +
     '<li><span class="n">03</span><b>Combine a data</b><span class="d">O pedido aceito entra na agenda, de segunda a sexta.</span></li></ol></section>' +
 
     '<section class="portal" id="portal" aria-labelledby="portalTitulo"><div class="portal-stage"><div class="portal-bg" role="img" aria-label="Portal grafite com o monograma R se abrindo, com luz laranja e roxa"></div><div class="portal-glow"></div><div class="portal-vig"></div>' +
-    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Dê o play no seu negócio <em class="o">com IA</em></h2><p class="portal-sub">Programado com IA e dirigido pelo Kelvin: site, app, convite ou vídeo prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
+    '<div class="portal-txt"><p class="eyebrow o">Raial Web</p><h2 id="portalTitulo">Dê o play no seu negócio <em class="o">com IA</em></h2><p class="portal-sub">Programado com IA e dirigido pelo Kelvin Raial: site, app, convite ou vídeo prontos para o seu negócio receber clientes.</p><a class="btn org lg" href="#pacotes" data-ir="pacotes">Ver os pacotes</a></div></div></section>' +
 
     '<section class="custom"><p class="eyebrow">Sob medida</p><h2>Do <em class="o">seu jeito</em>, não de um modelo pronto</h2><p class="muted sec-head-p">Cada projeto é feito para o seu negócio e combinado com você antes de começar.</p>' +
     '<ul class="cust-grid"><li><b>Suas cores e sua marca</b><span>Paleta, logo e estilo do jeito que você gosta.</span></li>' +
@@ -318,12 +318,12 @@ function vInicio() {
 
     '<section class="faq"><p class="eyebrow">Dúvidas</p><h2>Perguntas <em class="o">frequentes</em></h2>' + faq.map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("") + "</section>" +
 
-    '<section class="final"><p class="eyebrow o">Vamos começar</p><h2>Vamos tirar o seu negócio do <em class="o">papel?</em></h2><p class="muted">Peça pelo site ou chame no WhatsApp. O Kelvin responde direto.</p><div class="row"><a class="btn org lg" href="#catalogo">Escolher o meu pacote</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div></section>" + rodape();
+    '<section class="final"><p class="eyebrow o">Vamos começar</p><h2>Vamos tirar o seu negócio do <em class="o">papel?</em></h2><p class="muted">Peça pelo site ou chame no WhatsApp. O Kelvin Raial responde direto.</p><div class="row"><a class="btn org lg" href="#catalogo">Escolher o meu pacote</a><a class="btn ghost lg" href="' + wa + '" target="_blank" rel="noopener">' + ic("chat") + "Falar no WhatsApp</a></div></section>" + rodape();
 }
 function rodape() {
   return '<footer><a class="logo" href="#inicio" aria-label="Raial Web, início">' + MONO.replace(/rp/g, "frp").replace(/ro"/g, 'fro"').replace(/#ro\)/g, "#fro)") + '<span>Raial<br>Web</span></a>' +
-    '<div class="links"><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">@' + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin! Vim pela Raial Web.") + '" target="_blank" rel="noopener">WhatsApp ' + CFG.whatsTxt + "</a></div>" +
-    '<p class="small">Desenvolvido por Kelvin Raial, Guarulhos/SP. Todo o conteúdo da Raial Web é desenvolvido por Kelvin com IA generativa, e as imagens do site são ilustrativas.</p>' +
+    '<div class="links"><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">@' + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin Raial! Vim pela Raial Web.") + '" target="_blank" rel="noopener">WhatsApp ' + CFG.whatsTxt + "</a></div>" +
+    '<p class="small">Desenvolvido por Kelvin Raial, Guarulhos/SP. Todo o conteúdo da Raial Web é desenvolvido por Kelvin Raial com IA generativa, e as imagens do site são ilustrativas.</p>' +
     '<p class="small">Contamos visitas e cliques de forma anônima, sem cookies e sem dados pessoais. Os dados do pedido são usados só para contato.</p></footer>';
 }
 
@@ -370,8 +370,8 @@ function vLab() {
 
 /* ===== Catálogo ===== */
 function vCatalogo() {
-  return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo desenvolvido do zero por Kelvin, com IA generativa, sob medida: suas cores, suas imagens, do seu jeito. Valores a partir de; o final é combinado antes de começar.</p>' +
-    '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin! Tenho uma dúvida sobre o catálogo da Raial Web.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
+  return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo desenvolvido do zero por Kelvin Raial, com IA generativa, sob medida: suas cores, suas imagens, do seu jeito. Valores a partir de; o final é combinado antes de começar.</p>' +
+    '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin Raial! Tenho uma dúvida sobre o catálogo da Raial Web.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + ordemCards().map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
     '<div class="products">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", detalhe: true }); }).join("") + "</div>" +
     '<p class="note">Domínio e serviços de terceiros não estão incluídos no valor. Prazo e detalhes são combinados antes do início.</p>' + rodape();
@@ -405,18 +405,18 @@ function enviarPedido(f) {
   var p = prod(v.produto), btn = $("button.full", f), outro = v.trabalho === "Outro" ? v.outro : "";
   var o = { nome: v.nome, wpp: v.wpp, email: v.email, uf: v.uf, cidade: v.cidade, produto: p.id, preco: p.preco, trabalho: v.trabalho, outro: outro, criado: iso(today()), status: "novo", pago: false, inicio: "", slot: null, exemplo: false };
   if (demo()) { var s = load(); o.id = ++s.seq; s.orders.push(o); save(); return confirmado(o, p); }
-  if (!sb) { $(".err", f).textContent = "Não foi possível conectar ao servidor. Fale com o Kelvin pelo WhatsApp."; return; }
+  if (!sb) { $(".err", f).textContent = "Não foi possível conectar ao servidor. Fale com o Kelvin Raial pelo WhatsApp."; return; }
   btn.disabled = true; btn.textContent = "Enviando…";
   sb.rpc("criar_pedido", { p_nome: o.nome, p_wpp: o.wpp, p_email: o.email, p_uf: o.uf, p_cidade: o.cidade, p_produto: o.produto, p_trabalho: o.trabalho, p_outro: outro }).then(function (r) {
     if (r.error || !r.data) throw r.error || new Error("sem id");
     o.id = +r.data; confirmado(o, p);
   }).catch(function () {
     btn.disabled = false; btn.textContent = "Enviar pedido";
-    $(".err", f).textContent = "Não foi possível enviar agora. Tente de novo ou chame o Kelvin pelo WhatsApp.";
+    $(".err", f).textContent = "Não foi possível enviar agora. Tente de novo ou chame o Kelvin Raial pelo WhatsApp.";
   });
 }
 function confirmado(o, p) {
-  var msg = "Olá, Kelvin! Fiz o pedido nº " + o.id + " na Raial Web.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nE-mail: " + o.email + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + preco(p) + ")\nTrabalho: " + trabalho(o);
+  var msg = "Olá, Kelvin Raial! Fiz o pedido nº " + o.id + " na Raial Web.\nNome: " + o.nome + "\nWhatsApp: " + o.wpp + "\nE-mail: " + o.email + "\nLocal: " + o.cidade + "/" + o.uf + "\nProduto: " + p.nome + " (" + preco(p) + ")\nTrabalho: " + trabalho(o);
   $("#sheet").innerHTML = '<div class="done"><span class="ok">' + ic("check") + '</span><h2 id="sheetTitle">Pedido nº ' + o.id + " registrado</h2><p>" + esc(o.nome) + ", recebemos o seu pedido.</p>" +
     '<div class="confirm"><p><b>WhatsApp confirmado:</b> ' + esc(o.wpp) + "</p><p><b>E-mail:</b> " + esc(o.email) + "</p><p>O Desenvolvedor irá entrar em contato. Aguarde.</p></div>" +
     '<p class="muted">Quer agilizar? Envie o resumo pelo WhatsApp.</p><div class="summary">' + esc(msg) + "</div>" +
