@@ -15,10 +15,10 @@ var CFG = {
 
 var DEMOS = [
   ["https://raialofc.github.io/Studio-amostra/", "App de agenda e clientes", "Para salão e serviços: agenda, clientes, caixa e página do cliente. Instala no celular."],
-  ["https://raialofc.github.io/raial-web/sites.html", "Cardápio que vira pedido", "O cliente escolhe os itens e o pedido chega pronto no seu WhatsApp."],
-  ["https://raialofc.github.io/raial-web/apps.html", "Controle de estoque", "Entradas, saídas e aviso de produto acabando, direto no celular."],
-  ["https://raialofc.github.io/raial-web/painel.html", "Painel financeiro", "Vendas, despesas, lucro por produto e relatório do mês."],
-  ["https://raialofc.github.io/raial-web/ia.html", "IA para vender e planejar", "Estimativa de vendas e textos prontos para revisar."]
+  ["#demo/cardapio", "Cardápio que vira pedido", "O cliente escolhe os itens e o pedido chega pronto no seu WhatsApp."],
+  ["#demo/estoque", "Controle de estoque", "Entradas, saídas e aviso de produto acabando, direto no celular."],
+  ["#demo/financeiro", "Painel financeiro", "Vendas, despesas, lucro por produto e relatório do mês."],
+  ["#demo/ia", "IA para vender e planejar", "Estimativa de vendas e textos prontos para revisar."]
 ];
 
 var LAYERS = { video: "Vídeo", convite: "Convite", site: "Site", app: "App", ia: "IA", gestao: "Gestão", auto: "Automação" };
@@ -222,7 +222,7 @@ function vLogin() {
     '<div class="demo-box"><p class="muted">Gravando um vídeo? O modo demonstração mostra pedidos fictícios, só neste aparelho, sem usar o banco de dados.</p><button class="btn ghost full" data-demo>Modo demonstração</button></div>' +
     '<a class="link" href="#inicio">Voltar à loja</a></div>';
 }
-function route() { var r = location.hash.slice(1); return LOJA.concat(DEV).some(function (x) { return x[0] === r; }) ? r : "inicio"; }
+function route() { var r = location.hash.slice(1); if (r.indexOf("demo/") === 0 && window.RWDemos && RWDemos.existe(r.slice(5))) return r; return LOJA.concat(DEV).some(function (x) { return x[0] === r; }) ? r : "inicio"; }
 
 function renderNav(r) {
   var dev = r.indexOf("dev/") === 0 && !travado(r);
@@ -306,8 +306,8 @@ function vInicio() {
     '<section id="pacotes"><p class="eyebrow">Pacotes</p><h2>Escolha o que o seu negócio <em class="o">precisa</em></h2><p class="muted sec-head-p">Cada pacote acrescenta uma camada. Os valores são “a partir de”; o final é combinado com você.</p>' +
     '<div class="pk-grid">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", prefixo: "h-" }); }).join("") + "</div></section>" +
 
-    '<section class="demos"><p class="eyebrow">Exemplos</p><h2>Veja <em class="o">funcionando</em></h2><p class="muted sec-head-p">Demonstrações com dados fictícios. O seu projeto usa as suas cores, imagens e informações.</p><div class="demo-grid">' +
-    DEMOS.map(function (d) { return '<a class="demo" href="' + d[0] + '" target="_blank" rel="noopener"><b>' + d[1] + "</b><span>" + d[2] + '</span><i>Abrir exemplo ' + ic("arrow") + "</i></a>"; }).join("") + "</div></section>" +
+    '<section class="demos" id="demos"><p class="eyebrow">Exemplos</p><h2>Veja <em class="o">funcionando</em></h2><p class="muted sec-head-p">Demonstrações com dados fictícios. O seu projeto usa as suas cores, imagens e informações.</p><div class="demo-grid">' +
+    DEMOS.map(function (d) { return '<a class="demo" href="' + d[0] + '"' + (d[0].charAt(0) === "#" ? "" : ' target="_blank" rel="noopener"') + "><b>" + d[1] + "</b><span>" + d[2] + '</span><i>Abrir exemplo ' + ic("arrow") + "</i></a>"; }).join("") + "</div></section>" +
 
     '<section class="lab-teaser"><div class="lt-img"><img src="img/lab.jpg?v=2" alt="" width="1200" height="1333" loading="lazy"></div><div class="lt-body"><p class="eyebrow o">Raial LAB · Aprenda IA na prática</p><h2>Aprenda a usar IA <em class="o">sem complicação</em></h2><p class="muted">Prompts, vídeos e IA no WhatsApp e no trabalho, aprendidos na prática.</p><span class="mono fz">Em breve</span></div></section>' +
 
@@ -556,7 +556,12 @@ function abrirAgenda(id, date) {
 }
 
 /* ===== Render e eventos ===== */
-var VIEWS = { inicio: vInicio, lab: vLab, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda };
+function vDemo(n) {
+  var nome = { cardapio: "Cardápio que vira pedido", estoque: "Controle de estoque", financeiro: "Painel financeiro", ia: "IA para vender e planejar" }[n];
+  return RWDemos.view(n, { arrow: ic("arrow"), wa: waLink(CFG.whats, "Olá, Kelvin Raial! Vi o exemplo “" + nome + "” no site da Raial Web e quero algo parecido para o meu negócio.") });
+}
+var VIEWS = { inicio: vInicio, lab: vLab, catalogo: vCatalogo, "dev/pedidos": vPedidos, "dev/valores": vValores, "dev/agenda": vAgenda,
+  "demo/cardapio": function () { return vDemo("cardapio"); }, "demo/estoque": function () { return vDemo("estoque"); }, "demo/financeiro": function () { return vDemo("financeiro"); }, "demo/ia": function () { return vDemo("ia"); } };
 function render() {
   var r = route(), app = $("#app"); renderNav(r);
   if (travado(r)) app.innerHTML = vLogin();
@@ -565,7 +570,8 @@ function render() {
     carregar().then(render, function () { app.innerHTML = '<p class="empty">Não foi possível carregar os pedidos. Verifique a conexão e tente de novo.</p><div class="acts"><button class="btn ghost" data-atualizar>Tentar de novo</button><button class="btn ghost" data-sair>Sair</button></div>'; });
   } else app.innerHTML = VIEWS[r]();
   app.className = r.replace("/", "-");
-  document.title = TITULOS[r] || TITULOS.inicio; trackVisita(r); iniciarInicio();
+  if (r.indexOf("demo/") === 0) RWDemos.draw(r.slice(5));
+  document.title = r.indexOf("demo/") === 0 ? RWDemos.titulo(r.slice(5)) : (TITULOS[r] || TITULOS.inicio); trackVisita(r); iniciarInicio();
   if (travado(r) && $("#login")) $("#login input").focus();
 }
 function irPara(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -586,7 +592,7 @@ document.addEventListener("click", function (e) {
   if (el.tagName === "A" && el.href) { if (el.href.indexOf("wa.me") > -1) track("whatsapp", route()); else if (el.href.indexOf("instagram.com") > -1) track("instagram", route()); }
   if (a.pedir) track("pedir", a.pedir);
   if (a.ir) { e.preventDefault(); irPara(a.ir); return; }
-  if (a.goto) { e.preventDefault(); if (route() === "catalogo") irPara(a.goto); else alvo = a.goto; return; }
+  if (a.goto) { if (route() === "catalogo") irPara(a.goto); else alvo = a.goto; return; }
   if (a.pedir) return abrirPedido(a.pedir);
   if ("close" in a) return $("#sheet").close();
   if ("ver" in a) { ui.filtro = "todos"; location.hash = "dev/pedidos"; return; }
@@ -670,6 +676,6 @@ function trocarSenha(f) {
   });
 }
 
-function start() { jsonLd(); render(); }
+function start() { jsonLd(); RWDemos.init({ toast: toast }); render(); }
 if (sb) sb.auth.getSession().then(function (r) { user = r.data.session ? r.data.session.user.email : null; }).catch(function () {}).then(start); else start();
 })();
