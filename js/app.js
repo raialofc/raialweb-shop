@@ -199,7 +199,7 @@ var TITULOS = { inicio: "Raial Web | Sites, apps, convites e vídeos feitos com 
 function jsonLd() {
   var d = { "@context": "https://schema.org", "@type": "ProfessionalService", name: "Raial Web", url: "https://raialshop.com.br/",
     image: "https://raialshop.com.br/img/og.jpg", telephone: "+55 " + CFG.whatsTxt, founder: { "@type": "Person", name: "Kelvin Raial" },
-    description: "Sites, aplicativos, convites virtuais e vídeos desenvolvidos com IA generativa para pequenos negócios, do zero.",
+    description: "Sites, aplicativos, convites virtuais e vídeos desenvolvidos com IA generativa, do zero, para nano e microempreendedores e pequenos negócios.",
     address: { "@type": "PostalAddress", addressLocality: "Guarulhos", addressRegion: "SP", addressCountry: "BR" }, areaServed: "BR", sameAs: ["https://instagram.com/" + CFG.insta],
     hasOfferCatalog: { "@type": "OfferCatalog", name: "Pacotes da Raial Web", itemListElement: PRODUCTS.map(function (p) {
       var o = { "@type": "Offer", itemOffered: { "@type": "Service", name: "Criação de " + p.nome, description: p.frase } };
@@ -288,6 +288,18 @@ function vInicio() {
 
     '<div class="ticker" aria-hidden="true"><div class="tk">' + (function () { var t = "<span>Seu negócio do zero, com IA ✦ Sites ✦ Apps ✦ Convites virtuais ✦ Vídeos feitos com IA ✦ Dirigido pelo Kelvin Raial ✦ </span>"; return t + t + t + t; })() + "</div></div>" +
 
+    '<section class="custom purpose" id="proposito"><p class="eyebrow">Por que a Raial Web existe</p>' +
+    '<h2>Criada para o nano e o <em class="o">microempreendedor</em></h2>' +
+    '<div class="purpose-txt"><p>A Raial Web nasceu em Guarulhos especialmente para quem toca o próprio negócio, muitas vezes sozinho: a confeiteira que anota pedidos no WhatsApp, o barbeiro com a agenda no caderno, a dona de brechó que guarda o estoque de cabeça.</p>' +
+    '<p>Quem está começando tem pouca verba e pouco tempo, e precisa de site, app, convite e vídeo como qualquer empresa. Por isso os pacotes partem de R$ 50 e crescem por camadas: você contrata o que o seu negócio usa hoje e acrescenta o resto quando precisar.</p>' +
+    '<p>A IA permite entregar esse trabalho sob medida por um preço que cabe em quem começa. O Kelvin Raial dá os comandos, revisa cada entrega e fala direto com você pelo WhatsApp.</p>' +
+    '<p>Outros negócios, profissionais e eventos também podem pedir. Os pacotes servem para qualquer projeto, e o valor final é combinado com você.</p></div>' +
+    '<ul class="cust-grid"><li><b>Vende pelo WhatsApp</b><span>Cardápio e catálogo que viram pedido.</span></li>' +
+    '<li><b>Atende com hora marcada</b><span>Agenda e cadastro de clientes no celular.</span></li>' +
+    '<li><b>Controla tudo no caderno</b><span>Estoque e financeiro num painel simples.</span></li>' +
+    '<li><b>Está começando agora</b><span>Site, convite ou vídeo para aparecer bem desde o primeiro dia.</span></li></ul>' +
+    '<div class="row"><a class="btn org lg" href="#catalogo">Ver pacotes e preços</a></div></section>' +
+
     '<section class="how"><p class="eyebrow">Como funciona</p><h2>Do pedido ao <em class="o">início</em> em 3 passos</h2><ol class="steps">' +
     '<li><span class="n">01</span><b>Escolha</b><span class="d">Veja os pacotes e os preços e escolha o que serve para o seu negócio.</span></li>' +
     '<li><span class="n">02</span><b>Envie o pedido</b><span class="d">Informe seus dados e o tipo de trabalho. O Kelvin Raial entra em contato.</span></li>' +
@@ -323,7 +335,7 @@ function vInicio() {
 function rodape() {
   return '<footer><a class="logo" href="#inicio" aria-label="Raial Web, início">' + MONO.replace(/rp/g, "frp").replace(/ro"/g, 'fro"').replace(/#ro\)/g, "#fro)") + '<span>Raial<br>Web</span></a>' +
     '<div class="links"><a href="https://instagram.com/' + CFG.insta + '" target="_blank" rel="noopener">@' + CFG.insta + '</a><a href="' + waLink(CFG.whats, "Olá, Kelvin Raial! Vim pela Raial Web.") + '" target="_blank" rel="noopener">WhatsApp ' + CFG.whatsTxt + "</a></div>" +
-    '<p class="small">Desenvolvido por Kelvin Raial, Guarulhos/SP. Todo o conteúdo da Raial Web é desenvolvido por Kelvin Raial com IA generativa, e as imagens do site são ilustrativas.</p>' +
+    '<p class="small">A Raial Web é feita especialmente para nano e microempreendedores e atende outros negócios também. Desenvolvido por Kelvin Raial, Guarulhos/SP. Todo o conteúdo da Raial Web é desenvolvido por Kelvin Raial com IA generativa, e as imagens do site são ilustrativas.</p>' +
     '<p class="small">Contamos visitas e cliques de forma anônima, sem cookies e sem dados pessoais. Os dados do pedido são usados só para contato.</p></footer>';
 }
 

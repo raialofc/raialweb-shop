@@ -315,6 +315,10 @@ html,body{overflow-x:clip}
 .cust-grid li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a855f7,var(--orange));box-shadow:0 0 14px rgba(168,85,247,.7)}
 .cust-grid b{display:block;font:800 18px/1.2 var(--display);letter-spacing:-.01em}
 .cust-grid span{display:block;margin-top:6px;color:var(--muted);font-size:15.5px}
+.purpose-txt{margin-top:16px;max-width:62ch;display:grid;gap:12px}
+.purpose-txt p{color:var(--muted);font-size:16.5px;line-height:1.6}
+.purpose .row{margin-top:20px}
+@media(max-width:779px){#app.inicio .purpose h2{font-size:clamp(21px,6.7vw,40px)}}
 .limits{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:60ch}
 .demo-grid{display:grid;gap:10px;margin-top:22px}
 .demo{display:grid;gap:6px;padding:18px;border-radius:20px;background:var(--card);border:1px solid rgba(168,85,247,.35);transition:transform .2s,border-color .2s,box-shadow .2s}
