@@ -349,14 +349,15 @@ function iniciarInicio() {
 /* ===== Raial LAB ===== */
 function vLab() {
   var trilhas = [
-    ["Prompts que funcionam", "Escreva pedidos que a IA entende e refine o resultado até ficar do jeito que você quer."],
+    ["Imagens com IA", "Crie imagens para o seu negócio e para as redes, do pedido ao resultado final."],
     ["Vídeos com IA", "Crie um vídeo curto do roteiro à animação, usando as plataformas de IA na prática."],
-    ["IA no WhatsApp e no dia a dia", "Use o assistente de IA no WhatsApp para resolver tarefas do dia a dia."],
-    ["IA no trabalho e no seu negócio", "Aplique a IA na sua profissão: textos, atendimento, organização e vendas."]
+    ["Planilhas com IA", "Monte planilhas, fórmulas e controles, como estoque e finanças, com ajuda da IA."],
+    ["Aplicativos com IA", "Crie sites e aplicativos simples para o seu negócio, programados com IA."],
+    ["Automação com IA", "Automatize tarefas repetidas do dia a dia: avisos, relatórios e rotinas."]
   ];
   return '<section class="cover lab-hero"><div class="hero-copy"><p class="eyebrow">Raial LAB · Aprenda IA na prática</p>' +
     '<h1>Aprenda a usar IA <em class="o">sem complicação</em></h1>' +
-    '<p class="lead">O espaço da Raial Web para quem quer aprender inteligência artificial na prática: fazer vídeos, escrever prompts e usar cada plataforma no dia a dia e no trabalho.</p>' +
+    '<p class="lead">O espaço da Raial Web para quem quer aprender inteligência artificial na prática: imagens, vídeos, planilhas, aplicativos e automação com IA, no dia a dia e no trabalho.</p>' +
     '<span class="btn ghost lg off" aria-disabled="true">Raial LAB em breve</span><p class="lab-note">As aulas estão em preparação. A entrada será liberada em breve.</p></div>' +
     '<figure class="hero-photo"><img src="img/lab.jpg?v=2" alt="Kelvin e Sol no laboratório criativo da Raial LAB, com uma tela de plataformas de IA ao fundo. Imagem gerada por IA" width="1200" height="1333" fetchpriority="high"></figure></section>' +
     '<section><p class="eyebrow">Trilhas</p><h2>O que você aprende <em class="o">fazendo</em></h2><ol class="steps trilhas">' + trilhas.map(function (t, i) {

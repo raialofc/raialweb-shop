@@ -216,6 +216,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .lt-body .muted{max-width:42ch}
 @media(min-width:780px){
   .trilhas{grid-template-columns:repeat(2,1fr)!important}
+  .trilhas li:last-child:nth-child(odd){grid-column:1/-1}
   .lab-hero .hero-photo img{aspect-ratio:4/5}
   .lab-teaser{grid-template-columns:.85fr 1.15fr;align-items:stretch}
   .lt-img img{aspect-ratio:auto;min-height:100%}
