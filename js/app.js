@@ -13,6 +13,12 @@ var CFG = {
   blocoHoras: 2
 };
 
+function videoAmostra() {
+  return '<section class="vamostra" id="video-exemplo"><p class="eyebrow">Vídeo de exemplo</p><h2>Um vídeo feito <em class="o">com IA</em></h2>' +
+    '<p class="muted sec-head-p">Exemplo do pacote Vídeo de IA: roteiro, imagens e animação criados com IA, com direção do Kelvin Raial. O seu vídeo usa o seu negócio, o seu estilo e a sua mensagem.</p>' +
+    '<div class="vframe"><video controls playsinline preload="none" poster="video/amostra.jpg?v=1" aria-label="Vídeo de exemplo feito com IA pela Raial Web"><source src="video/amostra.mp4?v=1" type="video/mp4">Seu navegador não reproduz este vídeo.</video></div></section>';
+}
+
 var DEMOS = [
   ["https://raialofc.github.io/Studio-amostra/", "App de agenda e clientes", "Para salão e serviços: agenda, clientes, caixa e página do cliente. Instala no celular."],
   ["#demo/cardapio", "Cardápio que vira pedido", "O cliente escolhe os itens e o pedido chega pronto no seu WhatsApp."],
@@ -319,7 +325,7 @@ function vInicio() {
     '<div class="pk-grid">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", prefixo: "h-" }); }).join("") + "</div></section>" +
 
     '<section class="demos" id="demos"><p class="eyebrow">Exemplos</p><h2>Veja <em class="o">funcionando</em></h2><p class="muted sec-head-p">Demonstrações com dados fictícios. O seu projeto usa as suas cores, imagens e informações.</p><div class="demo-grid">' +
-    DEMOS.map(function (d) { return '<a class="demo" href="' + d[0] + '"' + (d[0].charAt(0) === "#" ? "" : ' target="_blank" rel="noopener"') + "><b>" + d[1] + "</b><span>" + d[2] + '</span><i>Abrir exemplo ' + ic("arrow") + "</i></a>"; }).join("") + "</div></section>" +
+    DEMOS.map(function (d) { return '<a class="demo" href="' + d[0] + '"' + (d[0].charAt(0) === "#" ? "" : ' target="_blank" rel="noopener"') + "><b>" + d[1] + "</b><span>" + d[2] + '</span><i>Abrir exemplo ' + ic("arrow") + "</i></a>"; }).join("") + "</div></section>" + videoAmostra() +
 
     '<section class="lab-teaser"><div class="lt-img"><img src="img/lab.jpg?v=2" alt="" width="1200" height="1333" loading="lazy"></div><div class="lt-body"><p class="eyebrow o">Raial LAB · Aprenda IA na prática</p><h2>Aprenda a usar IA <em class="o">sem complicação</em></h2><p class="muted">Prompts, vídeos e IA no WhatsApp e no trabalho, aprendidos na prática.</p><span class="mono fz">Em breve</span></div></section>' +
 
@@ -386,7 +392,7 @@ function vCatalogo() {
   return '<div class="store"><p class="eyebrow">Catálogo</p><h1>Pacotes e <em class="o">preços</em></h1><p class="muted">Tudo desenvolvido do zero por Kelvin Raial, com IA generativa, sob medida: suas cores, suas imagens, do seu jeito. Valores a partir de; o final é combinado antes de começar.</p>' +
     '<div class="contacts"><a class="btn sm org" target="_blank" rel="noopener" href="' + waLink(CFG.whats, "Olá, Kelvin Raial! Tenho uma dúvida sobre o catálogo da Raial Web.") + '">' + ic("chat") + 'WhatsApp</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://instagram.com/' + CFG.insta + '">' + ic("insta") + "Instagram</a></div></div>" +
     '<nav class="quick" aria-label="Atalhos dos produtos">' + ordemCards().map(function (p) { return '<button data-goto="' + p.id + '">' + ic(p.layers[p.layers.length - 1]) + curto(p) + "</button>"; }).join("") + "</nav>" +
-    '<div class="products">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", detalhe: true }); }).join("") + "</div>" +
+    '<div class="products">' + ordemCards().map(function (p) { return cardPacote(p, { destaque: p.id === "p3", detalhe: true }); }).join("") + "</div>" + videoAmostra() +
     '<p class="note">Domínio e serviços de terceiros não estão incluídos no valor. Prazo e detalhes são combinados antes do início.</p>' + rodape();
 }
 
